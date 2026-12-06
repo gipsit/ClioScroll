@@ -2,6 +2,14 @@
 
 An interactive, free world history atlas. Open **dist/index.html** directly or serve the contents of **dist** on a static host. No backend, analytics, keys, paid tiles, or build step are required.
 
+## Languages
+
+Choose English (the default), Français or العربية in the header. Arabic uses a right-to-left layout. Geography and the timeline keep their orientation. Switching keeps the year, zoom, selected place and gallery tab. Search accepts original names and available French and Arabic names.
+
+After a choice, the browser remembers only `en`, `fr` or `ar` in a first-party `clioscroll_lang` preference cookie for up to one year. It is scoped to the atlas directory, uses SameSite=Lax and is marked Secure on HTTPS. If cookies are unavailable the atlas tries local storage, which lasts until cleared. If both are blocked the choice works until reload. Clear site data to reset it.
+
+The interface, historical notes and gallery captions ship with the atlas and work offline. Edit `dist/translations.js` for text and `dist/names.js` for place names. Each pair is French then Arabic. Keep the original lookup keys and numbered placeholders intact. Names draw on Natural Earth v5.1.2, Wikipedia language links and editorial translations. Coverage varies, particularly for ancient regions. Missing names, some reference titles, credits and writing within historical images retain their original language.
+
 ## Design and verification
 
 The map fills the screen. Search, zoom, and a playable timeline work with mouse, touch, and keyboard. A selected territory or settlement opens a dated profile. On small screens the profile becomes a sheet. The atlas loads one border snapshot at a time, keeps a small working set, and requests optional illustrated articles only on selection. Historical geography is incomplete. Show the source year, identify gaps and distinguish contemporary illustrations from period evidence.
@@ -26,7 +34,7 @@ The timeline spans 5000 BCE through 2022 CE. There are 176 observations. A piece
 - The 2022 reference uses [Natural Earth](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2) v5.1.2 countries and populated places at 1:50m. The terrain is derived from Natural Earth shaded relief at the same scale. These are public domain.
 - Historical city windows and short notes are editorial selections, not exhaustive records or precise founding dates. Nearby map comparisons sample the same point on adjacent maps. They do not establish the date of a political change. Wikipedia links provide further reading and may refer to wider periods. Name matches can be ambiguous.
 - Local Wikimedia Commons thumbnails, authors, source filenames and individual licenses are indexed in dist/art.js. Open the linked file page for the original. Photos of surviving sites and later depictions illustrate the subject. They are not claimed to be images made in the selected year. The dated inset is available even without a matching photograph.
-- Opening a named place contacts English Wikipedia and may load a Wikimedia thumbnail. General article excerpts belong to Wikipedia contributors under CC BY-SA 4.0. Follow the article history for authors and the file link for image rights. No user account or API key is used.
+- Opening a named place may contact Wikipedia and load a Wikimedia thumbnail. The atlas uses English Wikipedia language links to find the selected edition and labels English fallback excerpts. General article excerpts belong to Wikipedia contributors under CC BY-SA 4.0. Follow the article history for authors and the file link for image rights. No user account or API key is used.
 
 ## Reading the evidence
 
@@ -45,3 +53,5 @@ Run node --test tools/test.cjs after edits. Publish the dist subtree to gh-pages
 Application code and the adapted Historical Basemaps layers are distributed under GPL v3, see dist/LICENSE.txt. CShapes adaptations retain CC BY-NC-SA 4.0. Third-party images and excerpts retain their individual terms.
 
 For optional browser regression checks, install playwright-core in a development environment with Edge and run node tools/browser.cjs. Pass the published URL as an argument for live checks. The default run opens the local files offline. Screenshots go to the temporary directory.
+
+Run `node tools/languages.cjs` with the same setup to test desktop and mobile layouts, localized search, switching a selected profile, cookie persistence and blocked storage. It serves local files through browser request interception by default. Supply the published URL to check the hosted version.

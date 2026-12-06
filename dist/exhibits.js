@@ -10,14 +10,15 @@ function link(url, label) {
   );
 }
 function badge(type, label) {
-  return '<span class="badge ' + type + '">' + esc(label) + "</span>";
+  return '<span class="badge ' + type + '">' + esc(t(label)) + "</span>";
 }
 function credit(g) {
   return (
     link(g.source, g.credit + " · Wikimedia Commons") +
     " · " +
-    (g.terms ? link(g.terms, g.license) : esc(g.license)) +
-    " · Resized"
+    (g.terms ? link(g.terms, g.license) : esc(t(g.license))) +
+    " · " +
+    t("Resized")
   );
 }
 function enlarge(title, node, caption) {
@@ -33,8 +34,8 @@ function enlarge(title, node, caption) {
 function exhibitButton(node, label, onClick) {
   const b = document.createElement("button");
   b.className = "enlarge";
-  b.setAttribute("aria-label", "Enlarge " + label);
-  b.title = "Enlarge " + label;
+  b.setAttribute("aria-label", t("Enlarge") + " " + label);
+  b.title = t("Enlarge") + " " + label;
   b.append(node);
   const mark = document.createElement("span");
   icon(mark, "full");
@@ -88,19 +89,25 @@ function borderFigure(p, r, info) {
     c.lineWidth = 4 / s;
     c.stroke();
   }
-  const name = p.name || "Unnamed area",
+  const name = place(p.name) || t("Unnamed area"),
     caption =
       (r?.name
-        ? "Gold outline · " + esc(r.name)
-        : "No named boundary at this point") +
+        ? t("Gold outline") + " · " + esc(place(r.name))
+        : t("No named boundary at this point")) +
       " · " +
       info.when +
       "<br>" +
       link(info.link, info.source) +
       (r?.original
-        ? "<br>Source entry · " + esc(r.original) + " (GW " + r.code + ")"
+        ? "<br>" +
+          t("Source entry") +
+          " · " +
+          esc(r.original) +
+          " (GW " +
+          r.code +
+          ")"
         : "");
-  canvas.setAttribute("aria-label", name + " on the " + info.when + " map");
+  canvas.setAttribute("aria-label", name + " · " + info.when);
   fig.append(
     exhibitButton(canvas, name, () => {
       let large = document.createElement("canvas");
@@ -116,19 +123,20 @@ function borderFigure(p, r, info) {
   return fig;
 }
 function archiveFigure(g, p, r) {
+  g = picture(g);
   const fig = document.createElement("figure"),
     img = new Image(),
     cap = document.createElement("figcaption"),
     heading = document.createElement("h3");
   heading.textContent = g.title;
   const scope = g.reconstruction
-    ? "Modern reconstruction"
+    ? t("Modern reconstruction")
     : g.places.includes("*")
-      ? "World map"
+      ? t("World map")
       : g.places.includes("@Europe")
-        ? "Regional map"
+        ? t("Regional map")
         : p.city && !g.places.includes(p.name)
-          ? "Territory context · " + (r?.name || "")
+          ? t("Territory context") + " · " + place(r?.name || "")
           : "";
   const citation = esc(g.dating) + "<br>" + credit(g);
   cap.innerHTML = citation;
@@ -156,12 +164,17 @@ function exhibits(p, r) {
     info = boundaryInfo(year, shown, r?.precision);
   host.innerHTML =
     '<div class="quality">' +
-    badge(year === shown ? "exact" : "approx", "Map · " + info.dateLabel) +
+    badge(
+      year === shown ? "exact" : "approx",
+      t("Map") + " · " + t(info.dateLabel),
+    ) +
     " <span>" +
     info.when +
     '</span></div><div class="precision">' +
-    esc(r ? info.precision : "No boundary record here") +
-    '</div><div class="switches" role="group" aria-label="Historical views"></div><div id="exhibitBody"></div>';
+    esc(t(r ? info.precision : "No boundary record here")) +
+    '</div><div class="switches" role="group" aria-label="' +
+    t("Historical views") +
+    '"></div><div id="exhibitBody"></div>';
   const tabs = host.querySelector(".switches"),
     body = $("exhibitBody");
   const items = {
@@ -177,12 +190,11 @@ function exhibits(p, r) {
       body.append(borderFigure(p, r, info));
       let hint = document.createElement("p");
       hint.className = "meta";
-      hint.textContent =
-        items.map.length +
-        (items.map.length === 1 ? " map image · " : " map images · ") +
-        items.art.length +
-        (items.art.length === 1 ? " period image" : " period images") +
-        " for this selection";
+      hint.textContent = t(
+        "{0} map images · {1} period images",
+        items.map.length,
+        items.art.length,
+      );
       body.append(hint);
       return;
     }
@@ -190,25 +202,28 @@ function exhibits(p, r) {
       exact = list.some((g) => matchLabel(g, year)[0] === "exact");
     let note = document.createElement("p");
     note.className = "archiveNote";
-    note.textContent = !list.length
-      ? "No verified " +
-        (kind === "map" ? "archive map" : "period image") +
-        " in this collection for this place and period."
-      : exact
-        ? "Dates refer to the original work or object. Check the caption for later copies."
-        : "No verified image from this exact year. Related material is dated below.";
+    note.textContent = t(
+      !list.length
+        ? kind === "map"
+          ? "No verified archive map for this place and period."
+          : "No verified period image for this place and period."
+        : exact
+          ? "Dates refer to the original work or object. Check the caption for later copies."
+          : "No verified image from this exact year. Related material is dated below.",
+    );
     body.append(note);
     for (let g of list.slice(0, 3)) body.append(archiveFigure(g, p, r));
     if (list.length > 3) {
       let more = document.createElement("button");
-      more.textContent = "Show " + (list.length - 3) + " more";
+      more.textContent = t("Show {0} more", list.length - 3);
       more.onclick = () =>
         more.replaceWith(...list.slice(3).map((g) => archiveFigure(g, p, r)));
       body.append(more);
     }
     const source = document.createElement("p");
     source.className = "meta";
-    source.innerHTML = "Boundary source · " + link(info.link, info.source);
+    source.innerHTML =
+      t("Boundary source") + " · " + link(info.link, info.source);
     body.append(source);
     const more = document.createElement("p"),
       q = [
@@ -220,9 +235,11 @@ function exhibits(p, r) {
       link(
         "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=" +
           encodeURIComponent(q),
-        "Search Wikimedia Commons",
+        t("Search Wikimedia Commons"),
       ) +
-      '<br><span class="meta">External results have not been checked.</span>';
+      '<br><span class="meta">' +
+      t("External results have not been checked.") +
+      "</span>";
     body.append(more);
   }
   for (let [key, label] of [
@@ -232,7 +249,7 @@ function exhibits(p, r) {
   ]) {
     let b = document.createElement("button");
     b.dataset.kind = key;
-    b.textContent = label;
+    b.textContent = t(label);
     b.onclick = () => render(key);
     tabs.append(b);
   }

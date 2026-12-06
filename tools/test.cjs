@@ -8,6 +8,9 @@ const dir = path.join(__dirname, "../dist"),
 function load(name) {
   vm.runInContext(fs.readFileSync(path.join(dir, name + ".js"), "utf8"), ctx);
 }
+load("translations");
+load("names");
+load("language");
 test("dates skip year zero and never use a future map", () => {
   load("core");
   a.equal(ctx.date(-1), "1 BCE");
@@ -100,4 +103,44 @@ test("archive dates, rights, locations and gaps", () => {
   );
   a.ok(ctx.picks("art", "Rome", "Roman Empire", 100, 12, -42).length);
   a.equal(ctx.picks("art", "Rome", "Roman Empire", -5000, 12, -42).length, 0);
+});
+test("English default, localized dates, labels and stored preferences", () => {
+  a.equal(ctx.language, "en");
+  a.equal(ctx.date(-100), "100 BCE");
+  a.equal(
+    ctx.readLanguage({ cookie: "other=x; clioscroll_lang=fr" }, null),
+    "fr",
+  );
+  a.equal(
+    ctx.readLanguage(
+      { cookie: "clioscroll_lang=invalid" },
+      { getItem: () => "ar" },
+    ),
+    "ar",
+  );
+  a.equal(
+    ctx.readLanguage(
+      {
+        get cookie() {
+          throw Error();
+        },
+      },
+      null,
+    ),
+    "en",
+  );
+  ctx.language = "fr";
+  a.equal(ctx.place("London"), "Londres");
+  a.match(ctx.date(-100), /av/);
+  a.equal(ctx.t("Borders"), "Frontières");
+  ctx.language = "ar";
+  a.equal(ctx.place("Rome"), "روما");
+  a.equal(ctx.t("Borders"), "الحدود");
+  a.match(ctx.date(-100), /ق/);
+  for (const lang of ["fr", "ar"]) {
+    ctx.language = lang;
+    for (let n of ctx.notes) a.notEqual(ctx.noteText(n), n[4]);
+    for (let g of ctx.gallery) a.ok(ctx.picture(g).title);
+  }
+  ctx.language = "en";
 });

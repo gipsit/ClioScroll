@@ -300,6 +300,7 @@ function draw() {
       used.push([x, y, w, h]);
       return true;
     };
+  ctx.direction = language === "ar" ? "rtl" : "ltr";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
@@ -307,16 +308,16 @@ function draw() {
     for (let [name, a, b] of oceans) {
       let [x, y] = project(a, b);
       ctx.font = "italic 13px Georgia";
-      ctx.letterSpacing = "2.4px";
+      ctx.letterSpacing = language === "ar" ? "0px" : "2.4px";
       ctx.fillStyle = "#99bccbd9";
-      ctx.fillText(name, x, y);
+      ctx.fillText(t(name), x, y);
     }
   if ($("towns").checked && scale >= 6)
     for (let p of cities) {
       let [x, y] = project(p.x, p.z);
       ctx.font = "500 14px system-ui";
       ctx.letterSpacing = "0px";
-      let w = ctx.measureText(p.name).width;
+      let w = ctx.measureText(place(p.name)).width;
       if (!put(x + (w + 8) / 2, y, w + 26, 23)) continue;
       ctx.beginPath();
       ctx.arc(x, y, 4, 0, 7);
@@ -327,19 +328,19 @@ function draw() {
       ctx.stroke();
       ctx.lineWidth = 3;
       ctx.strokeStyle = "#13202aee";
-      ctx.strokeText(p.name, x + 9 + w / 2, y);
+      ctx.strokeText(place(p.name), x + 9 + w / 2, y);
       ctx.fillStyle = "#fff9e9";
-      ctx.fillText(p.name, x + 9 + w / 2, y);
+      ctx.fillText(place(p.name), x + 9 + w / 2, y);
       hits.push([p, x - 9, y - 11, w + 24, 22]);
     }
   if ($("names").checked)
     for (let r of rowsBySize) {
       if (!r.name || r.size * scale < 7) continue;
       let [x, y] = project(r.x, r.z),
-        name = aliases[r.name] || r.name;
+        name = place(aliases[r.name] || r.name);
       let size = clamp(9 + Math.sqrt(r.size * scale) * 1.1, 12, 22);
       ctx.font = "600 " + size + "px Georgia";
-      ctx.letterSpacing = size * 0.105 + "px";
+      ctx.letterSpacing = language === "ar" ? "0px" : size * 0.105 + "px";
       let lines = [name.toUpperCase()];
       if (name.length > 10 && name.includes(" ")) {
         let i = name
@@ -466,7 +467,7 @@ function fetchMap(y) {
   if (cache.has(y)) return show(y);
   if (!target && selected) target = selected;
   closePlace();
-  status("Loading " + date(y) + " map…");
+  status(t("Loading {0} map…", date(y)));
   let k = Math.floor(y / 10) * 10;
   if (annual.includes(y) && decades.has(k)) return useAnnual(y, decades.get(k));
   if (
@@ -492,7 +493,7 @@ function fetchMap(y) {
         Math.floor(wanted / 10) * 10 === k)
     ) {
       stop();
-      status("Map unavailable. Select the year again to retry.");
+      status(t("Map unavailable. Select the year again to retry."));
       rows = [];
       rowsBySize = [];
       cities = [];
@@ -510,9 +511,9 @@ function show(y) {
   rowsBySize = [...rows].sort((a, b) => b.size - a.size);
   cities = places(year);
   let info = boundaryInfo(year, y, 0);
-  status(year === y ? "" : "Borders from " + date(y));
+  status(year === y ? "" : t("Borders from {0}", date(y)));
   $("sourceTag").textContent = info.when + " · " + info.source.split(" · ")[0];
-  $("sourceTag").title = "Map sources and accuracy";
+  $("sourceTag").title = t("Map sources and accuracy");
   $("sourceTag").onclick = () => $("about").click();
   let old = target || selected;
   let next =
@@ -533,7 +534,7 @@ let scrubTimer;
 function setYear(y, drag = false) {
   clearTimeout(scrubTimer);
   year = clamp(y || 1, years[0], last);
-  let t = snapshot(years, year),
+  let mapYear = snapshot(years, year),
     v = position(year);
   slider.value = v;
   slider.setAttribute("aria-valuetext", date(year));
@@ -543,15 +544,20 @@ function setYear(y, drag = false) {
   $("next").disabled = year === last;
   if (drag) {
     clearTimeout(backgroundDelay);
-    status("Selecting " + date(year) + "…");
-    scrubTimer = setTimeout(() => fetchMap(t), 90);
-  } else fetchMap(t);
+    status(t("Selecting {0}…", date(year)));
+    scrubTimer = setTimeout(() => fetchMap(mapYear), 90);
+  } else fetchMap(mapYear);
 }
 function marks() {
+  $("search").placeholder = t(
+    W < 1100 ? "Search places…" : "Search countries, empires, cities…",
+  );
   let set =
-    W < 760
-      ? [-5000, 500, 1500, 2022]
-      : [-5000, -500, 500, 1000, 1500, 1800, 1914, 2022];
+    W < 380 && language === "fr"
+      ? [-5000, 1500, 2022]
+      : W < 760
+        ? [-5000, 500, 1500, 2022]
+        : [-5000, -500, 500, 1000, 1500, 1800, 1914, 2022];
   $("marks").replaceChildren();
   $("ticks").replaceChildren();
   years.forEach((y, i) => {
@@ -602,14 +608,14 @@ function stop() {
   clearInterval(timer);
   timer = null;
   icon($("play"), "play");
-  $("play").title = "Play timeline";
-  $("play").setAttribute("aria-label", "Play timeline");
+  $("play").title = t("Play timeline");
+  $("play").setAttribute("aria-label", t("Play timeline"));
 }
 function play() {
   if (year === last) setYear(years[0]);
   icon($("play"), "pause");
-  $("play").title = "Pause timeline";
-  $("play").setAttribute("aria-label", "Pause timeline");
+  $("play").title = t("Pause timeline");
+  $("play").setAttribute("aria-label", t("Pause timeline"));
   timer = setInterval(() => step(1), 1650 / speed);
 }
 $("play").onclick = () => (timer ? stop() : play());
@@ -632,7 +638,7 @@ $("yearForm").onsubmit = (e) => {
   e.preventDefault();
   let y = +$("number").value * ($("era").value === "BCE" ? -1 : 1);
   if (y > last) {
-    $("number").setCustomValidity("The latest map is 2022 CE.");
+    $("number").setCustomValidity(t("The latest map is 2022 CE."));
     $("number").reportValidity();
     return;
   }

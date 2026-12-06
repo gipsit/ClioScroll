@@ -708,3 +708,181 @@ dialog input {
     display: none;
   }
 }
+/* Language selection and bidirectional layout. Geography and time keep their axes. */
+.langPicker {
+  display: flex;
+  align-items: center;
+  position: relative;
+  border: 1px solid #ffffff30;
+  border-radius: 9px;
+  background: #1c2b38;
+  color: #f6f3eb;
+}
+.langPicker svg {
+  position: absolute;
+  inset-inline-start: 11px;
+  pointer-events: none;
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+}
+.langPicker select {
+  font: 500 14px system-ui;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding-block: 9px;
+  padding-inline: 34px 25px;
+  appearance: none;
+  min-height: 40px;
+}
+.langPicker option {
+  color: #fff;
+  background: #152635;
+}
+.langPicker::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 15px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.timeline,
+.brand {
+  direction: ltr;
+}
+#results button {
+  text-align: start;
+}
+#results small,
+#marks button,
+#story .meta {
+  unicode-bidi: plaintext;
+}
+:lang(ar) small,
+:lang(ar) .compass {
+  letter-spacing: normal;
+}
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] #when {
+  font-family: Tahoma, Arial, sans-serif;
+}
+[dir="rtl"] #options,
+[dir="rtl"] .tools {
+  left: 24px;
+  right: auto;
+}
+[dir="rtl"] #sourceTag,
+[dir="rtl"] #detail {
+  right: 24px;
+  left: auto;
+}
+[dir="rtl"] .close {
+  right: auto;
+  left: 8px;
+}
+[dir="rtl"] #detail h2 {
+  padding-left: 20px;
+  padding-right: 0;
+}
+[dir="rtl"] .compass {
+  left: auto;
+  right: 32px;
+}
+[dir="rtl"] input[type="checkbox"] {
+  margin-left: 10px;
+  margin-right: 0;
+}
+[dir="rtl"] #viewer h2 {
+  padding-right: 0;
+  padding-left: 30px;
+}
+[dir="rtl"] #marks button {
+  direction: rtl;
+}
+@media (max-width: 1300px) {
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    padding: 0 6px;
+  }
+  #finder {
+    width: 33%;
+  }
+}
+@media (max-width: 1020px) {
+  nav b {
+    display: none;
+  }
+  #finder {
+    width: 35%;
+  }
+}
+@media (max-width: 760px) {
+  #finder {
+    width: calc(100% - 88px);
+  }
+  [dir="rtl"] #finder,
+  [dir="rtl"] #status,
+  [dir="rtl"] #sourceTag {
+    left: auto;
+    right: 12px;
+  }
+  [dir="rtl"] #detail {
+    right: 11px;
+  }
+  [dir="rtl"] #options,
+  [dir="rtl"] .tools {
+    left: 12px;
+  }
+  nav {
+    gap: 0;
+  }
+  .langPicker select {
+    font-size: 14px;
+    padding-inline: 10px 23px;
+  }
+  .langPicker svg {
+    display: none;
+  }
+  .langPicker {
+    margin-inline-end: 4px;
+  }
+  :lang(fr) #when {
+    font-size: 19px;
+  }
+  :lang(fr) .switches button {
+    white-space: normal;
+    line-height: 1.25;
+  }
+  :lang(fr) #marks button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 355px) {
+  header {
+    padding: 0 6px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand img {
+    width: 26px;
+  }
+  nav button {
+    min-width: 34px;
+  }
+  .langPicker select {
+    padding-inline: 6px 21px;
+  }
+  :lang(fr) #when {
+    font-size: 16px;
+  }
+}
