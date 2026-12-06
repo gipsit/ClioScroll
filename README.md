@@ -1,0 +1,36 @@
+# ClioScroll
+
+An interactive, free world history atlas. Open **dist/index.html** directly or serve the contents of **dist** on a static host. No backend, analytics, keys, paid tiles, or build step are required.
+
+## Design and verification
+
+The map fills the screen. Search, zoom, and a playable timeline work with mouse, touch, and keyboard. A selected territory or settlement opens a dated profile. On small screens the profile becomes a sheet. The atlas loads one border snapshot at a time, keeps a small working set, and requests optional illustrated articles only on selection. Historical geography is incomplete. Show the source year, identify gaps and distinguish contemporary illustrations from period evidence.
+
+Implementation order: test date selection and dated place names, prepare compact map layers, connect the controls and profiles, then verify desktop and mobile interactions and transfer sizes. Run `node --test tools/test.cjs` with Node 22 or later.
+
+## Hosting
+
+The static folder works offline for the map and local notes. Optional Wikipedia material requires internet access. No subscription is needed to use these files. GitHub Pages supports public repositories on GitHub Free within its limits. Publish only the contents of dist on a Pages branch and select that branch's root in Pages settings. No custom domain, paid plan or metered backend is needed. A provider can change its terms. Keep a local copy. ChatGPT Sites is a separate editing project and requires an eligible plan.
+
+## Sources
+
+See the in-app About panel and the license files in dist. Historical outlines are approximate and may represent cultural areas, conflicting claims or colonial administration. Blank areas do not imply that nobody lived there. Dates are map observations. City coverage is selective.
+
+ 
+## Coverage and provenance
+
+The timeline spans 5000 BCE through 2022 CE. There are 52 observations, spaced evenly by snapshot for easier access to recent changes. Select any intervening year to see the preceding map, labeled with its actual date. The date is a whole-year reference and does not resolve changes within the year. Treat early outlines as interpretations. Political control, cultural affiliation and settlement patterns are different concepts even when represented by similar polygons.
+
+- 51 historical layers come from [Historical Basemaps](https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f) by André Ourednik and contributors. The adapted border data retains GPL v3. Coordinates are rounded, label points calculated, and a few names adjusted, including China and Greenland in 1914. This atlas inherits source inaccuracies. Features south of 60° S are omitted from the interactive view.
+- The 2022 reference uses [Natural Earth](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2) v5.1.2 countries and populated places at 1:50m. The terrain is derived from Natural Earth shaded relief at the same scale. These are public domain.
+- Historical city windows and short notes are editorial selections, not exhaustive records or precise founding dates. Nearby map comparisons sample the same point on adjacent maps. They do not establish the date of a political change. Wikipedia links provide further reading and may refer to wider periods. Name matches can be ambiguous.
+- Local Wikimedia Commons thumbnails, authors, source filenames and individual licenses are indexed in dist/art.js. Open the linked file page for the original. Photos of surviving sites and later depictions illustrate the subject. They are not claimed to be images made in the selected year. The dated inset is available even without a matching photograph.
+- Opening a named place contacts English Wikipedia and may load a Wikimedia thumbnail. General article excerpts belong to Wikipedia contributors under CC BY-SA 4.0. Follow the article history for authors and the file link for image rights. No user account or API key is used.
+
+## Maintaining the atlas
+
+The checked-in static files are ready to serve. To regenerate geography, make a scratch directory with Node, polylabel and sharp. Copy tools/prepare.mjs there. Place the historical index in raw/index.json and the GeoJSON snapshots in raw/<signed year>.json. Use Natural Earth ne_50m_admin_0_countries.geojson as raw/2022.json and ne_50m_populated_places_simple.geojson as raw/capitals.json. Unpack SR_50M.zip into relief/. Run node prepare.mjs with the absolute dist path, then run node tools/context.cjs from this repository to regenerate point comparisons. The optional tools/art.ps1 importer requires PowerShell 7 and a dist path. Review licenses and update the illustration associations in controls.js after importing.
+
+Run node --test tools/test.cjs after edits. Publish the dist subtree to gh-pages. The live address is https://gipsit.github.io/ClioScroll/ and the source is https://github.com/gipsit/ClioScroll. GitHub Pages has [usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). If hosting becomes unavailable the downloaded atlas remains usable.
+
+Application code and adapted historical data are distributed under GPL v3, see dist/LICENSE.txt. Third-party images and excerpts retain their individual terms.
