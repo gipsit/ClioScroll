@@ -6,7 +6,7 @@ const { chromium } = require("playwright-core"),
     url =
       process.argv[2] ||
       require("url").pathToFileURL(
-        path.resolve(__dirname, "../dist/index.html"),
+        path.resolve(__dirname, "../docs/index.html"),
       ).href;
   try {
     for (let width of [1440, 390]) {

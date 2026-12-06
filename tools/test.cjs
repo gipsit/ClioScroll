@@ -3,7 +3,7 @@ const test = require("node:test"),
   fs = require("node:fs"),
   vm = require("node:vm"),
   path = require("node:path");
-const dir = path.join(__dirname, "../dist"),
+const dir = path.join(__dirname, "../docs"),
   ctx = vm.createContext({});
 function load(name) {
   vm.runInContext(fs.readFileSync(path.join(dir, name + ".js"), "utf8"), ctx);

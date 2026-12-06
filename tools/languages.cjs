@@ -3,7 +3,7 @@ const { chromium } = require("playwright-core"),
   path = require("node:path"),
   os = require("node:os");
 const url = process.argv[2] || "https://atlas.test/ClioScroll/",
-  root = path.resolve(__dirname, "../dist");
+  root = path.resolve(__dirname, "../docs");
 (async () => {
   const browser = await chromium.launch({ channel: "msedge" });
   try {

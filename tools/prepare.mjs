@@ -1,5 +1,5 @@
 // Run from a scratch directory containing raw/ and relief/ with sharp and polylabel installed.
-// Copy this file there first. Pass the destination dist directory as the first argument.
+// Copy this file there first. Pass the destination docs directory as the first argument.
 import fs from "node:fs";
 import sharp from "sharp";
 import pole from "polylabel";
