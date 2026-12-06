@@ -12,7 +12,7 @@
       content="Explore historical borders, empires and cities on a world map through time."
     />
     <link rel="icon" href="rose.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <header>
@@ -37,6 +37,7 @@
       </nav>
     </header>
     <main>
+      <button id="sourceTag" aria-label="Map source and accuracy"></button>
       <canvas
         id="map"
         tabindex="0"
@@ -149,6 +150,10 @@
         <button class="primary">Show map</button>
       </form>
     </dialog>
+    <dialog id="viewer">
+      <button class="close" aria-label="Close image" data-i="close"></button>
+      <div id="large"></div>
+    </dialog>
     <dialog id="guide">
       <button class="close" aria-label="Close" data-i="close"></button
       ><small>CLIOSCROLL</small>
@@ -159,8 +164,27 @@
       </p>
       <p>
         Drag the timeline or select the year to enter a date. Playback steps
-        through available maps. Spacing reflects available observations. There
-        is no year zero.
+        through available maps. The scale expands recent centuries. There is no
+        year zero.
+      </p>
+      <h3>How accurate is this?</h3>
+      <p>
+        There are 176 dated maps, including every year from 1886 through 2019. A
+        year match describes the date of the source. Borders may still be
+        generalized, disputed or change within the year. An earlier map is
+        carried forward across gaps. No boundaries are invented between dates.
+      </p>
+      <p>
+        Historical Basemaps provides precision classes where available. CShapes
+        uses 1 January observations and standardized territory names, some
+        modernized. Changing sources can change outlines even when control did
+        not change.
+      </p>
+      <p>
+        Open a place and choose Borders, Old maps or Period images. Each image
+        shows its own date and source. Nearby works are context. A photograph of
+        an artifact may be much younger than the object. Historical maps reflect
+        their makers’ knowledge and claims.
       </p>
       <h3>Reading the map</h3>
       <p>
@@ -176,6 +200,16 @@
       </p>
       <h3>Sources and reuse</h3>
       <p>
+        124 additional annual layers adapted from
+        <a href="https://icr.ethz.ch/data/cshapes/">CShapes 2.0</a>, Schvitz,
+        Rüegger, Girardin, Cederman, Weidmann and Gleditsch (2022). January
+        records selected, coordinates rounded, some labels edited. These layers
+        retain
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          >CC BY-NC-SA 4.0</a
+        >. <a href="annual/SOURCES.txt">Data credits</a>.
+      </p>
+      <p>
         Historical geometry adapted from André Ourednik and contributors,
         <a href="https://github.com/aourednik/historical-basemaps"
           >Historical Basemaps</a
@@ -189,15 +223,20 @@
         Optional articles and illustrations load from Wikimedia when you open a
         place. Wikipedia excerpts are by the linked article’s contributors under
         <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>.
-        Follow each image credit for its creator and license.
+        Follow each image credit for its creator, full-size source and license.
+        Archive previews were resized and converted to WebP. Their original
+        licenses still apply.
       </p>
     </dialog>
-    <script src="index.js"></script>
-    <script src="core.js"></script>
-    <script src="cities.js"></script>
-    <script src="notes.js"></script>
-    <script src="app.js"></script>
-    <script src="art.js"></script>
-    <script src="controls.js"></script>
+    <script src="index.js?v=2"></script>
+    <script src="core.js?v=2"></script>
+    <script src="cities.js?v=2"></script>
+    <script src="notes.js?v=2"></script>
+    <script src="evidence.js?v=2"></script>
+    <script src="gallery.js?v=2"></script>
+    <script src="exhibits.js?v=2"></script>
+    <script src="app.js?v=2"></script>
+    <script src="art.js?v=2"></script>
+    <script src="controls.js?v=2"></script>
   </body>
 </html>

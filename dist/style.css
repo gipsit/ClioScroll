@@ -563,3 +563,148 @@ dialog input {
     display: none;
   }
 }
+#sourceTag {
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  min-height: 34px;
+  background: #101e2aea;
+  border: 1px solid #ffffff36;
+  color: #f1dfb6;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+#detail {
+  width: min(406px, 90%);
+  background: #101e2a;
+}
+#detail h2 {
+  margin-bottom: 9px;
+}
+.quality {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #dae4ea;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+}
+.badge:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.exact {
+  color: #99dfbd;
+}
+.approx {
+  color: #f1cc83;
+}
+.uncertain {
+  color: #ffaaa0;
+}
+.precision,
+.archiveNote {
+  font-size: 14px;
+  color: #c5d1d9;
+  margin: 7px 0 14px;
+}
+.switches {
+  display: flex;
+  border: 1px solid #ffffff36;
+  background: #091722;
+  padding: 3px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+.switches button {
+  flex: 1 1 auto;
+  font-size: 14px;
+  padding: 5px;
+  white-space: nowrap;
+}
+.switches button[aria-pressed="true"] {
+  background: #334657;
+  color: #ffe2a2;
+  box-shadow: 0 1px 3px #0005;
+}
+#exhibitBody figure + figure {
+  border-top: 1px solid #ffffff28;
+  padding-top: 18px;
+  margin-top: 18px;
+}
+#exhibitBody h3 {
+  margin: 9px 0 10px;
+  font-size: 21px;
+}
+.enlarge {
+  position: relative;
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #091722;
+}
+.enlarge > span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 7px;
+  border-radius: 7px;
+  background: #0b1726e8;
+}
+#detail .enlarge img {
+  min-height: 130px;
+  max-height: 265px;
+}
+#viewer {
+  width: min(1050px, 96vw);
+  max-height: 94dvh;
+}
+#viewer h2 {
+  padding-right: 30px;
+}
+#large img,
+#large canvas {
+  display: block;
+  max-height: 62dvh;
+  width: 100%;
+  object-fit: contain;
+}
+#large p {
+  font-size: 14px;
+}
+#detail figcaption,
+#large p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #sourceTag {
+    top: auto;
+    bottom: 133px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    font-size: 13px;
+  }
+  #detail {
+    width: calc(100% - 22px);
+  }
+  .switches button {
+    font-size: 13px;
+  }
+}
+@media (max-height: 520px) {
+  #sourceTag {
+    display: none;
+  }
+}

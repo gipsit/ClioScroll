@@ -10,14 +10,30 @@ function load(n) {
 load("core");
 load("index");
 load("cities");
+const packs = new Map(),
+  layers = new Map();
+ctx.registerDecade = (k, p) => packs.set(k, p);
+function pack(y) {
+  let k = Math.floor(y / 10) * 10;
+  if (!packs.has(k)) load("annual/" + k);
+  return packs.get(k);
+}
 function read(y) {
+  if (ctx.annual.includes(y)) {
+    let p = pack(y);
+    return p.dates[y].map(([id, n]) => {
+      let [d, x, z, size, box] = p.geometry[id];
+      return [n, d, x, z, size, "", box];
+    });
+  }
   ctx.receive = (_, r) => (ctx.rows = r);
   load("data/" + y);
   return ctx.rows;
 }
 function layer(y) {
   if (!y) return [];
-  return read(y)
+  if (layers.has(y)) return layers.get(y);
+  let result = read(y)
     .reverse()
     .map(([name, d, , , , , box]) => ({
       name,
@@ -32,6 +48,9 @@ function layer(y) {
             .map((t) => t.split(",").map(Number)),
         ),
     }));
+  layers.set(y, result);
+  if (layers.size > 4) layers.delete(layers.keys().next().value);
+  return result;
 }
 function at(layer, x, z) {
   for (let { name, box, rings } of layer) {
@@ -62,6 +81,10 @@ for (let [i, y] of ctx.years.entries()) {
     ...cities.map((p) => [p.x, p.z]),
   ])
     history[[x, z]] = [at(prev, x, z), at(next, x, z)];
+  if (ctx.annual.includes(y)) {
+    (pack(y).history ??= {})[y] = history;
+    continue;
+  }
   fs.writeFileSync(
     path.join(dir, "data/" + y + ".js"),
     "receive(" +
@@ -73,3 +96,9 @@ for (let [i, y] of ctx.years.entries()) {
       ")",
   );
 }
+
+for (let [k, p] of packs)
+  fs.writeFileSync(
+    path.join(dir, "annual/" + k + ".js"),
+    "registerDecade(" + k + "," + JSON.stringify(p) + ")",
+  );

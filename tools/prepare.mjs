@@ -80,6 +80,7 @@ for (const y of years) {
       +size.toFixed(2),
       subject || "",
       extent,
+      Number(p.BORDERPRECISION)||0,
     ]);
     if (name) (catalog[name] ??= []).push(y);
   }

@@ -1,5 +1,6 @@
 // Approximate coverage windows, not claims of exact foundation or abandonment.
 var settlements = `Rome|12.49|41.9|-750
+Bruges|3.22|51.21|900
 Athens|23.73|37.98|-3000
 Alexandria|29.92|31.2|-331
 Jerusalem|35.22|31.78|-3000

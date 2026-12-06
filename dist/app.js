@@ -177,6 +177,10 @@ function paint(c, s, focus = null) {
       r.box[1] <= z1 &&
       r.box[1] < 60,
   );
+  if (annual.includes(shown) && coast) {
+    c.fillStyle = "#93988b";
+    c.fill(coast, "evenodd");
+  }
   for (let r of visible) {
     c.fillStyle = $("borders").checked ? color(r.name) : "#a6ac95";
     c.fill(r.path, "evenodd");
@@ -399,19 +403,58 @@ function status(s) {
   $("status").textContent = s;
   $("status").hidden = !s;
 }
+const decades = new Map();
+let coast = null,
+  loadingCoast = false;
+function ensureCoast() {
+  if (coast || loadingCoast) return;
+  loadingCoast = true;
+  let s = document.createElement("script");
+  s.src = "annual/land.js";
+  s.onload = () => {
+    coast = new Path2D(coastPath);
+    stamp = "";
+    schedule();
+    s.remove();
+  };
+  s.onerror = () => {
+    loadingCoast = false;
+    s.remove();
+  };
+  document.head.append(s);
+}
+function registerDecade(k, pack) {
+  decades.set(k, pack);
+  if (decades.size > 2) decades.delete(decades.keys().next().value);
+  let wanted = snapshot(years, year);
+  for (let y of Object.keys(pack.dates)) pending.delete(+y);
+  if (pack.dates[wanted]) useAnnual(wanted, pack);
+}
+function useAnnual(y, pack) {
+  const data = pack.dates[y].map(([id, name, original, code]) => {
+    const [d, x, z, size, box] = pack.geometry[id];
+    return [name, d, x, z, size, "", box, 0, original, code];
+  });
+  receive(y, data, pack.history[y]);
+}
 function receive(y, data, history = {}) {
   pending.delete(y);
   cache.set(
     y,
-    data.map(([name, d, x, z, size, parent, box]) => ({
-      name,
-      path: new Path2D(d),
-      x,
-      z,
-      size,
-      parent,
-      box,
-    })),
+    data.map(
+      ([name, d, x, z, size, parent, box, precision, original, code]) => ({
+        name,
+        path: new Path2D(d),
+        x,
+        z,
+        size,
+        parent,
+        precision,
+        original,
+        code,
+        box,
+      }),
+    ),
   );
   cache.get(y).history = history;
   if (cache.size > 5) cache.delete(cache.keys().next().value);
@@ -419,19 +462,35 @@ function receive(y, data, history = {}) {
 }
 function fetchMap(y) {
   $("tip").hidden = true;
+  if (annual.includes(y)) ensureCoast();
   if (cache.has(y)) return show(y);
   if (!target && selected) target = selected;
   closePlace();
   status("Loading " + date(y) + " map…");
+  let k = Math.floor(y / 10) * 10;
+  if (annual.includes(y) && decades.has(k)) return useAnnual(y, decades.get(k));
+  if (
+    annual.includes(y) &&
+    [...pending].some(
+      (v) => annual.includes(v) && Math.floor(v / 10) * 10 === k,
+    )
+  )
+    return;
   if (pending.has(y)) return;
   pending.add(y);
   let s = document.createElement("script");
-  s.src = "data/" + y + ".js";
+  s.src = annual.includes(y) ? "annual/" + k + ".js" : "data/" + y + ".js?v=2";
   s.onload = () => s.remove();
   s.onerror = () => {
     pending.delete(y);
     s.remove();
-    if (snapshot(years, year) === y) {
+    let wanted = snapshot(years, year);
+    if (
+      wanted === y ||
+      (annual.includes(y) &&
+        annual.includes(wanted) &&
+        Math.floor(wanted / 10) * 10 === k)
+    ) {
       stop();
       status("Map unavailable. Select the year again to retry.");
       rows = [];
@@ -450,13 +509,18 @@ function show(y) {
   rows = cache.get(y);
   rowsBySize = [...rows].sort((a, b) => b.size - a.size);
   cities = places(year);
+  let info = boundaryInfo(year, y, 0);
   status(year === y ? "" : "Borders from " + date(y));
+  $("sourceTag").textContent = info.when + " · " + info.source.split(" · ")[0];
+  $("sourceTag").title = "Map sources and accuracy";
+  $("sourceTag").onclick = () => $("about").click();
   let old = target || selected;
   let next =
     old &&
     (old.city ? cities : rowsBySize).find((p) => p.name === old.name && p.name);
   if (!next && old?.city)
     next = cities.find((p) => Math.hypot(p.x - old.x, p.z - old.z) < 0.025);
+  if (!next && old && !old.city && !old.fromSearch) next = region(old.x, old.z);
   if (target?.fromSearch && next) focusPlace(next);
   else if (next) openPlace(next);
   else closePlace();
@@ -464,19 +528,24 @@ function show(y) {
   schedule();
 }
 const slider = $("time");
-slider.max = years.length - 1;
-function setYear(y) {
+slider.max = 100;
+let scrubTimer;
+function setYear(y, drag = false) {
+  clearTimeout(scrubTimer);
   year = clamp(y || 1, years[0], last);
   let t = snapshot(years, year),
-    i = years.indexOf(t),
-    v = i + (i === years.length - 1 ? 0 : (year - t) / (years[i + 1] - t));
+    v = position(year);
   slider.value = v;
   slider.setAttribute("aria-valuetext", date(year));
   $("when").textContent = date(year);
-  $("ticks").style.setProperty("--pct", (100 * v) / (years.length - 1) + "%");
+  $("ticks").style.setProperty("--pct", v + "%");
   $("prev").disabled = year === years[0];
   $("next").disabled = year === last;
-  fetchMap(t);
+  if (drag) {
+    clearTimeout(backgroundDelay);
+    status("Selecting " + date(year) + "…");
+    scrubTimer = setTimeout(() => fetchMap(t), 90);
+  } else fetchMap(t);
 }
 function marks() {
   let set =
@@ -486,10 +555,10 @@ function marks() {
   $("marks").replaceChildren();
   $("ticks").replaceChildren();
   years.forEach((y, i) => {
-    let left = (i * 100) / (years.length - 1) + "%",
+    let left = position(y) + "%",
       tick = document.createElement("i");
     tick.style.left = left;
-    $("ticks").append(tick);
+    if (y < 1886 || y % 5 === 0) $("ticks").append(tick);
     if (!set.includes(y)) return;
     let b = document.createElement("button");
     b.textContent = y < 0 ? date(y) : y;
@@ -503,11 +572,10 @@ function marks() {
 }
 slider.oninput = () => {
   stop();
-  let v = +slider.value,
-    i = Math.floor(v),
-    y = Math.round(years[i] + (v - i) * ((years[i + 1] || last) - years[i]));
-  setYear(y);
+  let y = yearAt(+slider.value);
+  setYear(y, true);
 };
+slider.onchange = () => setYear(yearAt(+slider.value));
 slider.onkeydown = (e) => {
   if (e.key.startsWith("Arrow")) {
     e.preventDefault();

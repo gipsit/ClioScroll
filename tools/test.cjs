@@ -39,7 +39,23 @@ test("every snapshot has usable geometry", () => {
     ctx.last = y;
   };
   for (let y of ctx.years) {
-    load("data/" + y);
+    if (ctx.annual.includes(y)) {
+      const k = Math.floor(y / 10) * 10;
+      if (ctx.k !== k) {
+        ctx.registerDecade = (key, p) => {
+          ctx.k = key;
+          ctx.pack = p;
+        };
+        load("annual/" + k);
+      }
+      const p = ctx.pack;
+      a.ok(p.history[y]);
+      a.ok(p.dates[y].length > 100);
+      ctx.receive(
+        y,
+        p.dates[y].map(([id, name]) => [name, ...p.geometry[id]]),
+      );
+    } else load("data/" + y);
     a.equal(ctx.last, y);
   }
 });
@@ -57,4 +73,31 @@ test("date-specific profiles retain image credits and point comparisons", () => 
     a.ok(rows.some((r) => r[0] === "Roman Empire"));
   };
   load("data/100");
+});
+test("annual coverage, evidence quality and timeline round trips", () => {
+  load("index");
+  load("core");
+  load("evidence");
+  for (let y = 1886; y <= 2019; y++) a.ok(ctx.years.includes(y), String(y));
+  a.equal(ctx.boundaryInfo(1501, 1500, 1).dateLabel, "Earlier map");
+  a.equal(ctx.boundaryInfo(1915, 1915, 0).dateLabel, "Year match");
+  a.match(ctx.boundaryInfo(100, 100, 1).precision, /Approximate/);
+  a.match(ctx.boundaryInfo(1915, 1915, 0).source, /CShapes/);
+  for (let y of ctx.years) a.equal(ctx.yearAt(ctx.position(y)), y);
+});
+test("archive dates, rights, locations and gaps", () => {
+  load("gallery");
+  a.ok(ctx.gallery.length >= 30);
+  for (const g of ctx.gallery) {
+    a.ok(g.source.startsWith("https://commons.wikimedia.org/"));
+    a.ok(g.credit && g.license && g.title && g.dating);
+    a.ok(fs.statSync(path.join(dir, g.img)).size > 1000);
+  }
+  a.ok(
+    ctx
+      .picks("map", "France", "Europe", 1914, 2, -48)
+      .some((g) => g.from === 1914),
+  );
+  a.ok(ctx.picks("art", "Rome", "Roman Empire", 100, 12, -42).length);
+  a.equal(ctx.picks("art", "Rome", "Roman Empire", -5000, 12, -42).length, 0);
 });

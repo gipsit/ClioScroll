@@ -206,6 +206,7 @@ function focusPlace(p) {
   openPlace(p);
 }
 function closePlace() {
+  if ($("viewer").open) $("viewer").close();
   stamp = "";
   request++;
   selected = null;
@@ -226,7 +227,13 @@ function openPlace(p) {
     n = p.name || "Unnamed area",
     note = period(n, year),
     topic = note?.[3] || p.wiki || n;
-  let body = note ? "<p>" + esc(note[4]) + "</p>" : "";
+  let body = note
+    ? "<p>" +
+      esc(note[4]) +
+      "</p><p class=meta>Period reference · " +
+      link(wiki(topic), topic) +
+      "</p>"
+    : "";
   if (p.city)
     body +=
       "<p>" +
@@ -282,6 +289,7 @@ function openPlace(p) {
         body +=
           "<p>" + date(years[i + (j ? 1 : -1)]) + " · " + esc(label) + "</p>";
   }
+  if ($("viewer").open) $("viewer").close();
   $("story").innerHTML =
     "<small>" +
     (p.city ? "CITY" : "TERRITORY") +
@@ -289,33 +297,23 @@ function openPlace(p) {
     date(year) +
     "</small><h2>" +
     esc(n) +
-    '</h2><figure><canvas id="inset" width="640" height="304"></canvas><figcaption>Map detail · ' +
-    date(shown) +
-    "</figcaption></figure>" +
+    '</h2><div id="exhibits"></div>' +
     body +
     (p.name
       ? '<div id="extra"><p class="meta">Loading illustrated background…</p></div><a target="_blank" rel="noopener" href="' +
         wiki(topic) +
         '">Read on Wikipedia</a>'
       : "");
-  let c = $("inset").getContext("2d"),
-    s = p.city ? 23 : clamp(85 / Math.max(p.size, 1), 2, 80);
-  c.translate(320, 152);
-  c.scale(s, s);
-  c.translate(-p.x, -p.z);
-  paint(c, s, p);
-  c.beginPath();
-  c.arc(p.x, p.z, 7 / s, 0, 7);
-  c.fillStyle = "#ffdf85";
-  c.fill();
-  c.strokeStyle = "#132735";
-  c.lineWidth = 3 / s;
-  c.stroke();
+  exhibits(p, r);
+  clearTimeout(backgroundDelay);
   if (p.name) {
     localArt(n, year);
-    background(topic, id);
+    backgroundDelay = setTimeout(() => {
+      if (id === request) background(topic, id);
+    }, 250);
   }
 }
+let backgroundDelay;
 async function background(topic, id) {
   try {
     let res = await fetch(
@@ -355,7 +353,7 @@ async function background(topic, id) {
       img.onload = () => {
         if (id !== request) return;
         fig.innerHTML =
-          '<figcaption>Context image, possibly from another date · <a target="_blank" rel="noopener" href="' +
+          '<figcaption><span class="badge uncertain">Date unverified</span> General context · <a target="_blank" rel="noopener" href="' +
           wiki("File:" + file) +
           '">Image credit and license</a></figcaption>';
         fig.prepend(img);
@@ -458,7 +456,7 @@ function localArt(name, y) {
     [src, file, author, license, url] = art[title],
     fig = document.createElement("figure");
   fig.innerHTML =
-    '<img src="' +
+    '<span class="badge approx">Later view</span><img loading="lazy" src="' +
     src +
     '" alt="' +
     esc(title) +
@@ -477,7 +475,5 @@ function localArt(name, y) {
         "</a>"
       : esc(license)) +
     "</figcaption>";
-  let inset = $("story").querySelector("figure");
-  inset.before(fig);
-  $("story").append(inset);
+  $("extra").before(fig);
 }
