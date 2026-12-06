@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>ClioScroll · World History Atlas</title>
+    <meta
+      name="description"
+      content="Explore historical borders, empires and cities on a world map through time."
+    />
+    <link rel="icon" href="rose.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./" aria-label="ClioScroll home"
+        ><img src="rose.svg" alt="" />ClioScroll</a
+      >
+      <div id="finder">
+        <span data-i="search"></span
+        ><input
+          id="search"
+          type="search"
+          autocomplete="off"
+          aria-label="Search places and empires"
+          placeholder="Search countries, empires, cities…"
+        /><kbd>/</kbd>
+        <div id="results" class="panel" hidden></div>
+      </div>
+      <nav>
+        <button id="layers" aria-expanded="false" aria-controls="options">
+          <span data-i="layers"></span><b>Layers</b></button
+        ><button id="about"><span data-i="info"></span><b>About</b></button>
+      </nav>
+    </header>
+    <main>
+      <canvas
+        id="map"
+        tabindex="0"
+        aria-label="Historical world map. Use arrow keys to pan, plus and minus to zoom, or search to select places."
+      ></canvas>
+      <div id="options" class="panel" hidden>
+        <strong>Map layers</strong
+        ><label
+          ><input id="borders" type="checkbox" checked />Political
+          borders</label
+        ><label
+          ><input id="names" type="checkbox" checked />Territory names</label
+        ><label
+          ><input id="towns" type="checkbox" checked />Cities on zoom</label
+        ><label
+          ><input id="relief" type="checkbox" checked />Terrain relief</label
+        ><label
+          ><input id="grid" type="checkbox" checked />Coordinate grid</label
+        >
+      </div>
+      <div class="tools">
+        <div>
+          <button
+            id="plus"
+            title="Zoom in"
+            aria-label="Zoom in"
+            data-i="plus"
+          ></button
+          ><button
+            id="minus"
+            title="Zoom out"
+            aria-label="Zoom out"
+            data-i="minus"
+          ></button>
+        </div>
+        <button
+          id="home"
+          title="Fit world"
+          aria-label="Fit world"
+          data-i="globe"
+        ></button
+        ><button
+          id="full"
+          title="Toggle fullscreen"
+          aria-label="Toggle fullscreen"
+          data-i="full"
+        ></button>
+      </div>
+      <div id="tip" hidden></div>
+      <div id="status" role="status" hidden></div>
+      <aside id="detail" class="panel" hidden>
+        <button class="close" aria-label="Close place" data-i="close"></button>
+        <div id="story"></div>
+      </aside>
+      <div class="compass" aria-hidden="true">
+        N<img src="rose.svg" alt="" />
+      </div>
+      <section class="timeline" aria-label="Historical timeline">
+        <div class="transport">
+          <button
+            id="play"
+            aria-label="Play timeline"
+            title="Play timeline"
+            data-i="play"
+          ></button
+          ><button id="speed" title="Playback speed">1×</button>
+        </div>
+        <div class="year">
+          <button
+            id="prev"
+            aria-label="Previous map year"
+            data-i="left"
+          ></button
+          ><button id="when" title="Go to year">1914 CE</button
+          ><button id="next" aria-label="Next map year" data-i="right"></button>
+        </div>
+        <button
+          id="jump"
+          data-i="calendar"
+          title="Go to year"
+          aria-label="Go to year"
+        ></button>
+        <div class="ruler">
+          <div id="ticks"></div>
+          <input id="time" type="range" min="0" step="any" aria-label="Year" />
+          <div id="marks"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="goto">
+      <form id="yearForm">
+        <button
+          type="button"
+          class="close"
+          aria-label="Close"
+          data-i="close"
+        ></button>
+        <h2>Go to year</h2>
+        <label
+          >Year <input id="number" type="number" min="1" max="5000" required
+        /></label>
+        <select id="era" aria-label="Era">
+          <option>BCE</option>
+          <option>CE</option>
+        </select>
+        <p>
+          Choose from 5000 BCE to 2022 CE. Between maps, the last available
+          borders stay visible.
+        </p>
+        <button class="primary">Show map</button>
+      </form>
+    </dialog>
+    <dialog id="guide">
+      <button class="close" aria-label="Close" data-i="close"></button
+      ><small>CLIOSCROLL</small>
+      <h2>A world through time</h2>
+      <p>
+        Drag the map to travel. Zoom in to see cities. Select a colored region
+        or city to explore its history. Press / to search across periods.
+      </p>
+      <p>
+        Drag the timeline or select the year to enter a date. Playback steps
+        through available maps. Spacing reflects available observations. There
+        is no year zero.
+      </p>
+      <h3>Reading the map</h3>
+      <p>
+        Colors distinguish neighboring territories. Outlines are approximate and
+        may represent peoples, cultural areas, colonial claims or states. Gray
+        land lacks a named entry. Disputed boundaries reflect source
+        conventions. Modern terrain is for orientation.
+      </p>
+      <p>
+        City names and coverage windows are selective and approximate. A missing
+        settlement does not imply an uninhabited area. Profiles distinguish
+        dated notes from general background. Illustrations may be later views.
+      </p>
+      <h3>Sources and reuse</h3>
+      <p>
+        Historical geometry adapted from André Ourednik and contributors,
+        <a href="https://github.com/aourednik/historical-basemaps"
+          >Historical Basemaps</a
+        >
+        (<a href="LICENSE.txt">GPL v3</a>). Coordinates rounded and some labels
+        edited. Modern geography, cities and relief from
+        <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public
+        domain.
+      </p>
+      <p>
+        Optional articles and illustrations load from Wikimedia when you open a
+        place. Wikipedia excerpts are by the linked article’s contributors under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>.
+        Follow each image credit for its creator and license.
+      </p>
+    </dialog>
+    <script src="index.js"></script>
+    <script src="core.js"></script>
+    <script src="cities.js"></script>
+    <script src="notes.js"></script>
+    <script src="app.js"></script>
+    <script src="art.js"></script>
+    <script src="controls.js"></script>
+  </body>
+</html>
