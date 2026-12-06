@@ -24,13 +24,13 @@ map.onpointermove = (e) => {
     if (e.pointerType !== "mouse") return;
     let p = hit(x, y);
     map.style.cursor = p ? "pointer" : "grab";
-    let t = $("tip");
-    t.hidden = !p;
+    let tip = $("tip");
+    tip.hidden = !p;
     if (p) {
-      t.textContent = p.name || "No named territory";
-      t.style.left =
-        Math.max(0, Math.min(W - t.offsetWidth - 10, x + 14)) + "px";
-      t.style.top = Math.max(0, y - 44) + "px";
+      tip.textContent = place(p.name) || t("No named territory");
+      tip.style.left =
+        Math.max(0, Math.min(W - tip.offsetWidth - 10, x + 14)) + "px";
+      tip.style.top = Math.max(0, y - 44) + "px";
     }
     return;
   }
@@ -87,7 +87,7 @@ $("full").onclick = async () => {
       ? document.exitFullscreen()
       : document.documentElement.requestFullscreen());
   } catch {
-    status("Fullscreen is unavailable in this browser.");
+    status(t("Fullscreen is unavailable in this browser."));
   }
 };
 function layers(on) {
@@ -119,7 +119,15 @@ function searchPlaces() {
       seen.has(k) ||
       !p.name ||
       !norm(
-        p.name + " " + (aliases[p.name] || "") + " " + (p.wiki || ""),
+        p.name +
+          " " +
+          (placeNames[p.name] || []).join(" ") +
+          " " +
+          (placeNames[aliases[p.name]] || []).join(" ") +
+          " " +
+          (aliases[p.name] || "") +
+          " " +
+          (p.wiki || ""),
       ).includes(q)
     )
       return;
@@ -128,8 +136,11 @@ function searchPlaces() {
       p,
       y,
       rank:
-        (norm(p.name) === q ? 0 : norm(p.name).startsWith(q) ? 1 : 2) +
-        (y === year ? 0 : 0.5),
+        ([p.name, ...(placeNames[p.name] || [])].some((n) => norm(n) === q)
+          ? 0
+          : norm(place(p.name)).startsWith(q)
+            ? 1
+            : 2) + (y === year ? 0 : 0.5),
     });
   }
   for (let p of cities.concat(rowsBySize)) add(p, year);
@@ -145,9 +156,9 @@ function searchPlaces() {
   for (let { p, y } of found.sort((a, b) => a.rank - b.rank).slice(0, 16)) {
     let b = document.createElement("button");
     b.innerHTML =
-      esc(p.name) +
+      esc(place(p.name)) +
       "<small>" +
-      (p.city ? "City" : "Region") +
+      t(p.city ? "City" : "Region") +
       " · " +
       date(y) +
       "</small>";
@@ -162,7 +173,7 @@ function searchPlaces() {
     results.append(b);
   }
   if (!results.children.length)
-    results.textContent = "No matching place. Try another spelling.";
+    results.textContent = t("No matching place. Try another spelling.");
 }
 search.oninput = search.onfocus = searchPlaces;
 search.onkeydown = (e) => {
@@ -200,7 +211,7 @@ function focusPlace(p) {
     48,
   );
   scale = zoom * base;
-  cx = p.x - (W > 760 ? 155 : 0) / scale;
+  cx = p.x - (W > 760 ? (language === "ar" ? -155 : 155) : 0) / scale;
   cz = p.z + (W <= 760 ? 100 : 0) / scale;
   adjust();
   openPlace(p);
@@ -227,82 +238,102 @@ function openPlace(p) {
     n = p.name || "Unnamed area",
     note = period(n, year),
     topic = note?.[3] || p.wiki || n;
+  const display = place(p.name) || t("Unnamed area");
   let body = note
     ? "<p>" +
-      esc(note[4]) +
-      "</p><p class=meta>Period reference · " +
+      esc(noteText(note)) +
+      "</p><p class=meta>" +
+      t("Period reference") +
+      " · " +
       link(wiki(topic), topic) +
       "</p>"
     : "";
-  if (p.city)
+  if (p.city || !p.name)
     body +=
       "<p>" +
-      esc(n) +
-      " " +
-      (r?.name
-        ? "falls within " + esc(r.name)
-        : "has no named surrounding territory") +
-      " on the " +
-      date(shown) +
-      " map.</p>";
-  else if (!p.name)
-    body +=
-      "<p>The source gives no territory name here for " +
-      date(shown) +
-      ". Other years may have more detail.</p>";
+      esc(
+        p.city && r?.name
+          ? t(
+              "{0} falls within {1} on the {2} map.",
+              display,
+              place(r.name),
+              date(shown),
+            )
+          : t("The map of {0} gives no territory name here.", date(shown)),
+      ) +
+      "</p>";
   else {
-    let dates = [...new Set(catalog[n] || [])],
+    const dates = [...new Set(catalog[n] || [])],
       near = cities.filter((c) => region(c.x, c.z)?.name === n);
     body +=
       "<p>" +
-      esc(n) +
-      " appears on the " +
-      date(shown) +
-      " map" +
-      (p.parent ? " under the source grouping “" + esc(p.parent) + "”" : "") +
-      ".</p>";
+      esc(t("{0} appears on the {1} map.", display, date(shown))) +
+      "</p>";
+    if (p.parent)
+      body +=
+        "<p>" + t("Source grouping") + " · " + esc(place(p.parent)) + "</p>";
     if (near.length)
       body +=
-        "<p>Mapped cities include " +
-        near
-          .slice(0, 8)
-          .map((c) => esc(c.name))
-          .join(", ") +
-        ".</p>";
+        "<p>" +
+        esc(
+          t(
+            "Mapped cities include {0}.",
+            near
+              .slice(0, 8)
+              .map((c) => place(c.name))
+              .join(language === "ar" ? "، " : ", "),
+          ),
+        ) +
+        "</p>";
     if (dates.length > 1)
       body +=
-        '<div class="meta">This name appears on ' +
-        dates.length +
-        " atlas maps between " +
-        date(dates[0]) +
-        " and " +
-        date(dates.at(-1)) +
-        ". Coverage may be discontinuous.</div>";
+        '<div class="meta">' +
+        esc(
+          t(
+            "This name appears on {0} atlas maps between {1} and {2}. Coverage may be discontinuous.",
+            dates.length,
+            date(dates[0]),
+            date(dates.at(-1)),
+          ),
+        ) +
+        "</div>";
   }
   let adjacent = rows.history?.[[p.x, p.z]],
     i = years.indexOf(shown);
   if (adjacent?.some(Boolean)) {
     body +=
-      '<h3>At this location</h3><div class="meta">Nearby map dates at the marked point</div>';
+      "<h3>" +
+      t("At this location") +
+      '</h3><div class="meta">' +
+      t("Nearby map dates at the marked point") +
+      "</div>";
     for (let [j, label] of adjacent.entries())
       if (label)
         body +=
-          "<p>" + date(years[i + (j ? 1 : -1)]) + " · " + esc(label) + "</p>";
+          "<p>" +
+          date(years[i + (j ? 1 : -1)]) +
+          " · " +
+          esc(place(label)) +
+          "</p>";
   }
   if ($("viewer").open) $("viewer").close();
   $("story").innerHTML =
     "<small>" +
-    (p.city ? "CITY" : "TERRITORY") +
+    t(p.city ? "CITY" : "TERRITORY") +
     " · " +
     date(year) +
     "</small><h2>" +
-    esc(n) +
+    esc(display) +
     '</h2><div id="exhibits"></div>' +
     body +
     (p.name
-      ? '<div id="extra"><p class="meta">Loading illustrated background…</p></div><a target="_blank" rel="noopener" href="' +
+      ? '<div id="extra"><p class="meta">' +
+        t("Loading illustrated background…") +
+        '</p></div><a id="readMore" target="_blank" rel="noopener" href="' +
         wiki(topic) +
-        '">Read on Wikipedia</a>'
+        '">' +
+        t("Read on Wikipedia") +
+        "</a>"
       : "");
   exhibits(p, r);
   clearTimeout(backgroundDelay);
@@ -314,26 +345,75 @@ function openPlace(p) {
   }
 }
 let backgroundDelay;
+async function article(topic, lang) {
+  const options = { credentials: "omit", signal: AbortSignal.timeout(7500) };
+  let title = topic;
+  if (lang !== "en") {
+    const query = new URLSearchParams({
+      action: "query",
+      format: "json",
+      formatversion: "2",
+      origin: "*",
+      redirects: "1",
+      prop: "langlinks",
+      lllang: lang,
+      titles: topic,
+    });
+    const res = await fetch(
+      "https://en.wikipedia.org/w/api.php?" + query,
+      options,
+    );
+    title = (await res.json()).query?.pages?.[0]?.langlinks?.[0]?.title;
+    if (!title) throw Error("No linked article");
+  }
+  const res = await fetch(
+    "https://" +
+      lang +
+      ".wikipedia.org/api/rest_v1/page/summary/" +
+      encodeURIComponent(title.replaceAll(" ", "_")),
+    options,
+  );
+  if (!res.ok) throw Error("Article unavailable");
+  const data = await res.json();
+  if (data.type === "disambiguation" || !data.extract)
+    throw Error("No summary");
+  return { data, lang };
+}
 async function background(topic, id) {
   try {
-    let res = await fetch(
-      "https://en.wikipedia.org/api/rest_v1/page/summary/" +
-        encodeURIComponent(topic.replaceAll(" ", "_")),
-      { signal: AbortSignal.timeout(7500), credentials: "omit" },
-    );
-    if (!res.ok) throw Error();
-    let a = await res.json();
+    let result;
+    try {
+      result = await article(topic, language);
+    } catch (error) {
+      if (language === "en" || id !== request) throw error;
+      result = await article(topic, "en");
+    }
     if (id !== request) return;
-    if (a.type === "disambiguation" || !a.extract) throw Error();
-    let extra = $("extra");
+    let { data: a, lang } = result,
+      extra = $("extra"),
+      url =
+        "https://" +
+        lang +
+        ".wikipedia.org/wiki/" +
+        encodeURIComponent(a.title.replaceAll(" ", "_"));
+    $("readMore").href = url;
+    let fallback = lang !== language ? " · " + t("English source") : "";
+    $("readMore").textContent = t("Read on Wikipedia") + fallback;
     extra.innerHTML =
-      "<h3>Background · " +
+      "<h3>" +
+      t("Background") +
+      " · " +
       esc(a.title) +
-      "</h3><p>" +
+      '</h3><p lang="' +
+      lang +
+      '" dir="auto">' +
       esc(a.extract) +
-      '</p><p class="meta">General context across periods · <a href="' +
-      wiki(a.title) +
-      '" target="_blank" rel="noopener">Wikipedia contributors</a>, CC BY-SA</p>';
+      '</p><p class="meta">' +
+      t("General context across periods") +
+      fallback +
+      " · " +
+      link(url, t("Wikipedia contributors")) +
+      ", CC BY-SA</p>";
     let src = a.thumbnail?.source,
       original = a.originalimage?.source;
     if (
@@ -348,14 +428,20 @@ async function background(topic, id) {
         ).replace(/^\d+px-/, ""),
         fig = document.createElement("figure"),
         img = new Image();
-      img.alt = "Illustration from " + a.title;
+      img.alt = t("Illustration from") + " " + a.title;
       img.referrerPolicy = "no-referrer";
       img.onload = () => {
         if (id !== request) return;
         fig.innerHTML =
-          '<figcaption><span class="badge uncertain">Date unverified</span> General context · <a target="_blank" rel="noopener" href="' +
+          '<figcaption><span class="badge uncertain">' +
+          t("Date unverified") +
+          "</span> " +
+          t("General context") +
+          ' · <a target="_blank" rel="noopener" href="' +
           wiki("File:" + file) +
-          '">Image credit and license</a></figcaption>';
+          '">' +
+          t("Image credit and license") +
+          "</a></figcaption>";
         fig.prepend(img);
         extra.prepend(fig);
         fig.style.marginTop = "14px";
@@ -365,9 +451,12 @@ async function background(topic, id) {
   } catch {
     if (id === request)
       $("extra").innerHTML =
-        '<p class="meta">Online background unavailable. The dated map is still available.</p>';
+        '<p class="meta">' +
+        t("Online background unavailable. The dated map is still available.") +
+        "</p>";
   }
 }
+initLanguage();
 terrain.onload = schedule;
 terrain.src = "terrain.webp";
 window.addEventListener("resize", resize);
@@ -456,13 +545,17 @@ function localArt(name, y) {
     [src, file, author, license, url] = art[title],
     fig = document.createElement("figure");
   fig.innerHTML =
-    '<span class="badge approx">Later view</span><img loading="lazy" src="' +
+    '<span class="badge approx">' +
+    t("Later view") +
+    '</span><img loading="lazy" src="' +
     src +
     '" alt="' +
     esc(title) +
     '"><figcaption>' +
     esc(title) +
-    ' · Later view or illustration. <a href="https://commons.wikimedia.org/wiki/File:' +
+    " · " +
+    t("Later view or illustration.") +
+    ' <a href="https://commons.wikimedia.org/wiki/File:' +
     encodeURIComponent(file) +
     '" target="_blank" rel="noopener">' +
     esc(author) +

@@ -26,7 +26,7 @@ function boundaryInfo(y, mapYear, precision) {
     link,
     dateLabel: y === mapYear ? "Year match" : "Earlier map",
     precision: quality,
-    when: (isAnnual ? "1 January " : "") + date(mapYear),
+    when: (isAnnual ? t("1 January") + " " : "") + date(mapYear),
   };
 }
 // Reserve space for the ancient and medieval periods as modern coverage becomes annual.
