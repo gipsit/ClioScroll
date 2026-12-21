@@ -9,6 +9,10 @@ function load(n) {
 }
 load("core");
 load("index");
+load("history-core");
+const { millidegrees, contains } = ctx.pointIndex;
+// Imported sites offer the same point-query tool on demand. They do not
+// require a copy of each adjacent observation in every dated map script.
 load("cities");
 const packs = new Map(),
   layers = new Map();
@@ -45,7 +49,7 @@ function layer(y) {
           s
             .slice(1)
             .split("L")
-            .map((t) => t.split(",").map(Number)),
+            .map((t) => t.split(",").map((n) => millidegrees(Number(n)))),
         ),
     }));
   layers.set(y, result);
@@ -55,15 +59,7 @@ function layer(y) {
 function at(layer, x, z) {
   for (let { name, box, rings } of layer) {
     if (x < box[0] || x > box[2] || z < box[1] || z > box[3]) continue;
-    let inside = false;
-    for (let ring of rings)
-      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-        let [a, b] = ring[i],
-          [c, d] = ring[j];
-        if (b > z !== d > z && x < ((c - a) * (z - b)) / (d - b) + a)
-          inside = !inside;
-      }
-    if (inside) return name;
+    if (contains(rings, millidegrees(x), millidegrees(z))) return name;
   }
   return "";
 }

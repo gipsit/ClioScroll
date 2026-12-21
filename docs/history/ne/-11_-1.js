@@ -1,0 +1,1 @@
+receiveHistory("ne/-11_-1","4ba75984f700e05b",{"path":["DruaE/8czALoAYsBENsCb70C4wFgMS5SkAFOVqEBOCP9AaUBZAjwAXAn4gEP1bkTpz2gAaoBH1RxBTUdWg8QHSkxNSMlAAlEPTMkNSwhPA0="],"rows":{"2022":[[0,131,"Kiribati"]]}})

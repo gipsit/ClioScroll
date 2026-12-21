@@ -1,5 +1,5 @@
 const pointers = new Map();
-let moved = false;
+let moved = false, tap;
 const point = (e) => [
   e.clientX - map.getBoundingClientRect().left,
   e.clientY - map.getBoundingClientRect().top,
@@ -13,6 +13,7 @@ function pair() {
   ];
 }
 map.onpointerdown = (e) => {
+  tap = null;
   map.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, point(e));
   moved = pointers.size > 1;
@@ -20,14 +21,20 @@ map.onpointerdown = (e) => {
 };
 map.onpointermove = (e) => {
   let [x, y] = point(e);
+  if (exploration.inspecting()) {
+    exploration.moveLens(x, y);
+    if (!pointers.has(e.pointerId)) return;
+  }
   if (!pointers.has(e.pointerId)) {
     if (e.pointerType !== "mouse") return;
-    let p = hit(x, y);
-    map.style.cursor = p ? "pointer" : "grab";
+    if (locationHistory?.picking()) return;
+    const reading = comparison?.preview(x, y) || livingEvents?.preview(x, y),
+      p = reading ? null : hit(x, y);
+    map.style.cursor = p || reading ? "pointer" : "grab";
     let tip = $("tip");
-    tip.hidden = !p;
-    if (p) {
-      tip.textContent = place(p.name) || t("No named territory");
+    tip.hidden = !p && !reading;
+    if (p || reading) {
+      tip.textContent = reading || placeLabel(p) || t("No named territory");
       tip.style.left =
         Math.max(0, Math.min(W - tip.offsetWidth - 10, x + 14)) + "px";
       tip.style.top = Math.max(0, y - 44) + "px";
@@ -46,12 +53,24 @@ map.onpointermove = (e) => {
   adjust();
 };
 map.onpointerup = (e) => {
-  if (!moved && pointers.has(e.pointerId)) {
-    let p = hit(...point(e));
-    stop();
-    p ? openPlace(p) : closePlace();
-  }
+  if (!moved && pointers.has(e.pointerId)) tap = point(e);
   pointers.delete(e.pointerId);
+};
+// Touch browsers dispatch a compatibility click after pointerup. Open dialogs
+// on that click so it cannot activate a newly revealed choice underneath.
+map.onclick = () => {
+  if (!tap) return;
+  const point = tap;
+  tap = null;
+  stop();
+  if (locationHistory?.picking()) locationHistory.trace(...point);
+  else if (comparison?.ready()) comparison.inspect(...point);
+  else if (exploration.inspecting()) exploration.nearby(...point);
+  else if (livingEvents?.inspect(...point)) return;
+  else {
+    const p = hit(...point);
+    p ? openPlace(p) : dismissPlace();
+  }
 };
 map.onpointercancel = map.onlostpointercapture = (e) =>
   pointers.delete(e.pointerId);
@@ -66,6 +85,25 @@ map.onwheel = (e) => {
 };
 map.ondblclick = (e) => magnify(1.8, ...point(e));
 map.onkeydown = (e) => {
+  if (["Enter", " "].includes(e.key) && (locationHistory?.picking() || comparison?.ready())) {
+    e.preventDefault();
+    stop();
+    if (locationHistory?.picking()) locationHistory.trace(W / 2, mid);
+    else comparison.inspect(W / 2, mid);
+    return;
+  }
+  if (exploration.inspecting()) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      exploration.nearby();
+      return;
+    }
+    if (e.key.startsWith("Arrow")) exploration.centerLens();
+  }
+  if (["Enter", " "].includes(e.key) && livingEvents?.inspect(W / 2, mid)) {
+    e.preventDefault();
+    return;
+  }
   let d = 70 / scale;
   if (e.key === "ArrowLeft") cx -= d;
   else if (e.key === "ArrowRight") cx += d;
@@ -95,7 +133,10 @@ function layers(on) {
   $("layers").setAttribute("aria-expanded", on);
 }
 $("layers").onclick = () => layers($("options").hidden);
-$("options").onchange = schedule;
+$("options").onchange = () => {
+  if (selected && activeView === "border") exhibits(selected, selected.city ? region(selected.x, selected.z) : selected);
+  schedule();
+};
 $("about").onclick = () => {
   stop();
   $("guide").showModal();
@@ -103,80 +144,62 @@ $("about").onclick = () => {
 document
   .querySelectorAll("dialog .close")
   .forEach((b) => (b.onclick = () => b.closest("dialog").close()));
-document.querySelector("#detail .close").onclick = closePlace;
+document.querySelector("#detail .close").onclick = () => {
+  dismissPlace();
+  map.focus();
+  if (H > innerHeight) map.scrollIntoView({ block: "start" });
+};
 const search = $("search"),
   results = $("results");
 function hideSearch() {
   results.hidden = true;
 }
+function placeButton(p, y, choose, query) {
+  const b = document.createElement("button");
+  const alias = query && alternateSiteNames(p)?.slice(0, 2).find((s) => s && searchKey(s).includes(query));
+  b.innerHTML = "<bdi>" + esc(placeLabel(p) || t("Unnamed area")) +
+    (alias ? " · <bdi>" + esc(alias) + "</bdi>" : "") +
+    "</bdi><small>" + t(p.pleiades ? "Ancient site" : p.city ? "City" : "Region") + " · " + date(y) + "</small>";
+  b.onclick = choose;
+  return b;
+}
+function goToPlace(p, y) {
+  stop();
+  exploration.stopInspect();
+  hideSearch();
+  search.value = "";
+  target = { ...p, fromSearch: true, year: y };
+  setYear(y);
+  map.focus();
+}
 function searchPlaces() {
-  let q = norm(search.value),
-    found = [],
-    seen = new Set();
-  function add(p, y) {
-    let k = p.name + " " + !!p.city;
-    if (
-      seen.has(k) ||
-      !p.name ||
-      !norm(
-        p.name +
-          " " +
-          (placeNames[p.name] || []).join(" ") +
-          " " +
-          (placeNames[aliases[p.name]] || []).join(" ") +
-          " " +
-          (aliases[p.name] || "") +
-          " " +
-          (p.wiki || ""),
-      ).includes(q)
-    )
-      return;
-    seen.add(k);
-    found.push({
-      p,
-      y,
-      rank:
-        ([p.name, ...(placeNames[p.name] || [])].some((n) => norm(n) === q)
-          ? 0
-          : norm(place(p.name)).startsWith(q)
-            ? 1
-            : 2) + (y === year ? 0 : 0.5),
-    });
-  }
-  for (let p of cities.concat(rowsBySize)) add(p, year);
-  for (let [name, ys] of Object.entries(catalog))
-    add(
-      { name },
-      ys.reduce((a, b) => (Math.abs(a - year) <= Math.abs(b - year) ? a : b)),
-    );
-  for (let p of settlements) add(p, clamp(year, p.start, p.end));
-  if (q) for (let p of places(2022)) add(p, 2022);
+  if (timer) stop();
+  const q = norm(search.value),
+    found = q ? rankPlaces(q, year, searchCandidates(year, cities, rowsBySize)) : discoveryChoices();
   results.replaceChildren();
   results.hidden = false;
-  for (let { p, y } of found.sort((a, b) => a.rank - b.rank).slice(0, 16)) {
-    let b = document.createElement("button");
-    b.innerHTML =
-      esc(place(p.name)) +
-      "<small>" +
-      t(p.city ? "City" : "Region") +
-      " · " +
-      date(y) +
-      "</small>";
-    b.onclick = () => {
-      stop();
-      hideSearch();
-      search.value = "";
-      target = { ...p, fromSearch: true };
-      setYear(y);
-      map.focus();
-    };
-    results.append(b);
+  const groups = new Map();
+  // The top-ranked item opens the first group, even if it is from a different period.
+  for (const { p, y } of found.slice(0, 16)) {
+    const label = !q ? t("Suggested visits") : y === year ? t("At {0}", date(year))
+      : y < year ? t("Earlier dates") : t("Later dates");
+    if (!groups.has(label)) {
+      const group = document.createElement("div"), heading = document.createElement("strong");
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", label);
+      heading.textContent = label;
+      group.append(heading);
+      groups.set(label, group);
+      results.append(group);
+    }
+    groups.get(label).append(placeButton(p, y, () => goToPlace(p, y), q));
   }
   if (!results.children.length)
     results.textContent = t("No matching place. Try another spelling.");
 }
 search.oninput = search.onfocus = searchPlaces;
 search.onkeydown = (e) => {
+  if (e.isComposing) return;
   if (e.key === "Enter") results.querySelector("button")?.click();
   if (e.key === "ArrowDown") {
     e.preventDefault();
@@ -184,9 +207,15 @@ search.onkeydown = (e) => {
   }
 };
 results.onkeydown = (e) => {
-  if (e.key === "ArrowDown") e.target.nextElementSibling?.focus();
-  if (e.key === "ArrowUp") (e.target.previousElementSibling || search).focus();
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  e.preventDefault();
+  const choices = [...results.querySelectorAll("button")], i = choices.indexOf(e.target);
+  if (e.key === "ArrowDown") choices[i + 1]?.focus();
+  else (choices[i - 1] || search).focus();
 };
+document.addEventListener("focusin", (e) => {
+  if (!e.target.closest("#finder")) hideSearch();
+});
 document.addEventListener("pointerdown", (e) => {
   if (!e.target.closest("#finder")) hideSearch();
   if (!e.target.closest("#options,#layers")) layers(false);
@@ -198,26 +227,75 @@ document.addEventListener("keydown", (e) => {
     search.focus();
   }
   if (e.key === "Escape") {
-    hideSearch();
-    layers(false);
-    closePlace();
+    e.preventDefault();
+    if (!results.hidden) {
+      hideSearch();
+      search.value = "";
+    } else if (!$("options").hidden) {
+      layers(false);
+      $("layers").focus();
+      return;
+    } else if (exploration.inspecting()) exploration.stopInspect();
+    else if (locationHistory?.picking()) locationHistory.cancelPick();
+    else dismissPlace();
     map.focus();
   }
 });
-function focusPlace(p) {
+// Map coordinates are relative to the canvas. Use the space between the
+// current tools and reader, including when the page itself has scrolled.
+function focusArea() {
+  const panel = $("detail").getBoundingClientRect(), origin = map.getBoundingClientRect(),
+    rail = document.querySelector(".tools").getBoundingClientRect(),
+    side = panel.width && panel.width < W * 0.75, rtl = language === "ar",
+    left = side && !rtl ? panel.right : 0,
+    right = side && rtl ? panel.left : W,
+    start = side && rtl ? rail.right : left,
+    end = side && !rtl ? rail.left : right;
+  let top = origin.top, bottom = document.querySelector(".timeline").getBoundingClientRect().top;
+  if (!side && panel.height) bottom = Math.min(bottom, panel.top);
+  for (const id of ["finder", "overlayBar", "compareBar"]) {
+    const rect = $(id).getBoundingClientRect();
+    if (rect.height) top = Math.max(top, rect.bottom);
+  }
+  let x = (start + end) / 2;
+  const divider = $("compareDivider");
+  if (!divider.hidden) {
+    // Prefer the primary date when there is room beside the split handle.
+    const cut = left + (right - left) * Number(divider.getAttribute("aria-valuenow")) / 100;
+    if (cut - 46 >= Math.max(start, rtl ? rail.right : 0) + 20) x = Math.min(x, cut - 46);
+    else x = Math.max(x, cut + 46);
+  }
+  return { x, y: (top + bottom) / 2 - origin.top, width: end - start };
+}
+
+// Recompute the geographic center without reopening the profile or article.
+function positionPlace(p) {
+  const pin = locationHistory?.pointFor(p), area = focusArea();
   zoom = clamp(
-    (p.city ? 20 : clamp(85 / Math.max(1, p.size), 6, 25)) / base,
+    (pin ? 12 : p.city ? 20 : clamp(85 / Math.max(1, p.size), 6, 25)) / base,
     0.45,
     48,
   );
   scale = zoom * base;
-  cx = p.x - (W > 760 ? (language === "ar" ? -155 : 155) : 0) / scale;
-  cz = p.z + (W <= 760 ? 100 : 0) / scale;
-  adjust();
+  cx = (pin || p).x - (area.x - W / 2) / scale;
+  cz = (pin || p).z - (area.y - mid) / scale;
+  adjust(p.id);
+}
+function focusPlace(p) {
   openPlace(p);
+  positionPlace(p);
+}
+// Explicit dismissal also cancels the selection saved while a map loads.
+function dismissPlace() {
+  document.dispatchEvent(new Event("atlas-dismiss"));
+  focusedPlaceId = "";
+  target = null;
+  closePlace();
 }
 function closePlace() {
   if ($("viewer").open) $("viewer").close();
+  clearTimeout(backgroundDelay);
+  cancelArticle();
   stamp = "";
   request++;
   selected = null;
@@ -229,25 +307,41 @@ const wiki = (t) =>
 function openPlace(p) {
   let id = ++request;
   stamp = "";
+  if (p.id !== focusedPlaceId) focusedPlaceId = "";
   selected = p;
+  document.dispatchEvent(new Event("atlas-place"));
   schedule();
   $("tip").hidden = true;
   $("detail").hidden = false;
   $("detail").scrollTop = 0;
+  $("story").scrollTop = 0;
   let r = p.city ? region(p.x, p.z) : p,
     n = p.name || "Unnamed area",
-    note = period(n, year),
-    topic = note?.[3] || p.wiki || n;
-  const display = place(p.name) || t("Unnamed area");
+    note = p.pleiades ? null : period(n, year),
+    qualification = !p.city && Object.hasOwn(qualifications, n) ? qualifications[n] : null,
+    unverified = !p.city && p.name && !note && !p.wiki && !qualification?.topic &&
+      [1492, 1500, 1530, 1600].includes(shown) &&
+      (p.x < -28 || (p.x >= 110 && p.x <= 155 && p.z > 9)),
+    topic = !p.name || p.pleiades ? null :
+      qualification && Object.hasOwn(qualification, "topic") ? qualification.topic :
+        note?.[3] || p.wiki || (cliopatria.includes(shown) || unverified ? null : n);
+  cancelArticle(topic ? language + "|" + topic : null);
+  const display = placeLabel(p) || t("Unnamed area");
   let body = note
     ? "<p>" +
       esc(noteText(note)) +
       "</p><p class=meta>" +
       t("Period reference") +
       " · " +
-      link(wiki(topic), topic) +
+      link(wiki(note[3]), note[3]) +
       "</p>"
     : "";
+  if (!p.city) body += sourceNote(p, qualification);
+  if (unverified)
+    body += '<p class="meta reconstructed">' +
+      t("This is a reconstruction. Some names come from later periods. The lines do not establish jurisdiction.") +
+      "</p>";
+  if (p.pleiades) body += siteContext(p);
   if (p.city || !p.name)
     body +=
       "<p>" +
@@ -256,7 +350,7 @@ function openPlace(p) {
           ? t(
               "{0} falls within {1} on the {2} map.",
               display,
-              place(r.name),
+              regionName(r.name),
               date(shown),
             )
           : t("The map of {0} gives no territory name here.", date(shown)),
@@ -264,7 +358,12 @@ function openPlace(p) {
       "</p>";
   else {
     const dates = [...new Set(catalog[n] || [])],
-      near = cities.filter((c) => region(c.x, c.z)?.name === n);
+      near = [];
+    for (const c of cities) {
+      if (c.x < p.box[0] || c.x > p.box[2] || c.z < p.box[1] || c.z > p.box[3]) continue;
+      if (region(c.x, c.z)?.id === p.id) near.push(c);
+      if (near.length === 8) break;
+    }
     body +=
       "<p>" +
       esc(t("{0} appears on the {1} map.", display, date(shown))) +
@@ -279,7 +378,6 @@ function openPlace(p) {
           t(
             "Mapped cities include {0}.",
             near
-              .slice(0, 8)
               .map((c) => place(c.name))
               .join(language === "ar" ? "، " : ", "),
           ),
@@ -298,7 +396,7 @@ function openPlace(p) {
         ) +
         "</div>";
   }
-  let adjacent = rows.history?.[[p.x, p.z]],
+  let adjacent = p.pleiades ? null : rows.history?.[[p.x, p.z]],
     i = years.indexOf(shown);
   if (adjacent?.some(Boolean)) {
     body +=
@@ -313,20 +411,21 @@ function openPlace(p) {
           "<p>" +
           date(years[i + (j ? 1 : -1)]) +
           " · " +
-          esc(place(label)) +
+          esc(regionName(label)) +
           "</p>";
   }
   if ($("viewer").open) $("viewer").close();
   $("story").innerHTML =
     "<small>" +
-    t(p.city ? "CITY" : "TERRITORY") +
+    t(p.pleiades ? "Ancient site" : p.city ? "CITY" : "TERRITORY") +
     " · " +
     date(year) +
     "</small><h2>" +
     esc(display) +
-    '</h2><div id="exhibits"></div>' +
+    '</h2><div id="exhibits"></div><button id="historyHere"><span></span>' +
+    esc(t("History at a point")) + "</button>" +
     body +
-    (p.name
+    (topic
       ? '<div id="extra"><p class="meta">' +
         t("Loading illustrated background…") +
         '</p></div><a id="readMore" target="_blank" rel="noopener" href="' +
@@ -336,17 +435,55 @@ function openPlace(p) {
         "</a>"
       : "");
   exhibits(p, r);
+  if (p.pleiades) showSite(p);
+  icon($("historyHere").firstElementChild, "history");
+  $("historyHere").onclick = () => {
+    const point = locationHistory.pointFor(p) || p;
+    locationHistory.open(point.x, point.z);
+  };
   clearTimeout(backgroundDelay);
-  if (p.name) {
+  if (topic) {
     localArt(n, year);
     backgroundDelay = setTimeout(() => {
       if (id === request) background(topic, id);
     }, 250);
   }
 }
-let backgroundDelay;
-async function article(topic, lang) {
-  const options = { credentials: "omit", signal: AbortSignal.timeout(7500) };
+let backgroundDelay, activeArticle;
+const articleCache = new Map();
+function cancelArticle(keep) {
+  if (activeArticle && activeArticle.key !== keep) {
+    activeArticle.controller.abort();
+    activeArticle = null;
+  }
+}
+function article(topic, lang) {
+  const key = lang + "|" + topic;
+  if (articleCache.has(key)) {
+    const result = articleCache.get(key);
+    articleCache.delete(key);
+    articleCache.set(key, result);
+    return Promise.resolve(result);
+  }
+  if (activeArticle?.key === key) return activeArticle.job;
+  cancelArticle();
+  const controller = new AbortController(), task = { key, controller };
+  const timeout = setTimeout(() => controller.abort(), 7500);
+  activeArticle = task;
+  task.job = requestArticle(topic, lang, controller.signal).then((result) => {
+    if (!controller.signal.aborted) {
+      articleCache.set(key, result);
+      if (articleCache.size > 24) articleCache.delete(articleCache.keys().next().value);
+    }
+    return result;
+  }).finally(() => {
+    clearTimeout(timeout);
+    if (activeArticle === task) activeArticle = null;
+  });
+  return task.job;
+}
+async function requestArticle(topic, lang, signal) {
+  const options = { credentials: "omit", signal };
   let title = topic;
   if (lang !== "en") {
     const query = new URLSearchParams({
@@ -363,6 +500,7 @@ async function article(topic, lang) {
       "https://en.wikipedia.org/w/api.php?" + query,
       options,
     );
+    if (!res.ok) throw Error("Article links unavailable");
     title = (await res.json()).query?.pages?.[0]?.langlinks?.[0]?.title;
     if (!title) throw Error("No linked article");
   }
@@ -456,12 +594,6 @@ async function background(topic, id) {
         "</p>";
   }
 }
-initLanguage();
-terrain.onload = schedule;
-terrain.src = "terrain.webp";
-window.addEventListener("resize", resize);
-resize();
-setYear(year);
 
 // Earliest applicable illustration year. Photographs are present-day views unless identified otherwise.
 const views = `Rome|80|Colosseum
@@ -568,5 +700,6 @@ function localArt(name, y) {
         "</a>"
       : esc(license)) +
     "</figcaption>";
+  handleMissingImage(fig.querySelector("img"));
   $("extra").before(fig);
 }

@@ -1,0 +1,1 @@
+receiveHistory("ne/-12_2","d2bcbf3e5afa42fe",{"path":["H+PAFbirBUc0eQHVAcwBDpcBPzu3AQ4jInwoHBZ1WHq+AWwHZpQBAC7tATp9UG8DMw89jQEFO4oBZ05pPWGfAT/ZAh5PFa4BgwG8AQ7KAV2IBiwH38AVxLQFWRIMcRtJlAEXQFZpbA=="],"rows":{"2022":[[0,93,"New Zealand"]]}})

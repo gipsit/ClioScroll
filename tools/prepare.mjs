@@ -95,9 +95,11 @@ write(
     ",catalog=" +
     JSON.stringify(catalog),
 );
-await sharp("relief/SR_50M.tif")
+const terrain = await sharp("relief/SR_50M.tif")
   .resize(5400)
   .greyscale()
   .linear(2.1, -302)
   .webp({ quality: 82 })
-  .toFile(out + "/terrain.webp");
+  .toBuffer();
+// A separate file:// image makes the Canvas unreadable in some browsers.
+write("terrain", 'terrain.src = "data:image/webp;base64,' + terrain.toString("base64") + '";\n');

@@ -59,6 +59,16 @@ function t(key, ...args) {
 function place(name) {
   return translated(placeNames, name) || name;
 }
+function regionName(name) {
+  const title = typeof qualifications !== "undefined" && qualifications[name]?.title;
+  return translated(placeNames, name) || title || name;
+}
+function placeLabel(p) {
+  return p.city ? place(p.name) : regionName(p.name);
+}
+function localText(values) {
+  return values[allowed.indexOf(language)] || values[0];
+}
 function noteText(n) {
   return translated(localNotes, n[0] + "|" + n[1]) || n[4];
 }
@@ -124,13 +134,19 @@ function initLanguage() {
       el.innerHTML = language === "en" ? html : t("guide" + i, ...links);
     });
     guide.querySelector(".close").setAttribute("aria-label", t("Close"));
-    let credit = guide.querySelector('[href="annual/SOURCES.txt"]');
-    if (credit) credit.textContent = t("Data credits");
+    for (const credit of guide.querySelectorAll('[href="annual/SOURCES.txt"], [href="credits/sources.txt"], [href="credits/site-aliases.txt"]'))
+      credit.textContent = t("Data credits");
+    guide.querySelector('[href$="main.zip"]').textContent = t("project ZIP");
+    guide.querySelector('[href="credits/archive.txt"]').textContent = t("Archive rights");
+    guide.querySelector('[href="coverage.json"]').textContent = t("translation counts");
     $("number").setCustomValidity("");
     $("when").dir = language === "ar" ? "rtl" : "ltr";
+    document.dispatchEvent(new Event("atlas-language"));
     if (refresh) {
-      if (selected && innerWidth > 760 && wasRTL !== (language === "ar"))
-        cx += (language === "ar" ? 310 : -310) / scale;
+      if (selected && innerWidth > 760 && wasRTL !== (language === "ar")) {
+        if (selectionFocused()) positionPlace(selected);
+        else cx = clamp(cx + (language === "ar" ? 310 : -310) / scale, -178, 178);
+      }
       stop();
       hideSearch();
       layers(false);
@@ -145,4 +161,5 @@ function initLanguage() {
     apply(select.value, true);
   };
   apply(readLanguage(document, localStore()), false);
+  return apply;
 }

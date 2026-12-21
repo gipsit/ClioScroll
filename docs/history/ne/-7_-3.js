@@ -1,0 +1,1 @@
+receiveHistory("ne/-7_-3","b563cad755c2f1cb",{"path":["EsP9CvnYA7UBowGhASPFARPVAcoBoQGUAoAClgHcAUjqAjvqAbIJp+cBqQgAnQK1AvMEowGNAnl97QGVAdUBv50C1u0BpA8=","B5PqDIHgA+4BlgF6fqQBjgK2AvQEAJ4C1wXopAE="],"rows":{"2022":[[0,16,"United States"],[1,109,"Mexico"]]}})

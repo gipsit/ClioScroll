@@ -1,0 +1,24 @@
+{
+  "name": "clioscroll",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tools/*.test.cjs tools/test.cjs",
+    "test:browser": "node tools/regression.cjs && node tools/browser.cjs && node tools/languages.cjs && node tools/explore.cjs && node tools/time.cjs && node tools/living.cjs && node tools/journeys.cjs && npm run test:interactive",
+    "test:living": "node --test tools/content.test.cjs && node tools/living.cjs",
+    "test:journeys": "node --test tools/journeys.test.cjs tools/quiz.test.cjs && node tools/journeys.cjs",
+    "test:interactive": "node tools/interactive.cjs && node tools/offline.cjs",
+    "test:sources": "node --test tools/sources/*.test.cjs tools/sources/site-aliases/*.test.cjs",
+    "test:archive": "node --test tools/archive/*.test.cjs",
+    "coverage": "node tools/coverage.cjs",
+    "packs": "node tools/packs.cjs",
+    "verify": "npm test && npm run test:sources && npm run test:archive && npm run coverage && npm run packs && npm run test:browser",
+    "release": "node tools/release.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}

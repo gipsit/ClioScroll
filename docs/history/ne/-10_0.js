@@ -1,0 +1,1 @@
+receiveHistory("ne/-10_0","879288c630cfbded",{"path":["CZ/8EL6XAawCaF4JX2apAjhjMnchP3WcApUBBuf8EJabAZMBngEApwE2FTAALiAHtfYQpqQBSSID0wFeKCYiDzolLgrRjBGciwHDATBbB0ejARpjIB/MAiYcSgNINUgH14wRpJMBKSRRdwsxkgE9UCJZogEJx4QR2IsBgQEQFWEoNTgXYh42LAMmWzA="],"rows":{"2022":[[0,165,"French Polynesia"]]}})

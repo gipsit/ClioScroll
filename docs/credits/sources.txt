@@ -1,0 +1,69 @@
+ClioScroll 2.0 • Sources for the extended historical atlas
+Collected 20 December 2026. Individual sources remain under the terms below.
+The application license does not replace these terms. No endorsement is implied.
+
+Seshat Global History Databank, Cliopatria v0.2.2
+James S. Bennett, Erin Mutch, Andrew Tollefson, Ed Chalstrey, Majid Benam, Enrico Cioni, Jenny Reddish, Jakob Zsambok, Jill Levine, C. Justin Cook, Pieter François, Daniel Hoyer and Peter Turchin. Scientific Data 12, 247 (2025).
+https://doi.org/10.1038/s41597-025-04516-9
+https://github.com/Seshat-Global-History-Databank/cliopatria/releases/tag/v0.2.2
+https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/LICENSE.md
+https://creativecommons.org/licenses/by/4.0/
+CC BY 4.0. Selected POLITY records with inclusive source-year windows at 62 additional dates. Redundant parent aggregates omitted. Boundaries rounded to 0.001°, converted to paths and sampled for label points. Source area values in square kilometres are rounded for display. The records are historical interpretations sampled at variable intervals. A year within a window is not a survey for that exact date. Coverage is incomplete. Blank land is shown against a modern public-domain coastline. Sources use different conventions for borders, names, dependencies and historical periods. Do not infer the precise date or cause of a border change from a difference between maps.
+
+The empire profiles use a separate selection of 1,290 original source intervals. Their polygons are simplified for display and rounded to 0.01°. For the grouped British, Spanish, Holy Roman and First French series, the members represented can change between observations. The Eastern Roman and Byzantine series are presented together. Area values refer to mapped components only. A change can result from gaps, grouping or generalization. It cannot independently establish the dates, size or peak of an entire empire. Year zero is omitted. Source windows ending at zero are shown through 1 BCE. A source interval can extend beyond the last selectable year of 2022.
+
+Pleiades, a gazetteer of past places. © The contributors.
+Pleiades datasets, v4.1. https://github.com/isawnyu/pleiades.datasets/releases/tag/v4.1
+https://pleiades.stoa.org/downloads
+https://doi.org/10.5281/zenodo.1193921
+https://creativecommons.org/licenses/by/3.0/
+CC BY 3.0. The original place page linked from each entry lists authors and contributors. Short descriptions are from the English catalog with whitespace normalized. Selected settlements with a certain association, a precise point, a reported accuracy radius of at most 500 m and bounded dates. One point per entry. Coordinates rounded to 0.001° for the atlas. Date bounds describe the evidence associated with that point. The evidence may be discontinuous. It cannot establish exact foundation or abandonment. Particularly strong coverage in the ancient Mediterranean.
+
+Tristan Hotham, Every Battle, from Wikidata
+https://github.com/Tristan-Hotham/every-battle/tree/67bf276d93ef942dc592d1732630e05c530a1fc5
+https://creativecommons.org/licenses/by/4.0/
+CC BY 4.0 adaptation of data/battles.csv. Selection requires a date, the item's own coordinates, a named conflict and at least ten Wikimedia sitelinks. Coordinates rounded to 0.001°. Astronomical years converted to BCE/CE without year zero. The year may represent the start of a longer action. Coordinates are approximate. Coverage is selective and uneven, with particular overrepresentation of recent European conflicts. The original Wikipedia casualty tables are not used.
+
+Wikidata contributors. https://www.wikidata.org/
+https://creativecommons.org/publicdomain/zero/1.0/
+CC0. Selected labels, geographic names and descriptions from Wikidata. Item IDs in the data provide stable references. Interlanguage matching is approximate and some original names remain untranslated.
+
+National Geophysical Data Center / World Data Service (NGDC/WDS), NCEI/WDS Global Significant Earthquake Database. NOAA National Centers for Environmental Information.
+https://doi.org/10.7289/V5TD9V7K
+https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/earthquakes
+Published event facts from HazEL with coordinates and a catalog magnitude of 7.5 or greater through 2022. Position rounded to 0.001°. These are reconstructed historical estimates or instrumental measurements. Magnitude scales vary. Locality labels are those of the catalog and may use modern names. No NOAA imagery or endorsement.
+
+Battle details
+The compact participant lists use non-deprecated Wikidata P710 statements (preferred rank where present) with English labels. Labels in French and Arabic are included when available. Lists are partial. A name may represent a broad polity, army, military unit, individual or modern name used in the catalog. These are not a complete order of battle and do not identify sides. Generic roles, unsuitable items and duplicate modern United Kingdom entries were omitted. Wikidata P1346 is not used to infer a victory. Short outcomes in outcomes.txt are independent, trilingual summaries with a specific reference link per event. Where the item has a dedicated journey step, the scene and its sources provide additional context. No outcome is inferred from names, colors, changes in boundaries or subsequent events.
+
+Editorial cautions and corrections
+On the 1521, 1526, 1560 and 1571 maps, the Cliopatria item for Maynila includes disconnected components in the Ryukyu Islands. The atlas retains only its original Luzon polygon. The omitted components are not reassigned. The combined source area is withheld on all four maps. Compare the geography of Manila and the history of Shuri Castle in the Ryukyu Kingdom.
+https://rssoncr.psa.gov.ph/system/files/publication/2026%20Countryside%20in%20Figures%20-%20City%20of%20Manila.pdf#page=18
+https://oki-park.jp/userfiles/files/pdf/shurijo/download/2017-18_event_all.pdf#page=2
+
+Historical map names can be ambiguous. Early labels such as Montana, Missouri and Alabama should not be read as references to modern US states. The derived labels distinguish the Liu Song dynasty from the later Song dynasty and the states of Wey (衛) and Wei (魏). North Korea and the Belgian Congo are given their historical names in the display. Original data keys remain in the source tables.
+https://afe.easia.columbia.edu/timelines/images/china-chronology-tanner.pdf
+https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/d8910f96-a4d0-4c6a-82df-c0fa3f1b2125/content#page=3
+https://metadata.un.org/skosmos/unms/en/page/408?clang=en
+https://postalmuseum.si.edu/exhibition/international-philately-africa-middle-africa/democratic-republic-of-the-congo
+
+Capitals and seats are selected examples. The site of the medieval capital of Mali is disputed. Niani in present-day Guinea is one proposed location.
+https://journals.openedition.org/palethnologie/pdf/6320#page=5
+
+Names and dates
+The editorial translations include conventional names and approximate transliterations. The atlas keeps original map labels for matching. Some earlier names project later geographic or political concepts into the past. A matching source year does not make a label historically exact. The atlas identifies selected inconsistencies in the profiles, including the 1492 Métis label and 1871 German Africa label. Other source errors may remain. In particular, boundaries and names in records of Indigenous communities are approximate and do not establish jurisdiction. Consult the communities and original historical evidence.
+https://www.metisnation.ca/what-we-do/international-efforts/international-timeline/
+https://www.bundesarchiv.de/assets/bundesarchiv/de/Downloads/Beitraege/deutsche-in-afrika.pdf#page=5
+https://aiatsis.gov.au/explore/map-indigenous-australia
+
+Further label checks
+Some labels in the source files are misspelled, displaced, or used outside the period they describe. The atlas preserves their original keys for matching and records selected display corrections and qualifications in tools/sources/qualifications.json. Sources for specific entries are linked from the corresponding profiles. Spelling corrections leave the original outline unchanged. Where an area cannot be identified, the atlas says so. In particular, “?” in 200 BCE is unidentified. “M?ori” on the 1878 map is displayed as Māori. The 1804 French Louisiana entry combines unrelated areas. It must not be used to reconstruct the Louisiana Purchase.
+For comparison, see the following historical and geographic references.
+https://teara.govt.nz/en/history/page-1
+https://www.archives.gov/milestone-documents/joint-resolution-for-annexing-the-hawaiian-islands
+https://cdn.un.org/unyearbook/yun/pdf/1947-48/1947-48_765.pdf#page=1
+https://qdl.qa/en/historical-profile-oman
+https://guides.loc.gov/virgin-islands-state-guide/introduction
+https://guides.loc.gov/louisiana-purchase-legislative-timeline/1803-1804
+https://sahistory.org.za/article/sotho-south-sotho-or-basotho
+https://scov.gov.vn/dat-nuoc-con-nguoi/con-nguoi-viet-nam/hai-ba-trung-va-cuoc-khoi-nghia-chong-quan-han.html

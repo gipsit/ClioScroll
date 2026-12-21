@@ -4,9 +4,20 @@ const $ = (id) => document.getElementById(id),
   ctx = map.getContext("2d"),
   terrain = new Image();
 const icons = {
+  locate: "M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
+  gallery: "M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16 8h.01",
+  event: "M5 21V3m0 1q4-3 8 0t7 0v10q-4 3-8 0t-7 0",
   search: "M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0",
   layers: "M12 3L2 8l10 5 10-5z M2 12l10 5 10-5M2 16l10 5 10-5",
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6M12 7v.5",
+  explore: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M17 7l-3 7-7 3 3-7zM12 12h.01",
+  bookmark: "M6 3h12v18l-6-4-6 4z",
+  share: "M6 11v10h12V11M12 15V3M7 8l5-5 5 5",
+  style: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 3v18M15 6v12M18 8v8",
+  up: "M5 15l7-7 7 7",
+  down: "M5 9l7 7 7-7",
+  edit: "M4 20l1-5L17 3l4 4L9 19zM14 6l4 4",
+  remove: "M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7",
   plus: "M5 12h14M12 5v14",
   minus: "M5 12h14",
   globe:
@@ -18,6 +29,9 @@ const icons = {
   play: "M7 4l13 8-13 8Z",
   pause: "M7 5h3v14H7zM14 5h3v14h-3z",
   calendar: "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4",
+  compare: "M12 2v20M7 5H3v14h4M17 5h4v14h-4M9 12H5l2-2m-2 2 2 2M15 12h4l-2-2m2 2-2 2",
+  sliders: "M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10M7 3h4v4H7zM13 10h4v4h-4zM7 17h4v4H7z",
+  history: "M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2",
 };
 function icon(el, key) {
   el.innerHTML =
@@ -39,12 +53,13 @@ const esc = (s) =>
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
   last = years.at(-1),
   cache = new Map(),
-  pending = new Set();
+  pending = new Map();
 let year = 1914,
   shown = null,
   rows = [],
   cities = [],
   selected = null,
+  drawsPleiades = false,
   W,
   H,
   mid,
@@ -59,65 +74,31 @@ let year = 1914,
   timer,
   speed = 1,
   request = 0;
-const palette = [
-  "#cb9775",
-  "#94b18e",
-  "#cbb177",
-  "#b18faa",
-  "#7eafa8",
-  "#c58278",
-  "#8ca8bf",
-  "#ada66e",
-  "#b7a7cb",
-  "#d4a36d",
-  "#8daea0",
-  "#c99c9c",
-];
-const colors = {
-  "Russian Empire": "#a5b583",
-  Russia: "#a5b583",
-  Canada: "#cf8882",
-  "United States": "#82abc3",
-  Mexico: "#d7b26c",
-  Brazil: "#92b788",
-  Argentina: "#a999c6",
-  "Republic of China": "#dfb762",
-  China: "#dfb762",
-  "British Raj": "#d68883",
-  Australia: "#d39a87",
-  "Ottoman Empire": "#79b4af",
-  "German Empire": "#b39ac0",
-  France: "#82aace",
-  "Roman Empire": "#d17b69",
-  "Han dynasty": "#dcb35f",
-  "Parthian Empire": "#73afa3",
-  Mongolia: "#af94b2",
-  Greenland: "#b8bfb3",
-};
-function color(n) {
-  return !n
-    ? "#93988b"
-    : colors[n] ||
-        palette[
-          [...n].reduce((v, c) => (v * 31 + c.charCodeAt(0)) >>> 0, 0) %
-            palette.length
-        ];
+let mapTheme = "classic", mapPalette = "standard";
+let comparison = null, locationHistory = null, livingEvents = null, historicMaps = null;
+let focusedPlaceId = "";
+function selectionFocused() {
+  return !!selected && selected.id === focusedPlaceId;
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(draw);
 }
 function resize() {
+  cancelFade();
   W = map.clientWidth;
   H = map.clientHeight;
-  mid = (H - (W <= 760 ? 78 : 136)) / 2;
+  const short = innerHeight <= 520;
+  mid = (H - (short ? 100 : W <= 760 ? 78 : 136)) / 2;
   dpr = Math.min(devicePixelRatio, 2);
   map.width = W * dpr;
   map.height = H * dpr;
   base =
-    W < 760
+    short ? Math.max(0.4, Math.min(W / 364, (H - 110) / 148))
+    : W <= 760
       ? Math.max(W / 355, (H - 180) / 155)
       : Math.min(W / 364, (H - 115) / 128);
   scale = base * zoom;
+  if (selectionFocused()) positionPlace(selected);
   marks();
   schedule();
 }
@@ -127,7 +108,11 @@ function project(x, z) {
 function invert(x, z) {
   return [cx + (x - W / 2) / scale, cz + (z - mid) / scale];
 }
-function adjust() {
+// Manual pan, zoom and fit-world all pass through here without a focus ID.
+function adjust(focusId = "") {
+  cancelFade();
+  focusedPlaceId = focusId;
+  if (!focusId && target?.focus) delete target.focus;
   cx = clamp(cx, -178, 178);
   cz = clamp(cz, -78, 72);
   schedule();
@@ -143,13 +128,17 @@ function magnify(f, x = W / 2, z = mid) {
 function home() {
   cx = 0;
   cz = -12;
-  zoom = Math.min(W / 366, (H - 155) / 144) / base;
+  zoom = Math.max(0.01, Math.min(W / 366, (H - (innerHeight <= 520 ? 110 : 155)) / 144) / base);
   scale = zoom * base;
   adjust();
 }
-function paint(c, s, focus = null) {
-  c.fillStyle = "#16394f";
-  c.fillRect(-2000, -2000, 4000, 4000);
+function paint(c, s, focus = null, data = rows, mapYear = shown, muted = false) {
+  const theme = mapThemes[mapTheme], colors = regionColors(data, mapTheme, mapPalette);
+  c.save();
+  c.resetTransform();
+  c.fillStyle = theme.sea;
+  c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+  c.restore();
   if ($("grid").checked) {
     c.beginPath();
     for (let x = -180; x <= 180; x += 15) {
@@ -160,7 +149,7 @@ function paint(c, s, focus = null) {
       c.moveTo(-180, z);
       c.lineTo(180, z);
     }
-    c.strokeStyle = "#b8d9e31a";
+    c.strokeStyle = theme.grid;
     c.lineWidth = 0.75 / s;
     c.stroke();
   }
@@ -169,7 +158,7 @@ function paint(c, s, focus = null) {
     z0 = -m.f / m.d,
     x1 = x0 + c.canvas.width / m.a,
     z1 = z0 + c.canvas.height / m.d;
-  const visible = rows.filter(
+  const visible = data.filter(
     (r) =>
       r.box[2] >= x0 &&
       r.box[0] <= x1 &&
@@ -177,18 +166,18 @@ function paint(c, s, focus = null) {
       r.box[1] <= z1 &&
       r.box[1] < 60,
   );
-  if (annual.includes(shown) && coast) {
-    c.fillStyle = "#93988b";
+  if (usesCoast(mapYear) && coast) {
+    c.fillStyle = theme.neutral;
     c.fill(coast, "evenodd");
   }
   for (let r of visible) {
-    c.fillStyle = $("borders").checked ? color(r.name) : "#a6ac95";
+    c.fillStyle = $("borders").checked && !muted ? colors.get(r) : theme.land;
     c.fill(r.path, "evenodd");
   }
   if ($("relief").checked && terrain.naturalWidth) {
     c.save();
     c.globalCompositeOperation = "overlay";
-    c.globalAlpha = 0.68;
+    c.globalAlpha = muted || mapPalette === "accessible" ? 0.28 : 0.68;
     c.drawImage(
       terrain,
       0,
@@ -204,7 +193,7 @@ function paint(c, s, focus = null) {
   }
   for (let r of visible) {
     c.strokeStyle = $("borders").checked ? "#392e2caf" : "#0d2e4033";
-    c.lineWidth = 1.25 / s;
+    c.lineWidth = (mapPalette === "accessible" ? 2 : 1.25) / s;
     c.stroke(r.path);
     if ($("borders").checked) {
       c.strokeStyle = "#fff2cfbb";
@@ -226,22 +215,18 @@ const oceans = [
   ["PACIFIC OCEAN", 162, 4],
   ["ARCTIC OCEAN", 65, -81],
 ];
-const aliases = {
-  "United Kingdom of Great Britain and Ireland": "United Kingdom",
-  "United States of America": "United States",
-  "Republic of China": "China",
-  "Dominion of Newfoundland": "Newfoundland",
-  "Austro-Hungarian Empire": "Austria-Hungary",
-  "Kingdom of Italy": "Italy",
-  "Arabia (Nejd)": "Nejd",
-};
 // Reuse the terrain and polygon raster during short pans. Text and hit targets stay crisp.
 const backdrop = document.createElement("canvas");
+const pad = 96;
 let stamp = "",
   anchorX = 0,
   anchorZ = 0;
 function geography() {
+  const muted = comparison?.difference();
   const key = [
+    muted,
+    mapTheme,
+    mapPalette,
     shown,
     rows.length,
     W,
@@ -249,12 +234,11 @@ function geography() {
     dpr,
     scale,
     terrain.naturalWidth,
-    selected?.name,
+    selected?.id,
     $("grid").checked,
     $("relief").checked,
     $("borders").checked,
   ].join("|");
-  const pad = 96;
   if (
     key !== stamp ||
     Math.abs(cx - anchorX) * scale > pad ||
@@ -269,28 +253,48 @@ function geography() {
     c.scale(dpr, dpr);
     c.translate(pad + W / 2 - cx * scale, pad + mid - cz * scale);
     c.scale(scale, scale);
-    paint(c, scale, selected);
+    paint(c, scale, selected, rows, shown, muted);
   }
-  ctx.drawImage(
-    backdrop,
+  const rect = [
     Math.round((anchorX - cx) * scale) - pad,
     Math.round((anchorZ - cz) * scale) - pad,
     backdrop.width / dpr,
     backdrop.height / dpr,
-  );
+  ];
+  ctx.drawImage(backdrop, ...rect);
+  return rect;
 }
 function draw() {
   frame = 0;
   hits = [];
+  // Track the actual labels drawn across both halves of a comparison.
+  drawsPleiades = false;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  geography();
+  const rect = geography();
+  if (comparison?.ready()) comparison.draw(rect);
+  else {
+    historicMaps?.draw(ctx, project, scale);
+    drawLabels(ctx);
+  }
+  document.dispatchEvent(new Event("atlas-draw"));
+}
+function drawLabels(ctx, features = rowsBySize, towns = cities, focus = selected, targets = hits) {
+  // Reserve the selected pin before laying out text. A name can share its
+  // own marker but must clear the ring. The physical map edge always wins.
+  const pin = focus?.city ? focus : livingEvents?.visiblePin(),
+    [px, py] = pin ? project(pin.x, pin.z) : [],
+    gap = pin?.city ? 14 : 23,
+    coversPin = (x, y, w, h) => pin &&
+      Math.abs(x - px) < w / 2 + gap && Math.abs(y - py) < h / 2 + gap;
+  function fits(m, x, y) {
+    return x - Math.max(m.width / 2, m.actualBoundingBoxLeft) >= 2 &&
+      x + Math.max(m.width / 2, m.actualBoundingBoxRight) <= W - 2 &&
+      y - m.actualBoundingBoxAscent >= 2 && y + m.actualBoundingBoxDescent <= H - 2;
+  }
   const used = [],
     put = (x, y, w, h) => {
       if (
-        x + w / 2 < 0 ||
-        x - w / 2 > W ||
-        y + h / 2 < 0 ||
-        y - h / 2 > H ||
+        x - w / 2 < 0 || x + w / 2 > W || y - h / 2 < 0 || y + h / 2 > H ||
         used.some(
           ([a, b, c, d]) =>
             Math.abs(x - a) < (w + c) / 2 && Math.abs(y - b) < (h + d) / 2,
@@ -304,21 +308,36 @@ function draw() {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
-  if ($("names").checked && scale < 14)
+  if ($("names").checked && scale >= 1.8 && scale < 14)
     for (let [name, a, b] of oceans) {
       let [x, y] = project(a, b);
       ctx.font = "italic 13px Georgia";
       ctx.letterSpacing = language === "ar" ? "0px" : "2.4px";
-      ctx.fillStyle = "#99bccbd9";
-      ctx.fillText(t(name), x, y);
+      ctx.fillStyle = mapThemes[mapTheme].ocean;
+      const label = t(name), m = ctx.measureText(label);
+      if (fits(m, x, y) && !coversPin(x, y, m.width, 20)) ctx.fillText(label, x, y);
     }
   if ($("towns").checked && scale >= 6)
-    for (let p of cities) {
+    for (let p of focus?.city ? [focus, ...towns.filter((p) => p !== focus)] : towns) {
       let [x, y] = project(p.x, p.z);
+      if (y < 12 || y > H - 12 || x > W - 6 || x < 6) continue;
       ctx.font = "500 14px system-ui";
       ctx.letterSpacing = "0px";
-      let w = ctx.measureText(place(p.name)).width;
-      if (!put(x + (w + 8) / 2, y, w + 26, 23)) continue;
+      const name = place(p.name), m = ctx.measureText(name);
+      let label;
+      for (const sign of [1, -1]) {
+        const offset = coversPin(x, y, 0, 23) ? Math.max(9, gap + 1 + (px - x) * sign) : 9;
+        const u = x + sign * (offset + m.width / 2);
+        if (!fits(m, u, y) || coversPin(u, y, m.width, 23)) continue;
+        const left = Math.min(x - 6, u - m.width / 2 - 5),
+          right = Math.max(x + 6, u + m.width / 2 + 5);
+        if (!put((left + right) / 2, y, right - left, 23)) continue;
+        targets.push([p, left, y - 11, right - left, 22]);
+        label = u;
+        break;
+      }
+      if (label === undefined) continue;
+      if (p.pleiades) drawsPleiades = true;
       ctx.beginPath();
       ctx.arc(x, y, 4, 0, 7);
       ctx.fillStyle = "#15212c";
@@ -328,16 +347,15 @@ function draw() {
       ctx.stroke();
       ctx.lineWidth = 3;
       ctx.strokeStyle = "#13202aee";
-      ctx.strokeText(place(p.name), x + 9 + w / 2, y);
+      ctx.strokeText(name, label, y);
       ctx.fillStyle = "#fff9e9";
-      ctx.fillText(place(p.name), x + 9 + w / 2, y);
-      hits.push([p, x - 9, y - 11, w + 24, 22]);
+      ctx.fillText(name, label, y);
     }
   if ($("names").checked)
-    for (let r of rowsBySize) {
+    for (let r of features) {
       if (!r.name || r.size * scale < 7) continue;
       let [x, y] = project(r.x, r.z),
-        name = place(aliases[r.name] || r.name);
+        name = regionName(aliases[r.name] || r.name);
       let size = clamp(9 + Math.sqrt(r.size * scale) * 1.1, 12, 22);
       ctx.font = "600 " + size + "px Georgia";
       ctx.letterSpacing = language === "ar" ? "0px" : size * 0.105 + "px";
@@ -352,21 +370,25 @@ function draw() {
           name.slice(i + 1).toUpperCase(),
         ];
       }
-      let w = Math.max(...lines.map((t) => ctx.measureText(t).width)),
+      const metrics = lines.map((t) => ctx.measureText(t)),
+        baseline = (i) => y + (i - (lines.length - 1) / 2) * (size + 2),
+        w = Math.max(...metrics.map((m) => m.width)),
         h = lines.length * (size + 2);
-      if (w > r.size * scale * 4.6 + 14 || !put(x, y, w + 16, h + 10)) continue;
-      ctx.strokeStyle = "#f6e7bfb0";
-      ctx.lineWidth = 2.1;
+      if (w > r.size * scale * 4.6 + 14 || coversPin(x, y, w, h) ||
+        !metrics.every((m, i) => fits(m, x, baseline(i))) || !put(x, y, w + 16, h + 10)) continue;
+      ctx.strokeStyle = mapPalette === "accessible" ? "#fffbed" : "#f6e7bfdd";
+      ctx.lineWidth = mapPalette === "accessible" ? 3.25 : 2.25;
       ctx.fillStyle = "#242523";
       lines.forEach((t, i) => {
-        let b = y + (i - (lines.length - 1) / 2) * (size + 2);
+        let b = baseline(i);
         ctx.strokeText(t, x, b);
         ctx.fillText(t, x, b);
       });
-      hits.push([r, x - w / 2, y - h / 2, w, h]);
+      targets.push([r, x - w / 2, y - h / 2, w, h]);
     }
-  if (selected?.city) {
-    let [x, y] = project(selected.x, selected.z);
+  if (focus?.city) {
+    let [x, y] = project(focus.x, focus.z);
+    if (x >= 0 && x <= W && y >= 0 && y <= H) targets.unshift([focus, x - 9, y - 9, 18, 18]);
     ctx.beginPath();
     ctx.arc(x, y, 8, 0, 7);
     ctx.fillStyle = "#f5c56f";
@@ -377,11 +399,11 @@ function draw() {
   }
 }
 let rowsBySize = [];
-function region(x, z) {
+function region(x, z, data = rows) {
   if (z > 60) return;
   ctx.save();
   ctx.resetTransform();
-  let r = rows.findLast(
+  let r = data.findLast(
     (r) =>
       x >= r.box[0] &&
       x <= r.box[2] &&
@@ -400,20 +422,30 @@ function hit(x, y) {
     )?.[0] || region(...invert(x, y))
   );
 }
-function status(s) {
+function status(s, kind = "") {
   $("status").textContent = s;
+  $("status").dataset.kind = kind;
   $("status").hidden = !s;
 }
 const decades = new Map();
 let coast = null,
   loadingCoast = false;
+function usesCoast(y) {
+  return annual.includes(y) || cliopatria.includes(y);
+}
 function ensureCoast() {
   if (coast || loadingCoast) return;
   loadingCoast = true;
   let s = document.createElement("script");
   s.src = "annual/land.js";
   s.onload = () => {
+    if (typeof coastPath !== "string" || !coastPath.startsWith("M") || !coastPath.endsWith("Z")) {
+      s.onerror();
+      return;
+    }
     coast = new Path2D(coastPath);
+    loadingCoast = false;
+    document.dispatchEvent(new Event("atlas-coast"));
     stamp = "";
     schedule();
     s.remove();
@@ -421,37 +453,59 @@ function ensureCoast() {
   s.onerror = () => {
     loadingCoast = false;
     s.remove();
+    document.dispatchEvent(new Event("atlas-coast"));
   };
   document.head.append(s);
 }
+function usableShape(d, x, z, size, box) {
+  return typeof d === "string" && d.startsWith("M") && d.endsWith("Z") &&
+    Number.isFinite(x) && Number.isFinite(z) && Number.isFinite(size) &&
+    Array.isArray(box) && box.length === 4 && box.every(Number.isFinite);
+}
 function registerDecade(k, pack) {
+  // Do not cache partial packs. Otherwise retry would keep using the bad copy.
+  const dates = annual.filter((y) => Math.floor(y / 10) * 10 === k);
+  if (!dates.length || !pack?.geometry || !pack.dates) return;
+  for (const y of dates) {
+    const entries = pack.dates[y];
+    if (!Array.isArray(entries) || !entries.length) return;
+    for (const entry of entries) {
+      const shape = pack.geometry[entry?.[0]];
+      if (!Array.isArray(entry) || typeof entry[1] !== "string" ||
+        !Array.isArray(shape) || !usableShape(...shape)) return;
+    }
+  }
   decades.set(k, pack);
   if (decades.size > 2) decades.delete(decades.keys().next().value);
-  let wanted = snapshot(years, year);
-  for (let y of Object.keys(pack.dates)) pending.delete(+y);
-  if (pack.dates[wanted]) useAnnual(wanted, pack);
 }
 function useAnnual(y, pack) {
   const data = pack.dates[y].map(([id, name, original, code]) => {
     const [d, x, z, size, box] = pack.geometry[id];
     return [name, d, x, z, size, "", box, 0, original, code];
   });
-  receive(y, data, pack.history[y]);
+  return receive(y, data, pack.history?.[y]);
 }
 function receive(y, data, history = {}) {
-  pending.delete(y);
+  if (!Array.isArray(data) || !data.length || !data.every((row) =>
+    Array.isArray(row) && typeof row[0] === "string" &&
+    usableShape(row[1], row[2], row[3], row[4], row[6])
+  )) return;
   cache.set(
     y,
     data.map(
-      ([name, d, x, z, size, parent, box, precision, original, code]) => ({
+      ([name, d, x, z, size, parent, box, precision, original, code], index) => ({
+        id: regionId(y, index),
         name,
+        d,
         path: new Path2D(d),
         x,
         z,
         size,
         parent,
         precision,
-        original,
+        ...(original && typeof original === "object"
+          ? { from: original.from, to: original.to, area: original.area, qid: original.qid, wiki: original.wiki }
+          : { original }),
         code,
         box,
       }),
@@ -459,190 +513,126 @@ function receive(y, data, history = {}) {
   );
   cache.get(y).history = history;
   if (cache.size > 5) cache.delete(cache.keys().next().value);
-  if (snapshot(years, year) === y) show(y);
+  return cache.get(y);
 }
-function fetchMap(y) {
-  $("tip").hidden = true;
-  if (annual.includes(y)) ensureCoast();
-  if (cache.has(y)) return show(y);
-  if (!target && selected) target = selected;
+// The data scripts register resources only. Multiple year requests can reuse
+// the same decade download without a late response changing the visible map.
+async function loadSnapshot(y) {
+  if (!years.includes(y)) throw new Error("Unknown map year");
+  if (cache.has(y)) return cache.get(y);
+  const grouped = annual.includes(y),
+    k = Math.floor(y / 10) * 10,
+    src = (grouped ? "annual/" + k : "data/" + y) + ".js?v=7";
+  if (grouped && decades.has(k)) return useAnnual(y, decades.get(k));
+  if (!pending.has(src)) {
+    const job = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const finish = (ok) => {
+        clearTimeout(timeout);
+        script.onload = script.onerror = null;
+        script.remove();
+        pending.delete(src);
+        if (ok) resolve();
+        else reject(new Error("Map unavailable: " + src));
+      };
+      const timeout = setTimeout(() => finish(false), 20000);
+      script.src = src;
+      script.onload = () => finish(true);
+      script.onerror = () => finish(false);
+      document.head.append(script);
+    });
+    pending.set(src, job);
+  }
+  await pending.get(src);
+  if (cache.has(y)) return cache.get(y);
+  if (grouped && decades.get(k)?.dates[y]) return useAnnual(y, decades.get(k));
+  throw new Error("Missing observation: " + y);
+}
+
+let target = null,
+  mapRequest = 0;
+
+function clearMap() {
+  shown = null;
+  rows = [];
+  rowsBySize = [];
+  cities = [];
+  hits = [];
+  $("sourceTag").textContent = "";
+  $("sourceTag").hidden = true;
+  comparison?.primaryChanged();
   closePlace();
-  status(t("Loading {0} map…", date(y)));
-  let k = Math.floor(y / 10) * 10;
-  if (annual.includes(y) && decades.has(k)) return useAnnual(y, decades.get(k));
-  if (
-    annual.includes(y) &&
-    [...pending].some(
-      (v) => annual.includes(v) && Math.floor(v / 10) * 10 === k,
-    )
-  )
-    return;
-  if (pending.has(y)) return;
-  pending.add(y);
-  let s = document.createElement("script");
-  s.src = annual.includes(y) ? "annual/" + k + ".js" : "data/" + y + ".js?v=2";
-  s.onload = () => s.remove();
-  s.onerror = () => {
-    pending.delete(y);
-    s.remove();
-    let wanted = snapshot(years, year);
-    if (
-      wanted === y ||
-      (annual.includes(y) &&
-        annual.includes(wanted) &&
-        Math.floor(wanted / 10) * 10 === k)
-    ) {
-      stop();
-      status(t("Map unavailable. Select the year again to retry."));
-      rows = [];
-      rowsBySize = [];
-      cities = [];
-      closePlace();
-      schedule();
-    }
-  };
-  document.head.append(s);
 }
-let target = null;
-function show(y) {
+
+async function fetchMap(y) {
+  const id = ++mapRequest;
+  $("tip").hidden = true;
+  if (usesCoast(y)) ensureCoast();
+  if (cache.has(y)) return show(y, cache.get(y));
+  if (!target && selected) target = selected;
+  clearMap();
+  map.setAttribute("aria-busy", "true");
+  status(t("Loading {0} map…", date(y)));
+  document.dispatchEvent(new Event("atlas-map-loading"));
+  let data;
+  try {
+    data = await loadSnapshot(y);
+  } catch {
+    if (id !== mapRequest) return;
+    // Retry explicit requests for this date only. A profile carried over
+    // from the previous map has no requested year and must stay closed.
+    if (target?.year !== year) target = null;
+    stop();
+    clearMap();
+    map.setAttribute("aria-busy", "false");
+    status(t("Map unavailable. Select the year again to retry."));
+    comparison?.primaryChanged(true);
+    document.dispatchEvent(new Event("atlas-map-failed"));
+    return;
+  }
+  if (id === mapRequest && snapshot(years, year) === y) show(y, data);
+}
+
+function resolvePlace(old) {
+  if (!old) return null;
+  if (typeof old.id === "string") {
+    const exact = (old.id.startsWith("c") ? cities : rows).find((p) => p.id === old.id);
+    if (exact) return exact;
+  }
+  // A source evidence window can end centuries before a modern namesake.
+  if (old.pleiades) return null;
+  if (Number.isFinite(old.x) && Number.isFinite(old.z)) {
+    if (old.city) {
+      const nearby = cities.find((p) => !p.pleiades && Math.hypot(p.x - old.x, p.z - old.z) < 0.025);
+      if (nearby) return nearby;
+    } else if (!old.fromSearch) {
+      const samePoint = region(old.x, old.z);
+      if (samePoint) return samePoint;
+    }
+  }
+  return old.name && (old.city ? cities : rowsBySize).find((p) => !p.pleiades && p.name === old.name);
+}
+
+function show(y, data) {
   stamp = "";
   shown = y;
-  rows = cache.get(y);
+  rows = data;
+  hits = [];
   rowsBySize = [...rows].sort((a, b) => b.size - a.size);
   cities = places(year);
   let info = boundaryInfo(year, y, 0);
-  status(year === y ? "" : t("Borders from {0}", date(y)));
+  map.setAttribute("aria-busy", "false");
+  status(year === y ? "" : t("Borders from {0}", date(y)), "date");
   $("sourceTag").textContent = info.when + " · " + info.source.split(" · ")[0];
+  $("sourceTag").hidden = false;
   $("sourceTag").title = t("Map sources and accuracy");
   $("sourceTag").onclick = () => $("about").click();
-  let old = target || selected;
-  let next =
-    old &&
-    (old.city ? cities : rowsBySize).find((p) => p.name === old.name && p.name);
-  if (!next && old?.city)
-    next = cities.find((p) => Math.hypot(p.x - old.x, p.z - old.z) < 0.025);
-  if (!next && old && !old.city && !old.fromSearch) next = region(old.x, old.z);
-  if (target?.fromSearch && next) focusPlace(next);
+  const next = resolvePlace(target || selected);
+  if ((target?.fromSearch || target?.focus) && next) focusPlace(next);
   else if (next) openPlace(next);
   else closePlace();
   target = null;
+  if (!results.hidden) searchPlaces();
+  document.dispatchEvent(new Event("atlas-map"));
   schedule();
 }
-const slider = $("time");
-slider.max = 100;
-let scrubTimer;
-function setYear(y, drag = false) {
-  clearTimeout(scrubTimer);
-  year = clamp(y || 1, years[0], last);
-  let mapYear = snapshot(years, year),
-    v = position(year);
-  slider.value = v;
-  slider.setAttribute("aria-valuetext", date(year));
-  $("when").textContent = date(year);
-  $("ticks").style.setProperty("--pct", v + "%");
-  $("prev").disabled = year === years[0];
-  $("next").disabled = year === last;
-  if (drag) {
-    clearTimeout(backgroundDelay);
-    status(t("Selecting {0}…", date(year)));
-    scrubTimer = setTimeout(() => fetchMap(mapYear), 90);
-  } else fetchMap(mapYear);
-}
-function marks() {
-  $("search").placeholder = t(
-    W < 1100 ? "Search places…" : "Search countries, empires, cities…",
-  );
-  let set =
-    W < 380 && language === "fr"
-      ? [-5000, 1500, 2022]
-      : W < 760
-        ? [-5000, 500, 1500, 2022]
-        : [-5000, -500, 500, 1000, 1500, 1800, 1914, 2022];
-  $("marks").replaceChildren();
-  $("ticks").replaceChildren();
-  years.forEach((y, i) => {
-    let left = position(y) + "%",
-      tick = document.createElement("i");
-    tick.style.left = left;
-    if (y < 1886 || y % 5 === 0) $("ticks").append(tick);
-    if (!set.includes(y)) return;
-    let b = document.createElement("button");
-    b.textContent = y < 0 ? date(y) : y;
-    b.style.left = left;
-    b.onclick = () => {
-      stop();
-      setYear(y);
-    };
-    $("marks").append(b);
-  });
-}
-slider.oninput = () => {
-  stop();
-  let y = yearAt(+slider.value);
-  setYear(y, true);
-};
-slider.onchange = () => setYear(yearAt(+slider.value));
-slider.onkeydown = (e) => {
-  if (e.key.startsWith("Arrow")) {
-    e.preventDefault();
-    stop();
-    let n = year + (["ArrowRight", "ArrowUp"].includes(e.key) ? 1 : -1);
-    setYear(n || (year === 1 ? -1 : 1));
-  }
-};
-function step(dir) {
-  let n =
-    dir > 0 ? years.find((y) => y > year) : years.findLast((y) => y < year);
-  if (n != null) setYear(n);
-  if (dir > 0 && year === last) stop();
-}
-$("prev").onclick = () => {
-  stop();
-  step(-1);
-};
-$("next").onclick = () => {
-  stop();
-  step(1);
-};
-function stop() {
-  clearInterval(timer);
-  timer = null;
-  icon($("play"), "play");
-  $("play").title = t("Play timeline");
-  $("play").setAttribute("aria-label", t("Play timeline"));
-}
-function play() {
-  if (year === last) setYear(years[0]);
-  icon($("play"), "pause");
-  $("play").title = t("Pause timeline");
-  $("play").setAttribute("aria-label", t("Pause timeline"));
-  timer = setInterval(() => step(1), 1650 / speed);
-}
-$("play").onclick = () => (timer ? stop() : play());
-$("speed").onclick = () => {
-  speed = speed === 4 ? 1 : speed * 2;
-  $("speed").textContent = speed + "×";
-  if (timer) {
-    stop();
-    play();
-  }
-};
-$("jump").onclick = $("when").onclick = () => {
-  stop();
-  $("number").value = Math.abs(year);
-  $("era").value = year < 0 ? "BCE" : "CE";
-  $("goto").showModal();
-  $("number").select();
-};
-$("yearForm").onsubmit = (e) => {
-  e.preventDefault();
-  let y = +$("number").value * ($("era").value === "BCE" ? -1 : 1);
-  if (y > last) {
-    $("number").setCustomValidity(t("The latest map is 2022 CE."));
-    $("number").reportValidity();
-    return;
-  }
-  $("goto").close();
-  setYear(y);
-};
-$("yearForm").oninput = () => $("number").setCustomValidity("");

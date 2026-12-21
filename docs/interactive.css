@@ -1,0 +1,231 @@
+/* Dated scans use the same map surface as the live place labels. */
+#overlayBar {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: max(12px, calc(50% - 255px));
+  width: min(510px, calc(100% - 90px));
+  display: grid;
+  grid-template-columns: auto 40px minmax(110px, 1fr) 40px;
+  grid-template-areas: "title fit opacity exit";
+  align-items: center;
+  gap: 3px;
+  z-index: 2;
+  background: var(--surface);
+  color: var(--paper);
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 18px #020d1840;
+  padding: 5px;
+}
+#overlayBar.waiting {
+  grid-template-columns: auto 40px 1fr auto 40px;
+  grid-template-areas: "title fit message retry exit";
+}
+#overlayEdit {
+  grid-area: title;
+  display: grid;
+  justify-content: start;
+  gap: 1px;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--gold);
+  padding: 4px 9px;
+  text-align: start;
+  background: var(--control);
+}
+#overlayEdit span { font-size: 13px; color: var(--muted); font-weight: 400; overflow-wrap: anywhere; }
+#overlayFit { grid-area: fit; }
+#overlayClose { grid-area: exit; }
+#overlayStatus { grid-area: message; display: grid; place-items: center; text-align: center; font-size: 14px; min-height: 36px; }
+#overlayRetry { grid-area: retry; color: var(--gold); }
+#overlayBlend { grid-area: opacity; display: flex; min-width: 0; align-items: center; }
+#overlayOpacity {
+  accent-color: var(--gold);
+  flex: 1;
+  margin-inline: 6px;
+  min-width: 0;
+  height: 32px;
+}
+#overlayToggle { width: 52px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--gold); }
+#overlayToggle[aria-pressed=false] { color: var(--muted); }
+main:has(#overlayBar:not([hidden])) :is(#sourceTag, #status[data-kind=date], .compass) { display: none; }
+main:has(#overlayBar:not([hidden])) #status { top: auto; bottom: 164px; }
+#explorer #overlaySection label { padding-block-end: 0; font-weight: 550; }
+#overlayInfo { font-size: 14px; overflow-wrap: anywhere; }
+#overlayInfo p { margin-block: 8px; }
+#overlayInfo h3 { margin-block: 10px; font-size: 21px; }
+#overlayInfo a { text-underline-offset: 2px; }
+.scanChoices, .scanErrors { display: flex; flex-wrap: wrap; gap: 6px; }
+.scanChoices button, .scanErrors p { flex: 1 1 120px; }
+.scanChoices button, #overlayDate { font-size: 15px; }
+#overlayDate { color: var(--gold); border: 1px solid var(--line); }
+/* Even the last download and source link should leave a visible exit. */
+#explorer[open] { display: flex; flex-direction: column; overflow: hidden; }
+#exploreSections :focus { scroll-margin-block: 5px; }
+#exploreSections {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  margin: -4px;
+}
+#offlineSection .sectionBody { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+#offlineShell {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--control);
+}
+#offlineShell button, #offlinePacks button {
+  min-height: 38px;
+  font-size: 14px;
+  color: var(--gold);
+  font-weight: 600;
+}
+#offlineUpdate { padding-inline: 0; text-decoration: underline; text-underline-offset: 3px; }
+#offlinePacks [data-pack] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+#offlinePacks h3 { margin: 0 0 4px; font-size: 19px; }
+#offlinePacks progress { grid-column: 1 / -1; width: 100%; accent-color: var(--gold); }
+#offlinePacks [role=status] { grid-column: 1 / -1; color: var(--gold); font-size: 14px; }
+#offlinePacks [data-state=installed] [role=status] { color: var(--paper); font-weight: 600; }
+.packActions { display: grid; gap: 4px; text-align: center; }
+.packActions span { font-weight: 550; font-variant-numeric: tabular-nums; }
+.packActions button { padding-inline: 10px; background: var(--control); }
+#offlinePacks button[data-action=remove] { color: var(--paper); background: transparent; border: 1px solid var(--line); }
+.packVersion { font-size: 13px; color: var(--muted); }
+.scanErrors p { padding: 9px; background: var(--control); border-radius: 9px; font-size: 13px; }
+.scanErrors strong { display: block; color: var(--gold); font-size: 15px; margin-top: 3px; }
+@media (min-width: 761px) and (min-height: 521px) {
+  main:has(#detail:not([hidden])) #overlayBar {
+    inset-inline-start: 441px;
+    width: min(510px, calc(100% - 531px));
+  }
+}
+@media (max-width: 760px) and (min-height: 521px) {
+  #overlayBar { top: 66px; inset-inline-start: 12px; width: calc(100% - 88px); }
+  main:has(#detail:not([hidden])) .tools { top: 9px; gap: 5px; }
+  main:has(#detail:not([hidden])) .tools button { height: 36px; min-height: 36px; }
+  #detail, #detail:has([data-journey]) {
+    --sheet-max: calc(100% - max(134px, 122px + env(safe-area-inset-bottom)) - 172px);
+  }
+  #detail:not(:has([data-journey])) { --sheet-rest: min(29dvh, 260px, 0.74 * var(--sheet-max)); }
+  #detail[data-size="1"]:not(:has([data-journey])) { --sheet-rest: min(47dvh, 0.86 * var(--sheet-max)); }
+  #detail[data-size="2"]:not(:has([data-journey])) { --sheet-rest: var(--sheet-max); }
+  main:has(#overlayBar:not([hidden])) #detail {
+    --sheet-max: calc(100% - max(134px, 122px + env(safe-area-inset-bottom)) - 208px);
+  }
+  main:has(#compareBar:not([hidden])) #detail:has([data-journey]) {
+    min-height: min(156px, var(--sheet-max));
+  }
+  main:has(#overlayBar:not([hidden])) #status { bottom: 130px; }
+}
+@media (max-height: 520px) {
+  #overlayBar { top: 6px; inset-inline-start: 12px; }
+  main:has(#overlayBar:not([hidden])) #status { bottom: 104px; }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  main:has(#detail:not([hidden])) #overlayBar {
+    inset-inline-start: calc(40% + 24px);
+    width: min(510px, calc(60% - 102px));
+  }
+}
+@media (max-width: 514px), (min-width: 761px) and (max-width: 975px),
+       (max-height: 520px) and (min-width: 560px) and (max-width: 915px) {
+  #overlayBar, #overlayBar.waiting {
+    grid-template-columns: minmax(0, 1fr) 36px 36px;
+    grid-template-areas: "title fit exit" "opacity opacity opacity";
+    gap: 1px;
+    padding: 4px;
+  }
+  #overlayBar.waiting { grid-template-areas: "title fit exit" "message retry retry"; }
+  #overlayBar button { min-width: 36px; min-height: 36px; }
+  #overlayEdit { padding: 3px 6px; }
+}
+@media (min-width: 515px) {
+  main:has(#detail[hidden]) #overlayBar:not(.waiting) {
+    grid-template-areas: "title fit opacity exit";
+    grid-template-columns: auto 40px minmax(110px, 1fr) 40px;
+  }
+  main:has(#detail[hidden]) #overlayBar.waiting {
+    grid-template-columns: auto 40px 1fr auto 40px;
+    grid-template-areas: "title fit message retry exit";
+  }
+}
+@media (max-height: 520px) {
+  #marks button { top: 14px; }
+}
+/* In short portrait comparisons, make the whole search field available on
+   focus and leave the extra row to the journey reader and its controls. */
+@media (max-width: 760px) and (min-height: 521px) and (max-height: 640px) {
+  body:has(#compareBar:not([hidden]) ~ #detail:not([hidden]) [data-journey]) {
+    & .brand { font-size: 0; gap: 0; }
+    & #finder:not(:focus-within) {
+      position: relative;
+      inset: auto;
+      width: 42px;
+      justify-content: center;
+    }
+    & #finder:not(:focus-within) #search { position: absolute; inset: 0; opacity: 0; cursor: text; }
+    & #finder:focus-within { inset: 9px 8px auto; width: auto; background: var(--control); z-index: 1; }
+    & #compareBar { top: 9px; }
+    & #journeyNav { padding-block: 4px; }
+  }
+}
+
+/* At high browser zoom the map, timeline and reader get separate space.
+   Leave the page scrollable, including when a keyboard target is below it. */
+@media (max-height: 279px), (max-height: 340px) and (max-width: 420px) {
+  body { overflow-y: auto; }
+  main { bottom: auto; height: 368px; }
+  .tools { gap: 5px; }
+  .tools button { height: 40px; }
+  #options { max-height: calc(100dvh - 68px); }
+}
+@media (max-height: 520px) and (max-width: 559px) {
+  body { overflow-y: auto; }
+  header nav { grid-column: 3; }
+  #finder:focus-within, [dir=rtl] #finder:focus-within {
+    position: absolute;
+    inset: 6px 8px auto;
+    width: auto;
+    height: 40px;
+    z-index: 1;
+    background: var(--control);
+  }
+  #results { max-height: calc(100dvh - 63px); background: var(--surface); }
+  #detail, [dir=rtl] #detail, #detail:has([data-journey]) {
+    top: calc(100% + 6px);
+    inset-inline: 8px;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    max-height: max(190px, calc(100dvh - 12px));
+    padding: 0;
+    overflow: hidden;
+  }
+  #sheetBar {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    padding-inline: 4px;
+  }
+  #sheetBar .close { position: static; }
+  #story { min-height: 0; overflow-y: auto; padding: 0 12px 14px; }
+  #story:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+  #story .switches button { min-width: 0; overflow-wrap: anywhere; }
+  #journeyRead { padding-inline-end: 13px; }
+}
+@media (max-height: 520px) and (max-width: 399px) {
+  #finder:not(:focus-within) { justify-self: center; width: 42px; justify-content: center; }
+  #finder:not(:focus-within) #search { position: absolute; inset: 0; cursor: text; color: transparent; }
+  #finder:not(:focus-within) #search::placeholder { color: transparent; }
+  #finder:not(:focus-within) #search::-webkit-search-cancel-button { display: none; }
+}

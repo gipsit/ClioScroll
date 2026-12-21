@@ -1,0 +1,31 @@
+Additional settlement search names · 20 December 2026
+
+Wikidata contributors, structured data under CC0 1.0.
+https://www.wikidata.org/wiki/Wikidata:Licensing
+https://creativecommons.org/publicdomain/zero/1.0/
+Append each item number, including Q, to https://www.wikidata.org/wiki/
+The Wikidata snapshot uses preferred or normal P1584 and P625 values at
+best rank, P31 types, language-specific labels and English descriptions.
+https://www.wikidata.org/wiki/Property:P1584
+https://www.wikidata.org/wiki/Property:P625
+https://www.wikidata.org/wiki/Property:P31
+
+Pleiades, a gazetteer of past places, v4.1. © Pleiades contributors.
+Creative Commons Attribution 3.0. Each place page lists its contributors.
+https://github.com/isawnyu/pleiades.datasets/releases/tag/v4.1
+https://pleiades.stoa.org/downloads
+https://creativecommons.org/licenses/by/3.0/
+These selected geographic names retain their recorded spelling with
+Unicode normalization and surrounding spacing or directional marks removed.
+The name records are linked by URI in the maintenance snapshot.
+
+An alternative search name can be an ancient variant, a regional spelling
+or the modern name of the area used to identify a site. Examples include
+Barzan for Novioregum and al-Maadi for the area around the settlement.
+The name alone cannot date its use or establish continuity of settlement.
+Dates, map positions and catalog headings retain the Pleiades selection.
+
+The captured Wikidata description of Uronarti (Q496002) gives the wrong
+country. The site is in Sudan. The search terms include its Arabic name.
+https://pleiades.stoa.org/places/228359733
+https://archaeology.brown.edu/news/2019-12-10/uronarti-project-published

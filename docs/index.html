@@ -12,11 +12,26 @@
       content="Explore historical borders, empires and cities on a world map through time."
     />
     <link rel="icon" href="rose.svg" />
-    <link rel="stylesheet" href="style.css?v=3" />
+    <meta name="theme-color" content="#101e2a" />
+    <link rel="apple-touch-icon" href="icons/touch-180.png" />
+    <script>
+      if (location.protocol === "https:" || location.protocol === "http:") {
+        const manifest = document.createElement("link");
+        manifest.rel = "manifest";
+        manifest.href = "manifest.webmanifest";
+        document.head.append(manifest);
+      }
+    </script>
+    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="explore.css?v=5" />
+    <link rel="stylesheet" href="time.css?v=6" />
+    <link rel="stylesheet" href="living.css?v=7" />
+    <link rel="stylesheet" href="journeys.css?v=8" />
+    <link rel="stylesheet" href="interactive.css?v=9" />
   </head>
   <body>
     <header>
-      <a class="brand" href="./" aria-label="ClioScroll home"
+      <a class="brand" href="index.html" aria-label="ClioScroll home"
         ><img src="rose.svg" alt="" />ClioScroll</a
       >
       <div id="finder">
@@ -48,6 +63,9 @@
             <option lang="ar" value="ar">العربية</option>
           </select></label
         >
+        <button id="explore" aria-label="Explore" aria-haspopup="dialog" aria-controls="explorer">
+          <span data-i="explore"></span><b>Explore</b>
+        </button>
         <button
           id="layers"
           aria-label="Layers"
@@ -61,12 +79,44 @@
       </nav>
     </header>
     <main>
-      <button id="sourceTag" aria-label="Map source and accuracy"></button>
+      <button id="sourceTag" hidden></button>
       <canvas
         id="map"
         tabindex="0"
         aria-label="Historical world map. Use arrow keys to pan, plus and minus to zoom, or search to select places."
       ></canvas>
+      <canvas id="mapFade" width="0" aria-hidden="true" hidden></canvas>
+      <div id="compareBar" dir="ltr" hidden>
+        <div id="dateA"></div>
+        <div id="dateB"></div>
+        <div id="compareActions">
+          <button id="editCompare" aria-haspopup="dialog"></button>
+          <input type="range" id="compareOpacity" min="0" max="100" aria-label="Opacity of map B" hidden />
+          <button id="retryCompare" hidden>Retry</button>
+          <button id="endCompare" data-i="close" aria-label="End comparison" title="End comparison"></button>
+        </div>
+        <div id="differenceLegend" hidden>
+          <span class="keyA">A only</span><span class="keyB">B only</span><span class="keyBoth">Different names</span>
+        </div>
+      </div>
+      <div id="compareDivider" role="slider" aria-label="Split position" tabindex="0"
+        aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+        data-i="compare" hidden></div>
+      <section id="overlayBar" aria-label="Historical map overlay" hidden>
+        <button id="overlayEdit" aria-haspopup="dialog" aria-controls="explorer"></button>
+        <button id="overlayFit" data-i="locate" aria-label="Fit historical map" title="Fit historical map"></button>
+        <button id="overlayClose" data-i="close" aria-label="Remove historical map" title="Remove historical map"></button>
+        <div id="overlayBlend">
+          <input id="overlayOpacity" type="range" min="0" max="100" dir="ltr" aria-label="Scan opacity" />
+          <button id="overlayToggle" aria-label="Show historical map" title="Show historical map"></button>
+        </div>
+        <div id="overlayStatus" role="status" hidden></div>
+        <button id="overlayRetry" hidden>Retry</button>
+      </section>
+      <div id="pointPrompt" hidden>
+        <button id="queryCenter">Trace center point</button>
+        <button id="stopPoint" data-i="close" aria-label="Cancel"></button>
+      </div>
       <div id="options" class="panel" hidden>
         <strong>Map layers</strong
         ><label
@@ -81,7 +131,10 @@
         ><label
           ><input id="grid" type="checkbox" checked />Coordinate grid</label
         >
+        <label><input id="eventMarkers" type="checkbox" />Event markers</label>
+        <button id="eventAtYear" aria-haspopup="dialog" hidden></button>
       </div>
+      <button id="eventFailure" hidden>Events unavailable. Retry</button>
       <div class="tools">
         <div>
           <button
@@ -110,10 +163,20 @@
           data-i="full"
         ></button>
       </div>
+      <canvas id="lens" aria-hidden="true" hidden></canvas>
+      <div id="lensBar" hidden>
+        <button id="inspectHere">Nearby places</button>
+        <button id="stopInspect" aria-label="Close magnifier" data-i="close"></button>
+      </div>
       <div id="tip" hidden></div>
       <div id="status" role="status" hidden></div>
-      <aside id="detail" class="panel" hidden>
-        <button class="close" aria-label="Close place" data-i="close"></button>
+      <aside id="detail" class="panel" aria-label="Place profile" data-size="0" hidden>
+        <div id="sheetBar">
+          <button id="expandSheet" aria-label="Expand profile" data-i="up"></button>
+          <button id="shrinkSheet" aria-label="Shrink profile" data-i="down"></button>
+          <span id="sheetHandle" aria-hidden="true"></span>
+          <button class="close" aria-label="Close place" data-i="close"></button>
+        </div>
         <div id="story"></div>
       </aside>
       <div class="compass" aria-hidden="true">
@@ -128,6 +191,8 @@
             data-i="play"
           ></button
           ><button id="speed" title="Playback speed">1×</button>
+          <button id="timeOptions" data-i="sliders" title="Timeline settings" aria-label="Timeline settings"
+            aria-haspopup="dialog" aria-controls="explorer"></button>
         </div>
         <div class="year">
           <button
@@ -144,6 +209,8 @@
           title="Go to year"
           aria-label="Go to year"
         ></button>
+        <button id="compare" title="Compare maps" aria-label="Compare maps" data-i="compare"
+          aria-haspopup="dialog" aria-controls="explorer"></button>
         <div class="ruler">
           <div id="ticks"></div>
           <input id="time" type="range" min="0" step="any" aria-label="Year" />
@@ -151,7 +218,185 @@
         </div>
       </section>
     </main>
-    <dialog id="goto">
+    <dialog id="explorer" aria-labelledby="exploreTitle">
+      <button class="close" aria-label="Close" data-i="close"></button>
+      <h2 id="exploreTitle">Explore</h2>
+      <div id="exploreSections">
+        <details id="discover" name="exploreSection" open>
+          <summary><span data-i="explore"></span><span>Where to start</span></summary>
+          <div class="sectionBody">
+            <div id="suggestions"></div>
+            <button id="startTour">How to use the atlas</button>
+            <div id="tour" hidden>
+              <div aria-live="polite"><small id="tipCount"></small><p id="tipText"></p></div>
+              <div class="row">
+                <button id="endTour">End tour</button>
+                <button id="nextTip" class="action">Next tip</button>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details id="comparison" name="exploreSection">
+          <summary><span data-i="compare"></span><span>Compare maps</span></summary>
+          <form class="sectionBody" id="compareForm">
+            <p class="meta" id="primaryDate"></p>
+            <div class="dateFields">
+              <label for="compareYear">Map B</label>
+              <input type="number" id="compareYear" min="1" max="5000" required />
+              <select id="compareYearEra" aria-label="Era of map B">
+                <option value="BCE">BCE</option><option value="CE">CE</option>
+              </select>
+            </div>
+            <p class="meta" id="secondaryDate" aria-live="polite"></p>
+            <label class="row"><span>View</span>
+              <select id="compareMode">
+                <option value="split">Split</option>
+                <option value="overlay">Overlay</option>
+                <option value="difference">Differences</option>
+              </select>
+            </label>
+            <p class="meta" id="modeNote"></p>
+            <p class="meta">Outlines and names can vary by source. A difference alone does not establish a change of control.</p>
+            <button class="action" id="applyCompare">Compare maps</button>
+            <button type="button" id="cancelCompare" hidden>End comparison</button>
+          </form>
+        </details>
+        <details id="timelineSettings" name="exploreSection">
+          <summary><span data-i="sliders"></span><span>Timeline settings</span></summary>
+          <form class="sectionBody" id="playbackForm">
+            <label class="row"><span>Scale</span>
+              <select id="rulerScale">
+                <option value="0">Full timeline</option>
+                <option value="100">Century</option>
+                <option value="10">Decade</option>
+                <option value="1">Year</option>
+              </select>
+            </label>
+            <div class="dateFields">
+              <label for="rangeStart">Start</label>
+              <input type="number" id="rangeStart" min="1" max="5000" required />
+              <select id="rangeStartEra" aria-label="Start era">
+                <option value="BCE">BCE</option><option value="CE">CE</option>
+              </select>
+            </div>
+            <div class="dateFields">
+              <label for="rangeEnd">End</label>
+              <input type="number" id="rangeEnd" min="1" max="5000" required />
+              <select id="rangeEndEra" aria-label="End era">
+                <option value="BCE">BCE</option><option value="CE">CE</option>
+              </select>
+            </div>
+            <p id="rangeError" class="meta" role="alert" hidden>The end must be later than the start.</p>
+            <label class="row"><span>Direction</span>
+              <select id="playDirection">
+                <option value="1">Forward</option><option value="-1">Reverse</option>
+              </select>
+            </label>
+            <label class="row"><span>Playback speed</span>
+              <select id="playSpeed">
+                <option value="0.5">0.5×</option><option value="1">1×</option>
+                <option value="2">2×</option><option value="4">4×</option>
+              </select>
+            </label>
+            <div class="playChecks">
+              <label><input type="checkbox" id="playLoop" />Loop</label>
+              <label><input type="checkbox" id="playFade" />Crossfade</label>
+            </div>
+            <p class="meta" id="motionNote">Crossfade is off with reduced motion.</p>
+            <div class="row">
+              <button type="button" id="resetPlayback">Reset</button>
+              <button class="action" id="applyPlayback">Apply settings</button>
+            </div>
+          </form>
+        </details>
+        <details id="placeHistory" name="exploreSection">
+          <summary><span data-i="history"></span><span>History at a point</span></summary>
+          <div class="sectionBody">
+            <p class="meta">Select a point on the map, or use the arrow keys to pan and press Enter to trace the center.</p>
+            <button id="pickPoint" class="action">Choose a point</button>
+            <button id="recentPoint" hidden>Last point</button>
+          </div>
+        </details>
+        <details id="bookmarks" name="exploreSection">
+          <summary><span data-i="bookmark"></span><span>My collections</span></summary>
+          <div class="sectionBody">
+            <div class="row">
+              <select id="collectionChoice" aria-label="Collection"></select>
+              <button id="newCollection" aria-label="New collection" title="New collection" data-i="plus"></button>
+              <button id="editCollection" aria-label="Rename collection" title="Rename collection" data-i="edit"></button>
+              <button id="removeCollection" aria-label="Delete collection" title="Delete collection" data-i="remove"></button>
+            </div>
+            <form id="addBookmark" class="row">
+              <input id="bookmarkName" aria-label="Bookmark name" maxlength="80" required />
+              <button class="action" id="saveBookmark">Save view</button>
+            </form>
+            <div id="bookmarkList"></div>
+            <label><input type="checkbox" id="resumeView" />Reopen my last view</label>
+            <p id="bookmarkStatus" class="meta" role="status"></p>
+          </div>
+        </details>
+        <details id="sharing" name="exploreSection">
+          <summary><span data-i="share"></span><span>Share and export</span></summary>
+          <div class="sectionBody">
+            <input id="shareLink" dir="ltr" readonly aria-label="View link" />
+            <button id="copyView" class="action">Copy link</button>
+            <p class="meta" role="status" id="copyStatus"></p>
+            <button id="savePng" aria-describedby="exportHint">Download map as PNG</button>
+            <p class="meta" role="status" id="exportHint" hidden></p>
+            <p class="meta" role="status" id="exportStatus"></p>
+          </div>
+        </details>
+        <details id="appearance" name="exploreSection">
+          <summary><span data-i="style"></span><span>Map and magnifier</span></summary>
+          <div class="sectionBody">
+            <label class="row"><span>Theme</span>
+              <select id="theme">
+                <option value="classic">Classic</option>
+                <option value="paper">Parchment</option>
+                <option value="night">Modern</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="accessiblePalette" />Colorblind palette</label>
+            <button id="inspect" class="action"><span data-i="search"></span><span>Magnifier</span></button>
+            <p class="meta">Tap the map or press Enter to choose a nearby place. Use the arrow keys to move the map under the lens.</p>
+          </div>
+        </details>
+      </div>
+    </dialog>
+    <dialog id="comparePoint" aria-labelledby="comparePointTitle">
+      <button class="close" aria-label="Close" data-i="close"></button>
+      <h2 id="comparePointTitle">At this location</h2>
+      <p class="meta" id="compareCoordinates"></p>
+      <div id="compareRecords"></div>
+      <button id="compareHistory" class="action">History at a point</button>
+    </dialog>
+    <dialog id="historyDialog" aria-labelledby="historyTitle">
+      <button class="close" aria-label="Close" data-i="close"></button>
+      <h2 id="historyTitle">History at a point</h2>
+      <p class="meta" id="historyCoordinates"></p>
+      <p class="meta">Each date is a separate observation. Missing names do not imply an empty landscape.</p>
+      <progress id="historyProgress" aria-label="Maps checked"></progress>
+      <p id="historyStatus" role="status"></p>
+      <div id="historyRows"></div>
+      <button id="historyRetry" class="action" hidden>Retry</button>
+      <button id="anotherPoint">Choose another point</button>
+      <a href="history/SOURCES.txt" target="_blank" rel="noopener">Data credits</a>
+    </dialog>
+    <dialog id="entryDialog" aria-labelledby="entryTitle">
+      <button class="close" aria-label="Close" data-i="close"></button>
+      <h2 id="entryTitle"></h2>
+      <form id="entryForm">
+        <input id="entryName" aria-label="Name" required maxlength="80" />
+        <p id="entryWarning" hidden></p>
+        <button id="confirmEntry" class="action"></button>
+      </form>
+    </dialog>
+    <dialog id="nearby" aria-labelledby="nearbyTitle">
+      <button class="close" aria-label="Close" data-i="close"></button>
+      <h2 id="nearbyTitle">Nearby places</h2>
+      <div id="nearbyChoices"></div>
+    </dialog>
+    <dialog id="goto" aria-label="Go to year">
       <form id="yearForm">
         <button
           type="button"
@@ -174,11 +419,11 @@
         <button class="primary">Show map</button>
       </form>
     </dialog>
-    <dialog id="viewer">
+    <dialog id="viewer" aria-label="Historical views">
       <button class="close" aria-label="Close image" data-i="close"></button>
       <div id="large"></div>
     </dialog>
-    <dialog id="guide">
+    <dialog id="guide" aria-label="About">
       <button class="close" aria-label="Close" data-i="close"></button
       ><small>CLIOSCROLL</small>
       <h2>A world through time</h2>
@@ -193,7 +438,7 @@
       </p>
       <h3>How accurate is this?</h3>
       <p>
-        There are 176 dated maps, including every year from 1886 through 2019. A
+        There are 238 dated maps, including every year from 1886 through 2019. A
         year match describes the date of the source. Borders may still be
         generalized, disputed or change within the year. An earlier map is
         carried forward across gaps. No boundaries are invented between dates.
@@ -251,19 +496,83 @@
         Archive previews were resized and converted to WebP. Their original
         licenses still apply.
       </p>
+      <p>
+        The 62 additional historical maps adapt Cliopatria v0.2.2 by Bennett and colleagues
+        under CC BY 4.0. Individual settlement descriptions come from Pleiades contributors
+        under CC BY 3.0. Event records draw on Every Battle, Wikidata and NOAA.
+        <a href="credits/sources.txt" target="_blank" rel="noopener">Data credits</a>
+      </p>
+      <p>
+        The archive includes public domain maps contributed to Wikimedia Commons by Geographicus
+        and CC0 images from the Cleveland Museum of Art.
+        <a href="credits/archive.txt" target="_blank" rel="noopener">Archive rights</a>
+      </p>
+      <p>
+        See the <a href="coverage.json" target="_blank" rel="noopener">translation counts</a>.
+        Catalog titles, Pleiades descriptions and some source names remain in their original language.
+      </p>
+      <p>
+        Other names for 200 sites come from Wikidata (CC0) and Pleiades (CC BY 3.0).
+        A modern locality can help identify an ancient site.
+        <a href="credits/site-aliases.txt" target="_blank" rel="noopener">Data credits</a>
+      </p>
+      <h3>Taking the atlas offline</h3>
+      <p>
+        In Explore, open Install and offline maps. The web app saves the 1914 map first.
+        Choose extra packs for other dates, stories and images. Your browser can remove
+        downloads to free up space. Bookmarks store views separately. Online articles
+        still need a connection.
+      </p>
+      <p>
+        For a complete local copy, extract the
+        <a href="https://github.com/gipsit/ClioScroll/archive/refs/heads/main.zip">project ZIP</a>
+        and open <bdi>ClioScroll-main/docs/index.html</bdi>.
+        In the standalone atlas ZIP, open <bdi>index.html</bdi> at the top level.
+      </p>
     </dialog>
-    <script src="index.js?v=3"></script>
-    <script src="translations.js?v=3"></script>
-    <script src="names.js?v=3"></script>
-    <script src="language.js?v=3"></script>
-    <script src="core.js?v=3"></script>
-    <script src="cities.js?v=3"></script>
+    <script src="index.js?v=7"></script>
+    <script src="translations.js?v=9"></script>
+    <script src="names.js?v=4"></script>
+    <script src="labels.js?v=7"></script>
+    <script src="language.js?v=9"></script>
+    <script src="state.js?v=5"></script>
+    <script src="palette.js?v=5"></script>
+    <script src="core.js?v=4"></script>
+    <script src="sites.js?v=7"></script>
+    <script src="site-aliases.js?v=9"></script>
+    <script src="cities.js?v=7"></script>
+    <script src="search.js?v=9"></script>
     <script src="notes.js?v=3"></script>
-    <script src="evidence.js?v=3"></script>
+    <script src="evidence.js?v=7"></script>
     <script src="gallery.js?v=3"></script>
-    <script src="exhibits.js?v=3"></script>
-    <script src="app.js?v=3"></script>
+    <script src="living-data.js?v=9"></script>
+    <script src="exhibits.js?v=9"></script>
+    <script src="app.js?v=9"></script>
+    <script src="time-core.js?v=6"></script>
+    <script src="time.js?v=6"></script>
     <script src="art.js?v=3"></script>
-    <script src="controls.js?v=3"></script>
+    <script src="controls.js?v=9"></script>
+    <script src="map-tools.js?v=9"></script>
+    <script src="notebook.js?v=7"></script>
+    <script src="explore.js?v=9"></script>
+    <script src="difference.js?v=6"></script>
+    <script src="compare.js?v=9"></script>
+    <script src="history-index.js?v=7"></script>
+    <script src="history-core.js?v=7"></script>
+    <script src="history.js?v=7"></script>
+    <script src="event-core.js?v=7"></script>
+    <script src="catalog.js?v=7"></script>
+    <script src="archive-browser.js?v=7"></script>
+    <script src="journey-core.js?v=8"></script>
+    <script src="event-guide.js?v=8"></script>
+    <script src="events.js?v=9"></script>
+    <script src="journeys.js?v=9"></script>
+    <script src="quiz.js?v=8"></script>
+    <script src="empire-map.js?v=8"></script>
+    <script src="empire-profile.js?v=8"></script>
+    <script src="scan-layers.js?v=9"></script>
+    <script src="overlays.js?v=9"></script>
+    <script src="offline.js?v=9"></script>
+    <script src="terrain.js?v=5" async></script>
   </body>
 </html>

@@ -1,0 +1,1 @@
+receiveHistory("ne/9_-1","5003c732ec74cf7e",{"path":["Cr7uELmUAZcBpAEJNS5hQG08Q04ROFw9UE8M","COLdEZvdAWNeRRMtHwk1oAExQhIALAb84xH16QFRZjmdAQk/eDcesAE=","DMzVEZXPAVMCSUEZKwHnAZoCwwFevQFMDkYgPjrBAr4CS7AC"],"rows":{"2022":[[0,9,"Federated States of Micronesia"],[1,11,"Northern Mariana Islands"],[2,13,"Guam"]]}})

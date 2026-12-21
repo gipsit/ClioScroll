@@ -10,6 +10,7 @@ function load(name) {
 }
 load("translations");
 load("names");
+load("labels");
 load("language");
 test("dates skip year zero and never use a future map", () => {
   load("core");
@@ -19,6 +20,7 @@ test("dates skip year zero and never use a future map", () => {
   a.equal(ctx.snapshot([-1, 100], 100), 100);
 });
 test("settlements respect time and changing names", () => {
+  load("sites");
   load("cities");
   a.ok(ctx.places(100).some((p) => p.name === "Rome"));
   a.ok(!ctx.places(100).some((p) => p.name === "New York"));
@@ -90,9 +92,13 @@ test("annual coverage, evidence quality and timeline round trips", () => {
 });
 test("archive dates, rights, locations and gaps", () => {
   load("gallery");
-  a.ok(ctx.gallery.length >= 30);
-  for (const g of ctx.gallery) {
-    a.ok(g.source.startsWith("https://commons.wikimedia.org/"));
+  load("archive");
+  a.equal(ctx.gallery.length, 97);
+  for (const g of ctx.gallery.concat(ctx.archive)) {
+    if (g.provider === "The Cleveland Museum of Art") {
+      a.ok(g.source.startsWith("https://clevelandart.org/"));
+      a.equal(g.license, "CC0 1.0");
+    } else a.ok(g.source.startsWith("https://commons.wikimedia.org/"));
     a.ok(g.credit && g.license && g.title && g.dating);
     a.ok(fs.statSync(path.join(dir, g.img)).size > 1000);
   }

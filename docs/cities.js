@@ -1,3 +1,8 @@
+// Source points are recorded to at most three decimals. Include the window
+// start so different periods at the same location get distinct references.
+function cityId(x, z, start) {
+  return "c" + Math.round(x * 1000) + "_" + Math.round(z * 1000) + "_" + start;
+}
 // Approximate coverage windows, not claims of exact foundation or abandonment.
 var settlements = `Rome|12.49|41.9|-750
 Bruges|3.22|51.21|900
@@ -200,6 +205,7 @@ Nan Madol|158.33|6.84|1200|1650`
   .map((s) => {
     let [name, x, z, start, end, wiki] = s.split("|");
     return {
+      id: cityId(+x, -z, +start),
       name,
       x: +x,
       z: -z,
@@ -209,17 +215,36 @@ Nan Madol|158.33|6.84|1200|1650`
       city: true,
     };
   });
+if (typeof sites !== "undefined")
+  for (const { id: pleiades, ...p } of sites)
+    settlements.push({ ...p, id: cityId(p.x, p.z, p.start), pleiades, city: true });
+
 function places(y) {
-  let list = settlements.filter((p) => p.start <= y && p.end >= y);
-  if (y >= 2022)
-    for (let [name, x, lat] of modern)
-      if (
-        !list.some(
-          (p) =>
-            norm(p.name) === norm(name) ||
-            Math.hypot(p.x - x, p.z + lat) < 0.05,
-        )
-      )
-        list.push({ name, x, z: -lat, wiki: name, city: true });
+  const list = settlements.filter((p) => p.start <= y && p.end >= y);
+  if (y < 2022) return list;
+  // Keep the original source order and strict distance test, even for points
+  // just across cell edges. Normalize each label only once.
+  const names = new Set(), cells = new Map();
+  function index(p, name) {
+    names.add(name);
+    const key = Math.floor(p.x) * 200 + Math.floor(p.z);
+    if (!cells.has(key)) cells.set(key, []);
+    cells.get(key).push(p);
+  }
+  function nearby(x, z) {
+    for (let i = Math.floor(x - 0.05); i <= Math.floor(x + 0.05); i++)
+      for (let j = Math.floor(z - 0.05); j <= Math.floor(z + 0.05); j++)
+        if (cells.get(i * 200 + j)?.some((p) => Math.hypot(p.x - x, p.z - z) < 0.05))
+          return true;
+    return false;
+  }
+  for (const p of list) index(p, norm(p.name));
+  for (const [name, x, lat] of modern) {
+    const key = norm(name);
+    if (names.has(key) || nearby(x, -lat)) continue;
+    const p = { id: cityId(x, -lat, 2022), name, x, z: -lat, wiki: name, city: true };
+    list.push(p);
+    index(p, key);
+  }
   return list;
 }

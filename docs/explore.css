@@ -1,0 +1,368 @@
+/* The original navy and gold stay the default. The map uses the same theme key. */
+:root {
+  --surface: #101e2a;
+  --control: #223445;
+  --hover: #ffffff0e;
+  --paper: #f6f3eb;
+  --action: #15222b;
+}
+:root[data-theme="night"] {
+  --surface: #0d1424;
+  --control: #1d2b42;
+  --gold: #9de4dc;
+  --muted: #b7c6da;
+  --paper: #f4f8fc;
+  --ink: #0d1424;
+}
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --surface: #fffaf0;
+  --control: #f3eddf;
+  --gold: #77501d;
+  --muted: #4e5960;
+  --paper: #20323b;
+  --ink: #fffaf0;
+  --action: white;
+  --line: #28394545;
+  --hover: #67440510;
+}
+:root[data-theme] {
+  color: var(--paper);
+}
+[data-theme] :is(header, #detail, #options, #results, #tip, #status, .timeline,
+  .tools > *, #sourceTag, dialog, #lensBar) {
+  background: var(--surface);
+  border-color: var(--line);
+}
+[data-theme] :is(#finder, .langPicker, .langPicker option, dialog input,
+  dialog select, .switches) {
+  background: var(--control);
+  color: var(--paper);
+  border-color: var(--line);
+}
+[data-theme] :is(.precision, .archiveNote) {
+  color: var(--muted);
+}
+[data-theme="paper"] #search::placeholder {
+  color: var(--muted);
+}
+[data-theme] :is(#sourceTag, .switches button[aria-pressed="true"]) {
+  color: var(--gold);
+}
+[data-theme] .switches button[aria-pressed="true"] {
+  background: var(--surface);
+}
+[data-theme] #marks button,
+[data-theme] .quality,
+[data-theme] p:not(.meta, .archiveNote, .precision) {
+  color: var(--paper);
+}
+[data-theme] #play,
+[data-theme] .primary {
+  color: var(--ink);
+  background: var(--gold);
+}
+[data-theme="paper"] .exact { color: #20614a; }
+[data-theme="paper"] .approx { color: #72511a; }
+[data-theme="paper"] .uncertain { color: #9a322b; }
+[data-theme="paper"] #ticks {
+  background: linear-gradient(to right, var(--gold) var(--pct), #a79e90 var(--pct));
+}
+[data-theme="paper"] #time::-webkit-slider-thumb {
+  background: var(--gold);
+  border-color: #fff4d9;
+}
+[data-theme] .enlarge > span { color: white; }
+[data-theme="paper"] .compass { color: #233d49; text-shadow: 0 1px 3px #fff; }
+[data-theme="night"] .brand,
+[data-theme="night"] h2,
+[data-theme="night"] h3,
+[data-theme="night"] #when {
+  font-family: system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+/* Give the search field the space between brand and tools, including in RTL. */
+@media (min-width: 761px) {
+  header {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: clamp(14px, 2.5vw, 48px);
+  }
+  #finder {
+    position: relative;
+    left: auto;
+    transform: none;
+    width: min(100%, 460px);
+    justify-self: center;
+  }
+}
+#explore {
+  border: 1px solid var(--line);
+  color: var(--gold);
+}
+#explore:hover { background: var(--hover); }
+main:has(#detail:not([hidden])) #sourceTag { display: none; }
+#explorer {
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(90dvh, 790px);
+  padding: 22px;
+}
+#explorer h2, #nearby h2, #entryDialog h2 {
+  margin: 0 0 16px;
+  padding-inline-end: 32px;
+  overflow-wrap: anywhere;
+}
+#explorer details {
+  border-block-start: 1px solid var(--line);
+}
+#explorer summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 5px;
+  min-height: 50px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 550;
+}
+#explorer summary::-webkit-details-marker { display: none; }
+#explorer summary span:first-child { color: var(--gold); }
+#explorer summary::after {
+  content: "";
+  height: 7px;
+  width: 7px;
+  margin-inline: auto 6px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+#explorer details[open] summary::after { transform: rotate(-135deg); }
+#explorer summary:hover,
+#explorer details[open] summary,
+#startTour,
+#savePng {
+  color: var(--gold);
+}
+.sectionBody {
+  display: grid;
+  gap: 10px;
+  padding: 0 3px 15px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sectionBody p { margin: 0; }
+#explorer .row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#explorer input:not([type="checkbox"]),
+#entryName, #explorer select {
+  width: 100%;
+  min-width: 0;
+  font-size: 15px;
+  border-color: var(--line);
+  background: var(--control);
+}
+#explorer select,
+#explorer .row input:not([type="checkbox"]) {
+  flex: 1 1 0;
+}
+#explorer label {
+  padding-block: 5px;
+  cursor: pointer;
+}
+#explorer label.row { gap: 15px; }
+#explorer input[type="checkbox"] { margin-block: 0; margin-inline-start: 0; }
+.action {
+  background: var(--gold);
+  color: var(--action);
+  font-weight: 600;
+  padding: 7px 13px;
+}
+.action:hover { background: var(--gold); color: var(--action); filter: brightness(1.07); }
+#entryForm { display: grid; gap: 12px; }
+#entryWarning, #bookmarkList bdi { overflow-wrap: anywhere; }
+#bookmarkList {
+  max-height: 29dvh;
+  overflow: auto;
+  padding: 4px;
+}
+#bookmarkList:empty, #copyStatus:empty, #exportStatus:empty { display: none; }
+#bookmarkList .row, #suggestions button + button, #nearbyChoices button + button {
+  border-top: 1px solid var(--line);
+}
+#bookmarkList .restore {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: start;
+  padding-block: 7px;
+  text-align: start;
+  gap: 2px;
+}
+#bookmarkList bdi { max-width: 100%; }
+#suggestions, #nearbyChoices {
+  background: var(--hover);
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+#suggestions button, #nearbyChoices button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-inline: 4px;
+  min-height: 44px;
+  text-align: start;
+  border-radius: 0;
+}
+#suggestions bdi, #nearbyChoices bdi {
+  font: 18px Georgia, serif;
+  overflow-wrap: anywhere;
+}
+#suggestions small, #nearbyChoices small {
+  font-size: 13px;
+  letter-spacing: normal;
+  color: var(--muted);
+  text-align: end;
+}
+#tour { padding-top: 8px; }
+#tour .row { margin-top: 8px; justify-content: space-between; }
+#lens {
+  position: absolute;
+  box-sizing: content-box;
+  width: 154px;
+  height: 154px;
+  border-radius: 50%;
+  outline: 3px solid #ffdc91;
+  box-shadow: 0 0 0 6px #111e2a, 0 12px 28px #06162480;
+  pointer-events: none;
+  z-index: 2;
+}
+#lensBar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  bottom: 165px;
+  z-index: 3;
+  background: var(--surface);
+  box-shadow: 0 4px 20px #09162466;
+  padding-inline-start: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+[dir="rtl"] #lensBar { transform: translateX(50%); }
+#sheetBar { display: contents; }
+#expandSheet, #shrinkSheet, #sheetHandle { display: none; }
+
+@media (max-width: 760px) {
+  #explore { border-color: transparent; }
+  #explorer, #entryDialog, #nearby { padding: 17px 13px; }
+  #explorer input:not([type="checkbox"]), #explorer select, #entryName { font-size: 16px; }
+  #explorer .row { gap: 3px; }
+  #results button { flex-wrap: wrap; gap: 3px; }
+  #lens { width: 122px; height: 122px; }
+  #lensBar { min-width: max-content; bottom: 177px; }
+  #story h2 { font-size: 25px; }
+  #story h2, #story p, #story .quality { overflow-wrap: anywhere; }
+  #story .quality { flex-wrap: wrap; gap: 6px; }
+  #story .switches button { white-space: normal; line-height: 1.25; }
+  #story .switches { margin-top: 8px; }
+  #story .precision { margin: 4px 0 8px; }
+}
+@media (max-width: 760px) and (min-height: 521px) {
+  #detail {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    --sheet-max: calc(100% - 206px);
+    --sheet-rest: min(29dvh, 260px);
+    height: var(--sheet-live, var(--sheet-rest));
+    min-height: min(155px, var(--sheet-max));
+    max-height: var(--sheet-max);
+    bottom: max(134px, calc(122px + env(safe-area-inset-bottom)));
+  }
+  #detail[data-size="1"] { --sheet-rest: min(47dvh, calc(var(--sheet-max) - 44px)); }
+  #detail[data-size="2"] { --sheet-rest: var(--sheet-max); }
+  #story {
+    padding: 0 15px 18px;
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #story h2 { margin: 2px 0 6px; }
+  #sheetBar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 39px;
+    padding-inline: 4px;
+    flex: none;
+  }
+  #expandSheet, #shrinkSheet, #sheetBar .close {
+    display: inline-flex;
+    min-height: 36px;
+    min-width: 36px;
+  }
+  #sheetBar .close {
+    position: static;
+    margin-inline-start: auto;
+  }
+  #sheetHandle {
+    display: grid;
+    place-items: center;
+    width: 36%;
+    height: 38px;
+    position: absolute;
+    left: 32%;
+    cursor: ns-resize;
+    touch-action: none;
+    user-select: none;
+  }
+  #sheetHandle::before {
+    content: "";
+    width: 42px;
+    height: 5px;
+    border-radius: 5px;
+    background: var(--muted);
+    opacity: .7;
+  }
+}
+@media (max-width: 355px) {
+  .brand { gap: 2px; font-size: 19px; }
+  .langPicker { margin-inline-end: 0; }
+  #suggestions bdi, #nearbyChoices bdi { font-size: 16px; }
+  #suggestions small, #nearbyChoices small { font-size: 12px; }
+  #explorer .row button:not(.action, .restore) { min-width: 35px; padding-inline: 4px; }
+  #explorer .action { padding-inline: 9px; font-size: 14px; }
+}
+@media (max-height: 520px) {
+  #sourceTag {
+    display: inline-flex;
+    font-size: 12px;
+    top: auto;
+    bottom: 104px;
+    min-height: 30px;
+    padding: 3px 8px;
+  }
+  #explorer { max-height: calc(100dvh - 20px); padding-block: 14px; }
+  /* Keep the 108px lens and its outline clear of the 42px toolbar and timeline. */
+  body:has(#lens:not([hidden])) { overflow-y: auto; }
+  main:has(#lens:not([hidden])) { min-height: calc(105px + 42px + 108px + 18px); }
+  #lensBar { bottom: 105px; }
+  #lens { width: 108px; height: 108px; }
+  .tools { top: 8px; gap: 5px; }
+  .tools button { width: 40px; height: 40px; }
+  #detail { width: min(40%, 370px); padding: 15px; }
+  #detail h2 { font-size: 24px; margin-block: 3px; }
+  #detail .switches button { white-space: normal; }
+  #detail .quality { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #explorer, #detail, #story { scroll-behavior: auto; }
+}

@@ -1,0 +1,1 @@
+receiveHistory("ne/-1_-6","2ebb0c8d1edc45f6",{"path":["GfXtAbv+CbIPELQIMtgLigGUCEriA0TABY4BuASWAYYCLAkwwwFC+wrmAcsDmAGxCqICiQVkwQUmkQYK/QMqSyjsAnieAVYVTP0CcJEBGuMKVA=="],"rows":{"2022":[[0,181,"Greenland"]]}})

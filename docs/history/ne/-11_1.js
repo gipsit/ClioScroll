@@ -1,0 +1,1 @@
+receiveHistory("ne/-11_1","ef79e931d2b72932",{"path":["C/m/E4LMAj8CTw81BwMRFDkqG1YEOCgGQgcQ","CNW+EqSEAiMOJSMPNwxZYjwmJjlGCOO9EtyHAk0CRx0SzQESKXBEXLQBWRw="],"rows":{"2022":[[0,95,"Cook Islands"],[1,165,"French Polynesia"]]}})

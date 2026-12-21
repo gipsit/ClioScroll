@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-20",
+  "checkedPleiades": 1257,
+  "checkedWikidata": 1257,
+  "pairs": 1138,
+  "forms": 112,
+  "snapshot": "3af9af0ca1f555303208fe4b334c4778813e2202bde5303cbe0c4a89ba1540a0",
+  "review": "09b1ae392bea261d10fd6e48f7d6cd3ee02712ab6103f59f936938dd3350386d",
+  "aliases": "b0e5aae2877844d9b8ec07ba885f1766240ea95898d4c136ebcbcd336671a9eb",
+  "counts": {
+    "sites": 1257,
+    "accepted": 200,
+    "wikidata": 140,
+    "pleiades": 60,
+    "fr": 125,
+    "ar": 128,
+    "both": 53
+  }
+}

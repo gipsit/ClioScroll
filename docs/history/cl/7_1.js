@@ -1,0 +1,1 @@
+receiveHistory("cl/7_1","7787f7391aae60c9",{"path":["BtyDDszGAwyCBNsBggLDBYUKmAEA/AWCBA=="],"rows":{"1857":[[0,5,"British Colonial Empire"]],"1861":[[0,3,"British Colonial Empire"]],"1868":[[0,3,"British Colonial Empire"]],"1871":[[0,2,"British Colonial Empire"]]}})

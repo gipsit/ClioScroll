@@ -1,0 +1,1 @@
+receiveHistory("ne/-7_-1","2217e8067ba1e7ea",{"path":["DN+fC7PqAR1MBn47pgEUciCMATV6K3YzNDstkwSfBKsE1QQ=","FpWhC6HjATQzLHU2eR+LARNxPKUBBX0eS94l+SurA9Q70QG6AXGKAQFoFlz/BccC/wE3tQgGzQN/jwT5AeMC4QG/BvkE","BuP9CuXVAfkBaxVbAmdyiQHSAbkB","CY+SCzF8gAH3BS8NIbABdyRVhAIpbkZEhAE="],"rows":{"2022":[[0,109,"Mexico"],[1,152,"Guatemala"],[2,175,"El Salvador"],[3,177,"Ecuador"]]}})

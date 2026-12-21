@@ -1,15 +1,16 @@
-const { chromium } = require("playwright-core"),
+const launch = require("./launch.cjs"),
   assert = require("node:assert/strict"),
   path = require("node:path"),
   os = require("node:os");
 const url = process.argv[2] || "https://atlas.test/ClioScroll/",
   root = path.resolve(__dirname, "../docs");
 (async () => {
-  const browser = await chromium.launch({ channel: "msedge" });
+  const browser = await launch();
   try {
     for (const width of [1440, 390, 320]) {
       const p = await browser.newPage({
           locale: "fr-FR",
+          serviceWorkers: process.argv[2] ? "allow" : "block",
           viewport: { width, height: width === 1440 ? 900 : 844 },
           reducedMotion: "reduce",
         }),

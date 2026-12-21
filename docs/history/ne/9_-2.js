@@ -1,0 +1,1 @@
+receiveHistory("ne/9_-2","c44e40968cd74bd8",{"path":["B9jkEZOlAjtKMTcNa1gKIhgCOAjg5BGl/wErDj8HKx8JM4IBAzAoDyoG5OURvZoCYSx4wwEkIzhIcXQKsOURuewBBTRlDRsVOrMBkgFTSA9BVA1gO1QF8OIRreoBCT9MOSwCHrAB","B9itEfGfAyMCfdMBJAdKIFB6G0A="],"rows":{"2022":[[0,11,"Northern Mariana Islands"],[1,135,"Japan"]]}})

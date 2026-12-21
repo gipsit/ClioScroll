@@ -1,0 +1,136 @@
+{
+  "observationDates": 238,
+  "territoryNames": {
+    "total": 4052,
+    "fr": 2811,
+    "ar": 2767
+  },
+  "mapNames": {
+    "hb": {
+      "total": 10457,
+      "fr": 8687,
+      "ar": 8627
+    },
+    "cs": {
+      "total": 20219,
+      "fr": 20219,
+      "ar": 20219
+    },
+    "cl": {
+      "total": 5982,
+      "fr": 5982,
+      "ar": 5982
+    },
+    "ne": {
+      "total": 241,
+      "fr": 241,
+      "ar": 241
+    }
+  },
+  "historicalSettlements": {
+    "total": 1454,
+    "fr": 202,
+    "ar": 202
+  },
+  "modernSettlements": {
+    "total": 1130,
+    "fr": 1130,
+    "ar": 1130
+  },
+  "sites": {
+    "total": 1257,
+    "fr": 5,
+    "ar": 5
+  },
+  "siteAliases": {
+    "total": 200,
+    "fr": 125,
+    "ar": 128
+  },
+  "siteCatalogDescriptions": {
+    "total": 1257,
+    "fr": 0,
+    "ar": 0
+  },
+  "notes": {
+    "total": 46,
+    "fr": 46,
+    "ar": 46
+  },
+  "qualifications": {
+    "total": 109,
+    "fr": 109,
+    "ar": 109
+  },
+  "battles": {
+    "total": 2378,
+    "fr": 2307,
+    "ar": 1361
+  },
+  "battleDescriptions": {
+    "total": 2378,
+    "fr": 1631,
+    "ar": 545
+  },
+  "participantLabels": {
+    "total": 982,
+    "fr": 918,
+    "ar": 723
+  },
+  "outcomes": {
+    "total": 54,
+    "fr": 54,
+    "ar": 54
+  },
+  "earthquakeLocalities": {
+    "total": 965,
+    "fr": 0,
+    "ar": 0
+  },
+  "featured": {
+    "total": 123,
+    "fr": 123,
+    "ar": 123
+  },
+  "journeys": {
+    "total": 22,
+    "fr": 22,
+    "ar": 22
+  },
+  "journeyPlaces": {
+    "total": 106,
+    "fr": 106,
+    "ar": 106
+  },
+  "quizQuestions": {
+    "total": 66,
+    "fr": 66,
+    "ar": 66
+  },
+  "empireProfiles": {
+    "total": 32,
+    "fr": 32,
+    "ar": 32
+  },
+  "profileReferences": {
+    "total": 271,
+    "fr": 271,
+    "ar": 271
+  },
+  "profileArticles": {
+    "total": 271,
+    "fr": 269,
+    "ar": 258
+  },
+  "eventDates": 3448,
+  "archive": {
+    "total": 928,
+    "fr": 97,
+    "ar": 97
+  },
+  "interface": {
+    "total": 507,
+    "fr": 507,
+    "ar": 507
+  }
+}

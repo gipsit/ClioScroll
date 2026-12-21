@@ -1,0 +1,222 @@
+893987|tall-al-dilaiym|Modern Tell ed-Duleym is identified in the catalog.
+894019|Q237614|Ancient Kalhu is also called كالح. https://archeologie.culture.gouv.fr/nimrud/ar
+658465|Q283680|title
+874458|dur-sharrukin-1|Use the ancient name over the modern Khorsabad alternative.
+912901|tall-sadum|The catalog identifies the modern Tell Wannat es-Sadum.
+668200|tell-2018acharneh|geographic
+17634131|Q2390471|Tall Bazi is also given in the site description.
+171585551|tall-ajrab|The catalog explicitly gives both Ajrab and Agrab. Select Ajrab.
+703315102|tall-munbaqah|The catalog identifies modern Tall Munbaqa.
+727217|sa-el-hagar|Egyptian Arabic form for this site.
+357565832|Q3338309|French Nerebtum matches the title and the Pleiades name records Ishchali.
+787747618|bismayah|Modern Bismaya appears in the description.
+945906724|-|Avoid an ambiguous nonstandard final letter in the Arabic form.
+511218|Q615449|title
+767486703|zawiyah-1|geographic
+491647|Q20048542|Macedonian Kyrros near Aravissos. https://topostext.org/place/408223UKyr
+668575405|Q1236430|title
+658378|Q219525|The catalog names Anazarbus in Cilicia.
+109247|ruines-gallo-romaines-du-mont-berny-dans-la-foret-de-compiegne|Prefer the specific Mont-Berny site over a general nickname.
+422824|Q335070|title
+462187|Q3040241|Ancient Sicilian port at Trapani. https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n14791/
+344386|henchir-el-khaway|Use the site itself and omit the nearby Guellala village.
+776143|Q14223961|Ain Amur is also recorded in the Pleiades names table.
+30774368|tall-sharif-khan|Modern Sherif Khan appears in the description.
+687988|Q2909861|Nessana lies at Nitzana. https://www.bgu.ac.il/en/news-and-articles/ancient-church-discovery-reveals-negev-pilgrimage-hub/
+589836|Q1231539|Pleiades records https://pleiades.stoa.org/places/589836/kameiros
+422898|Q1108919|title
+945906723|al-dawali|geographic
+736932|Q657455|title
+532748466|tell-ali|geographic
+566551788|Q12405810|title
+275736|Q25247360|title
+334636|Q459629|Pleiades records https://pleiades.stoa.org/places/334636/timgad
+570027|Q5860118|title
+688011|Q223399|title
+413132|Q597347|title
+589690|Q788080|title
+324716|name.2014-07-15.8562087344,susa200e|Prefer the attested modern Sousse in French and Tunisian Arabic to a potentially ambiguous Arabic homonym.
+462126|Q854843|title
+432846|Q1453755|title
+599640|Q1313279|Heraclea below Mount Latmos in Caria has the same geographic qualifier in both records.
+727105|deir-abou-menas|Use the attested monastery name.
+894089|tall-abu-habbah|The catalog names Tell Abu Habbah.
+687887|Q791665|The catalog explicitly names Avdat. https://pleiades.stoa.org/places/687887/avdat
+678333|khirbet-kerak|geographic
+228359733|Q496002|title
+237391811|Q3482023|Shibaniba is the Sh rendering of Šibaniba at Tell Billa.
+698596572|Q4236500|title
+687851|-|The item covers both the historical fort and nearby modern locations.
+678404|Q2919810|Shikmona and Shiqmona spellings. Pleiades also gives https://pleiades.stoa.org/places/678404/tall-as-samak
+922740|Q477898|title
+159615010|mdayna-en-syrtique|Use the recorded medieval site designation east of modern Sirte.
+511384|Q3228826|title
+249999668|-|The identification of ancient Diniktum with Tell Muhammad is tentative.
+570229|Q12877135|title
+786037|Q278988|title
+422932|gabies|geographic
+678326|tabaqat-fahl|Tabaqat Fahl also appears in the site description.
+932478|Q740104|title
+80606012|Q816437|title
+785974|idfui|Egyptian Arabic form for Edfu.
+961969|Q1144126|title
+677382294|tall-a-ahr-ash-shuwayrah|Use the full form of Tall Dahr ash Shuwayrah in the catalog.
+511268|Q739037|title
+844944|Q302511|The description identifies Heraclea Pontica on the Black Sea.
+889522884|Q1348441|The opening of the description names Gath and Gimtu.
+413114|Q2246183|title
+893941|-|The catalog qualifies the Kirkuk identification as uncertain.
+955792756|dahuk|The Pleiades title itself uses the modern place name.
+187573|Q1331160|The catalog includes fort and vicus. https://pleiades.stoa.org/places/187573/tasgetium
+324665|Q17561462|The catalog identifies the historical settlement at modern Haidra in Tunisia.
+922693|Q230025|title
+678179|ba2018albak|Geographic name of Heliopolis in the Lebanese Beqaa.
+472024|Q1782566|The Punic spelling Sulky is documented for Sulci in Sardinia. https://www.persee.fr/doc/btcgi_0000-0009_2005_num_19_1_4377
+377547413|Q1025825|title
+111343632|tall-2018abtah|geographic
+422676686|Q1542545|title
+677992|-|The Arabic label names a modern village without sufficient independent name evidence.
+630721027|-|The older city is a broader subject than the citadel.
+442625|Q11910969|Callipolis and Kallipolis refer to the same ancient port in southern Italy.
+138329|cahors|The description explicitly identifies Divona at Cahors.
+226564|Q638445|UNESCO records the Arabic name for this Crimean site. https://www.un.org/unispal/wp-content/uploads/2014/08/UNESCO195.EX_.PART_.1_180814-1.pdf#page=49
+511337|Q209349|title
+461726240|Q17646230|Red Hill Roman remains at Ratcliffe-on-Soar are identified by site and locality.
+781303640|Q25496|The three constituent archaeological sites are the same in a different order.
+912910|nufar-1|geographic
+727236|san-al-hagar|Modern San el-Hagar is named in the catalog. Omit the broader village item.
+921099766|Q1074177|title
+977603753|tall-baqaq|Tell Baqqaq is named in the description.
+324831|Q12220954|title
+315267|-|The item description refers to a battlefield and the site record to a settlement.
+452450|Q2705822|title
+894028|kish-1|geographic
+727094|Q739278|title
+665310877|-|The Arabic term for the mound is too general and its ancient identification is disputed.
+256005|Q43174653|The northern shore of the Strait of Gibraltar at Tarifa. https://www.juntadeandalucia.es/boja/1989/57/26
+403212|Q20108700|The description explicitly gives Populonia in Etruria.
+491650|Q1753318|title
+589815|Q29963099|title
+678370|al-samirah-1|geographic
+736983|Q622640|title
+423116|Q677935|title
+678025|-|The item is described as a castle ruin. The catalog covers a coastal town.
+776189|Q3814386|title
+108889|camp-romain-de-la-cheppe|Use only the geographic camp name recorded by Pleiades.
+157805|Q3556380|The catalog explicitly gives modern Riez. This alias identifies the ancient remains.
+266018|Q42907493|title
+413333|Q3554226|title
+666067876|tall-al-nasbah|geographic
+432887|Q766840|Iuvanum and Juvanum are spelling variants of the same Roman municipium.
+678185|-|The longer Arabic fortress label risks conflating the settlement with a fort.
+678363|-|The ancient name and mound name need stronger independent evidence.
+894004|-|The Arabic label names a kingdom while Pleiades describes a city.
+589886|Q1481525|title
+678215|Q2585161.fr|Pleiades records Tel Qedesh. Omit the ambiguous short Arabic wording.
+344448|Q191504|The Pleiades names table also records Leptis Magna for this Libyan site.
+531013|Q943637|title
+410216618|Q211252|The tenth-century caliphal complex in Córdoba. https://whc.unesco.org/en/list/1560/
+459393126|Q4523|The Elamite complex in Khuzestan. Chogha is an alternative spelling of Tchogha.
+756593|Q11764433|Greek Lykopolis and Latin Lycopolis denote this Upper Egyptian city.
+315220|Q1967945|Majus and Maius spellings. Pleiades records the same Arabic form.
+825397|Q1153416|title
+442797|Q1973358.fr|Pleiades records Siponto for Sipontum. Omit the less clear Arabic spelling.
+678324|Q2484244|title
+295363|Q3529269|title
+481861|Q1142395|The catalog gives Herakleia Lynkestis in Macedonia.
+905314398|Q937930|title
+315113|Q3378708|Maius and Majus are alternate spellings of this Tunisian settlement.
+574198887|tall-al-taya|geographic
+246383|Q77221|The catalog describes the oppidum of Ensérune.
+868515125|al-mahasna|Egyptian Arabic name of the site.
+157836|Q3078607|The source title abbreviates Colonia. Iulii and Julii are alternative spellings.
+550535|Q723091|Ionian Erythrai is on the bay of Erythrae in the site description.
+668189|al-andarin|Modern Al Andarin is recorded in the catalog.
+678378|bisan|Use the Pleiades geographical name. Reject multiple Wikidata matches.
+863822|Q1195993|The description explicitly identifies Teishebaini in Armenia.
+650309285|-|The shorter name differs mainly in the dotted and dotless i and can be confused with the village.
+599745|Q1799531|title
+786010|quft|The catalog identifies modern Quft or Qift.
+570535|Q1855083|Both records specify Arcadia. The French name also occurs elsewhere.
+39319|kamna|Pleiades explicitly names the ruins at modern Kamna.
+432808|Q243456.fr|Keep Cumes only. The short Arabic label could be read as an ordinary noun.
+501339|Q181109|Akanthos and Acanthus are alternate spellings for this ancient Greek city.
+589922|malia|geographic
+326150788|Q392725|Shuruppak renders Šuruppak with Sh. The item is the Sumerian city in Iraq.
+324664|Q440812|title
+619197|Q2003442|Katakekaumene is the geographical qualifier rendered as Combusta. https://topostext.org/place/382324ULaK
+501482|philippes|geographic
+167716|Q86724954|Pleiades also gives the full name Colonia Dea Augusta Vocontiorum.
+344456|Q1994812|title
+530843|Q382317|Dodona in Epirus is the ancient oracular sanctuary.
+531061|Q781463|The catalog explicitly mentions the Treaty of Phoenice at Phoinike.
+863745|-|Armavir is described as close to the Urartian site. Avoid conflating the two.
+821129014|tall-harmal-1|geographic
+109031|la-cava-c-e-du-moulin|The description locates the sanctuary directly at La Cavée du Moulin.
+570629|Q4957784|Prasiai and Prasiae are alternative spellings of the same Laconian town.
+697700|Q1549278|Both records describe the same fortified hilltop palace near the Dead Sea.
+442644|-|The necropolis and archaeological park have a different scope from the town.
+540756|Q124635130|Both records identify the city on the Attica and Boeotia boundary.
+275732|Q7681888|title
+122919705|Q698634|The names table also gives Arpada at Tell Rifat in Syria.
+156116232|Q2047396|The two titles invert the possessive construction for the palace.
+305095|Q1657150|title
+413024|-|The mineral spring is a different feature from the settlement.
+727078|Q755734|Both records distinguish the Lower Egyptian site. The catalog gives Tell Atrib.
+10090234|khirbat-ar-rumayth|geographic
+334536|-|The full Arabic name can refer to the neighboring village. https://cartes.patrimoineculturelalgerien.org/ar/lieu/05-batna/581
+108802|Q636568|The Belginum park is at the settlement near Wederath.
+324816|Q1536583|The modern site is Sbeïtla. https://www.patrimoinedetunisie.com.tn/fr/sites/site-archeologique-de-sbeitla/
+393448|-|The ancient city occupied the plain of Misano. https://cultura.gov.it/index.php/luogo/museo-nazionale-etrusco-pompeo-aria
+893988|aqar-quf|Use the direct geographic name and omit the named ziggurat.
+687963|Q2391522|Mamshit is the modern Hebrew designation. https://whc.unesco.org/uploads/nominations/1107rev.pdf#page=93
+69539|Q3485392|The description locates the archaeological site at Jublains.
+511194|Q617524|Both names and the Bithynian location are recorded in the catalog.
+344377|Q1918358|The catalog explicitly identifies modern Bu Njem and Pleiades confirms the Arabic form.
+149576487|el-amarna|Two source records give the same Arabic spelling. Keep one.
+572048102|-|The identification with modern Tell Fekheriye is qualified and the linked item carries several IDs.
+79549|Q550187|The description gives the Roman name Corinium Dobunnorum explicitly.
+315050|Q538061|title
+619167|Q65157504|Gorbeus is a spelling variant for the Galatian settlement south of Ankara.
+771224406|Q1372270|The alternate name Bad-tibira is in the description and https://oracc.museum.upenn.edu/geonames/cbd/qpn/x000002220.html
+187292|arbon|The Roman fort was at Arbon. https://hls-dhs-dss.ch/fr/articles/001852/2025-02-25/
+90720956|isnunah|Prefer the ancient city name over the malformed transcription of modern Tell Asmar.
+863785|Q733610.fr|Erebouni identifies the fortified Urartian city. The Arabic form identifies the fortress only.
+625626693|Q16583231|The nuragic complex bears the same name and includes the settlement.
+638778|Q105703706|Pleiades also records Attaleia for the Pamphylian city.
+678231|Q59174|Kfar Nahum is Capernaum on the Sea of Galilee. https://en.parks.org.il/reserve-park/kfar-nahum-capernaum-national-park/
+727103|kum-dafnah|Use only the directly attested Arabic site name.
+864388873|deir-el-medina|geographic
+628934|Q17173859|Ariaratheia is linked to the Ariarathia entry at https://imperium.ahlfeldt.se/places/21241.html
+727149|Q1013648|title
+857359|Q29787863|title
+718296310|al-maadi|Egyptian Arabic form of the archaeological locality.
+501557|Q1943549|Regional designation for the same Rhodope site. https://www.cairn.info/load_pdf.php?ID_ARTICLE=BALKA_018_0221&download=1#page=10
+736920|Q249480|Herakleopolis Magna is explicitly given in the description. The Arabic form matches Pleiades.
+756512|Q192268|title
+107065917|-|The catalog says the settlement was near the village of Gonfienti.
+462307|Q1457477|Pleiades also records Megara Hyblaea for the Sicilian colony.
+413166|Q3784754|The catalog explicitly locates Helvia Ricina in Macerata. Recina is a spelling variant.
+911351383|tell-deir-alla|geographic
+147997|-|Avoid equating the ancient oppidum with the neighboring village. https://doi.org/10.3406/galia.1943.1965
+648628|Q1324870|Both parts of Elaioussa and Sebaste appear together under the spellings Elaiussa Sébasté.
+727080|tell-el-daba|Pleiades attests the Egyptian Arabic site name. Omit conflicting Wikidata items.
+772038890|bab-adh-dhra|geographic
+687966|Q1507676|The Pleiades names table also records Maresha.
+79590|Q3285089.fr|Both records include the Roman fort in Castlefield. Omit the modern Manchester label.
+727124|tall-al-maskhuta|The description explicitly names the Tell el-Maskhuta site. Omit the Pithom identification.
+438710|Q3663130|Pleiades also records Castrum Inui in the territory of Ardea.
+246232|Q796596|Iruña-Veleia is named in the description.
+501625|Q846127|title
+138496|barzan-site-gallo-romain|The catalog identifies the site at Barzan. Use this geographical form.
+462201|Q2275983|title
+315174|Q1493784|The names table gives Chemtou. The item description identifies Simitthu in Tunisia.
+315247|Q269424|title
+894043|Q2829204|The item identifies the former town in Iraq. Anbar is a recorded name component.
+942331|Q5244467|title
+540726|delphes,dlfy|Use the directly attested forms of Delphi and omit competing Wikidata matches.
+452466|Q1239561|The names table gives Tauriana for this city in southern Italy.
+668335|Q617550|title
+473755738|tall-budayri|Tell Bderi appears in the site description.
+295279|cherchell|The description gives modern Cherchell and the name record supplies the Algerian Arabic spelling.
+197263|-|The unqualified French name risks confusion with the more familiar Greek site of Epidaurus.

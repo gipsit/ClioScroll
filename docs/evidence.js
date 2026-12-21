@@ -1,5 +1,15 @@
 // Date correspondence is independent of the source's geographic precision.
 function boundaryInfo(y, mapYear, precision) {
+  if (typeof cliopatria !== "undefined" && cliopatria.includes(mapYear))
+    return {
+      source: "Cliopatria v0.2.2 · Seshat",
+      link: "https://doi.org/10.1038/s41597-025-04516-9",
+      dateLabel: y === mapYear ? "Year match" : "Earlier map",
+      precision: "Approximate extent · incomplete coverage",
+      when: date(mapYear),
+      attribution: ["Cliopatria v0.2.2 · Seshat · Bennett et al. (2025)",
+        "doi.org/10.1038/s41597-025-04516-9 · CC BY 4.0"],
+    };
   const isAnnual = annual.includes(mapYear),
     modern = mapYear === 2022;
   const source = isAnnual
@@ -59,7 +69,8 @@ function yearAt(v) {
   return Math.round(n) || (n < 0 ? -1 : 1);
 }
 function picks(kind, name, territory, y, x, z) {
-  let gap = (g) => Math.max(0, g.from - y, y - g.to);
+  const ordinal = (n) => n < 0 ? n + 1 : n;
+  let gap = (g) => Math.max(0, ordinal(g.from) - ordinal(y), ordinal(y) - ordinal(g.to));
   function matches(g) {
     if (g.kind !== kind || gap(g) > g.window) return false;
     return (
@@ -73,7 +84,8 @@ function picks(kind, name, territory, y, x, z) {
         z >= -72)
     );
   }
-  return gallery
+  const items = typeof archive === "undefined" ? gallery : gallery.concat(archive);
+  return items
     .filter(matches)
     .sort(
       (a, b) =>

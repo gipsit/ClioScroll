@@ -50,9 +50,14 @@ button:disabled {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+summary:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
+}
+#map:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
 }
 svg {
   width: 20px;
@@ -164,6 +169,19 @@ dialog,
   overflow: auto;
   padding: 8px;
 }
+#results [role="group"] + [role="group"] {
+  border-top: 1px solid var(--line);
+}
+#results strong {
+  display: block;
+  padding: 8px 9px 5px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+}
+#results bdi {
+  overflow-wrap: anywhere;
+}
 #results button {
   width: 100%;
   justify-content: space-between;
@@ -179,6 +197,9 @@ dialog,
   right: 25px;
   top: 12px;
   width: 232px;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  z-index: 5;
 }
 #options label {
   display: block;
@@ -476,7 +497,7 @@ dialog input {
   }
   #finder {
     position: absolute;
-    top: 75px;
+    top: calc(75px + var(--event-space, 0px));
     width: calc(100% - 88px);
     left: 12px;
     transform: none;
@@ -486,6 +507,7 @@ dialog input {
     right: 12px;
     top: 65px;
     z-index: 6;
+    max-height: calc(100% - 76px);
   }
   .tools {
     top: 13px;

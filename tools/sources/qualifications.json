@@ -1,0 +1,982 @@
+{
+  "Maynila": {
+    "note": [
+      "Only the Luzon outline is shown. Other islands in the source record lie in the Ryukyus, so the combined area is withheld.",
+      "Seul le contour de Luçon est retenu. D’autres îles de la fiche se situent dans les Ryūkyū. La superficie totale est donc omise.",
+      "يظهر فقط الجزء الواقع في لوزون. تقع جزر أخرى في سجل المصدر ضمن أرخبيل ريوكيو، لذا حُذفت المساحة الإجمالية."
+    ],
+    "source": "https://oki-park.jp/userfiles/files/pdf/shurijo/download/2017-18_event_all.pdf#page=2"
+  },
+  "Kingdom of Monaco": {
+    "title": "Principality of Monaco",
+    "note": [
+      "The source calls Monaco a kingdom. Contemporary records describe a principality.",
+      "La source appelle Monaco un royaume. Les documents de l’époque parlent d’une principauté.",
+      "يصف المصدر موناكو بأنها مملكة، بينما تصفها وثائق تلك الفترة بأنها إمارة."
+    ],
+    "source": "https://www.gouv.mc/content/download/12732/159626/file/Monaco%20en%20chiffres%201999.pdf#page=6"
+  },
+  "Livonian Conference": {
+    "title": "Livonian Confederation",
+    "topic": null,
+    "note": [
+      "The map refers to medieval Livonia. Its catalog link concerns the Livonian language and has been omitted.",
+      "La carte désigne la Livonie médiévale. Le lien du catalogue concernait la langue live et a été écarté.",
+      "يشير الاسم إلى ليفونيا في العصور الوسطى. حُذف رابط الفهرس لأنه يتناول اللغة الليفونية."
+    ],
+    "source": "https://www.lvi.lu.lv/fileadmin/user_upload/lu_portal/lvi.lu.lv/LVIZ_Numuri/2014_1/I_Misans_Hierarhijas_aspekti_LVIZ__2014_1__90_.pdf#page=46"
+  },
+  "Zaire (Belgium)": {
+    "title": "Belgian Congo",
+    "topic": "Belgian Congo",
+    "note": [
+      "The source uses the later name Zaire for the Belgian Congo.",
+      "La source emploie le nom plus récent de Zaïre pour le Congo belge.",
+      "يستعمل المصدر اسم زائير اللاحق للإشارة إلى الكونغو البلجيكية."
+    ],
+    "source": "https://postalmuseum.si.edu/exhibition/international-philately-africa-middle-africa/democratic-republic-of-the-congo"
+  },
+  "Korea, People's Republic of": {
+    "title": "Democratic People’s Republic of Korea",
+    "topic": "North Korea",
+    "note": [
+      "This source label identifies North Korea.",
+      "Ce nom dans la source désigne la Corée du Nord.",
+      "تشير هذه التسمية في المصدر إلى كوريا الشمالية."
+    ],
+    "source": "https://metadata.un.org/skosmos/unms/en/page/408?clang=en"
+  },
+  "Maya": {
+    "topic": null,
+    "title": "Maya (Western Australia)",
+    "note": [
+      "This label appears in Western Australia. The name also occurs in the Americas.",
+      "Cette mention se situe en Australie-Occidentale. Le nom existe aussi en Amérique.",
+      "تظهر هذه التسمية في أستراليا الغربية. يرد الاسم نفسه أيضًا في الأمريكتين."
+    ],
+    "source": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/3666d271-a71b-4a55-87b5-56d7a3580765/content#page=128"
+  },
+  "Michif Piyii (Métis)": {
+    "topic": null,
+    "note": [
+      "The 1492 map uses a later name for this region. The Métis National Council places the emergence of the Métis Nation in the late 18th century.",
+      "La carte de 1492 emploie un nom ultérieur pour cette région. Le Ralliement national des Métis situe l’émergence de la Nation métisse à la fin du XVIIIᵉ siècle.",
+      "تستخدم خريطة 1492 اسمًا لاحقًا لهذه المنطقة. ويؤرّخ المجلس الوطني للميتي نشأة أمة الميتي بأواخر القرن الثامن عشر."
+    ],
+    "source": "https://www.metisnation.ca/what-we-do/international-efforts/international-timeline/"
+  },
+  "German Africa": {
+    "topic": null,
+    "note": [
+      "The map’s label for 1871 is early. Germany declared a protectorate over Cameroon in 1884.",
+      "Le nom donné sur la carte de 1871 est prématuré. L’Allemagne proclame son protectorat sur le Cameroun en 1884.",
+      "تسبق تسمية خريطة 1871 تاريخ إعلان ألمانيا الحماية على الكاميرون عام 1884."
+    ],
+    "source": "https://www.bundesarchiv.de/assets/bundesarchiv/de/Downloads/Beitraege/deutsche-in-afrika.pdf#page=5"
+  },
+  "Paekche": {
+    "topic": "Baekje",
+    "note": [
+      "The source spans dates outside the usual chronology. The kingdom fell in 660 CE.",
+      "Les dates de la source dépassent la chronologie usuelle. Le royaume tombe en 660 de notre ère.",
+      "تتجاوز تواريخ المصدر التسلسل الزمني المتعارف عليه. سقطت المملكة عام 660 م."
+    ],
+    "source": "https://www.metmuseum.org/ko/toah/ht/06/eak.html"
+  },
+  "Jin Empire": {
+    "topic": null,
+    "note": [
+      "The label conflicts with the date. The earlier Jin dynasty ended in 420, before this map of 500.",
+      "Le nom ne concorde pas avec la date. La première dynastie Jin prend fin en 420, avant cette carte de l’an 500.",
+      "تتعارض التسمية مع التاريخ. فقد انتهت سلالة جين الأولى عام 420، قبل تاريخ هذه الخريطة في عام 500."
+    ],
+    "source": "https://afe.easia.columbia.edu/timelines/china_timeline.htm"
+  },
+  "Sultan of Yogyakarta": {
+    "note": [
+      "This source window starts in 1750. The founding agreement of the Yogyakarta Sultanate dates to 1755.",
+      "La série débute en 1750. L’accord qui fonde le sultanat de Yogyakarta date de 1755.",
+      "تبدأ بيانات المصدر في عام 1750، بينما يعود اتفاق تأسيس سلطنة يوغياكارتا إلى عام 1755."
+    ],
+    "source": "https://www.kratonjogja.id/en/peristiwa/1297-hadeging-nagari-ke-277-peringatan-bersejarah-berdirinya-kasultanan-yogyakarta/"
+  },
+  "Kingdom of Numidia": {
+    "topic": "Numidia",
+    "note": [
+      "This reference covers Numidia as a whole. The original catalog links only to Jugurtha.",
+      "Cette référence concerne toute la Numidie. Le catalogue d’origine renvoie seulement à Jugurtha.",
+      "يتناول المرجع نوميديا بأكملها. يحيل الفهرس الأصلي إلى يوغرطة وحده."
+    ],
+    "source": "https://www.wikidata.org/wiki/Q102679"
+  },
+  "Oghuz Turks": {
+    "topic": null,
+    "note": [
+      "The label refers to the Oghuz people. The catalog links to an individual figure.",
+      "Ce nom désigne le peuple oghouz. Le lien du catalogue renvoie à un personnage.",
+      "تشير التسمية إلى شعب الأوغوز، بينما يحيل رابط الفهرس إلى شخصية واحدة."
+    ],
+    "source": "https://www.iranicaonline.org/articles/gozz/"
+  },
+  "Portuguese Africa": {
+    "topic": "Portuguese Empire",
+    "note": [
+      "This record groups territories in Africa. The original link covers only Cape Verde.",
+      "Cette fiche regroupe des territoires en Afrique. Le lien d’origine porte uniquement sur le Cap-Vert.",
+      "يجمع السجل أراضي في إفريقيا، ويقتصر الرابط الأصلي على جزر الرأس الأخضر."
+    ],
+    "source": "https://www.wikidata.org/wiki/Q200464"
+  },
+  "Kingdom of Thuringia": {
+    "topic": null,
+    "note": [
+      "The map identifies a kingdom. The catalog links to a biography of Basina of Thuringia.",
+      "La carte désigne un royaume. Le lien du catalogue donne la biographie de Basine de Thuringe.",
+      "تحدّد الخريطة مملكة، بينما يحيل الفهرس إلى سيرة باسينا التورينغية."
+    ],
+    "source": "https://www.wikidata.org/wiki/Q268562"
+  },
+  "Barghawata Conference": {
+    "title": "Barghawata",
+    "topic": "Barghawata",
+    "note": [
+      "The catalog link points to Casablanca. This entry concerns the Barghawata.",
+      "Le catalogue renvoie à Casablanca. Cette entrée concerne les Berghouata.",
+      "يحيل الفهرس إلى الدار البيضاء، بينما تتناول هذه الفقرة برغواطة."
+    ],
+    "source": "https://www.wikidata.org/wiki/Q808139"
+  },
+  "Kingdoms of the Lombards": {
+    "topic": null,
+    "note": [
+      "The source label is problematic for 950. The Lombard kingdom in northern Italy fell in 774.",
+      "La mention est contestable en 950. Le royaume lombard d’Italie du Nord tombe en 774.",
+      "تثير تسمية عام 950 إشكالًا، إذ سقطت مملكة اللومبارد في شمال إيطاليا عام 774."
+    ],
+    "source": "https://www.worldhistory.org/timeline/Lombards/"
+  },
+  "Sultanate of Sambaliung": {
+    "topic": null,
+    "note": [
+      "For a history of the sultanate, see the East Kalimantan provincial account in Indonesian.",
+      "Le site de la province de Kalimantan oriental retrace l’histoire du sultanat en indonésien.",
+      "يعرض موقع مقاطعة كاليمانتان الشرقية تاريخ السلطنة باللغة الإندونيسية."
+    ],
+    "source": "https://kaltimprov.go.id/detailberita/keraton-sambaliung-penjaga-sejarah-dan-identitas-berau"
+  },
+  "Bulgar Khanate": {
+    "topic": null,
+    "note": [
+      "The source repeats this name across distinct political periods, including Byzantine rule from 1018 to 1185.",
+      "Ce nom est repris à des époques distinctes, dont la période de domination byzantine de 1018 à 1185.",
+      "يكرّر المصدر التسمية في حقب سياسية مختلفة، منها فترة الحكم البيزنطي من 1018 إلى 1185."
+    ],
+    "source": "https://www.government.bg/en/About-Bulgaria/HISTORY/tabsss1"
+  },
+  "Seljuk Caliphate": {
+    "topic": null,
+    "note": [
+      "The map uses a loose name for Anatolia. The Seljuk sultanate of Rum ended in 1308.",
+      "Le nom employé pour l’Anatolie est imprécis. Le sultanat seldjoukide de Rum prend fin en 1308.",
+      "التسمية المستخدمة للأناضول غير دقيقة. انتهت سلطنة سلاجقة الروم عام 1308."
+    ],
+    "source": "https://www.larousse.fr/encyclopedie/autre-region/Rum/141799"
+  },
+  "Far Eastern SSR": {
+    "topic": null,
+    "note": [
+      "This source label persists on the 1930 map. The Far Eastern Republic had already joined Russia in 1922.",
+      "Le nom figure encore sur la carte de 1930. La République d’Extrême-Orient avait rejoint la Russie en 1922.",
+      "يرد الاسم أيضًا في خريطة عام 1930، بعد انضمام جمهورية الشرق الأقصى إلى روسيا عام 1922."
+    ],
+    "source": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CF%5CA%5CFarEasternRepublic.htm"
+  },
+  "Mesopotamia (GB)": {
+    "topic": null,
+    "note": [
+      "This label remains on the 1938 map. Iraq’s mandate had ended in 1932.",
+      "Ce nom figure encore sur la carte de 1938. Le mandat sur l’Irak avait pris fin en 1932.",
+      "بقيت التسمية في خريطة عام 1938، رغم انتهاء الانتداب على العراق عام 1932."
+    ],
+    "source": "https://history.state.gov/countries/iraq"
+  },
+  "Hurrian Kingdoms": {
+    "topic": null,
+    "note": [
+      "Some early maps predate the written evidence for Hurrian. The label alone cannot date the kingdoms.",
+      "Certaines cartes précèdent les traces écrites du hourrite. Ce nom seul ne permet pas de dater les royaumes.",
+      "تسبق بعض الخرائط المبكرة الشواهد المكتوبة على اللغة الحورية. ولا تكفي التسمية وحدها لتأريخ الممالك."
+    ],
+    "source": "https://iris.univr.it/retrieve/2a9ad941-f3a7-454e-9ae4-c41e44574d5a/9789004548633-65056_compressed.pdf#page=162"
+  },
+  "Montana": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Alabama": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Missouri": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Nayarit": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Porter": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Obiwa": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Suspiaq": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Santee": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Gothia": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Malaya": {
+    "topic": null,
+    "note": [
+      "This name has more than one possible meaning. Read it in the context of the date and location shown.",
+      "Ce nom peut désigner plusieurs réalités. Pour l’interpréter, tenez compte de la date et du lieu indiqués.",
+      "لهذا الاسم أكثر من دلالة محتملة. ينبغي فهمه في سياق التاريخ والموقع المعروضين."
+    ]
+  },
+  "Tukular Caliphate": {
+    "topic": null,
+    "source": "https://www.larousse.fr/encyclopedie/personnage/Amadou/105069",
+    "note": [
+      "The 1900 map repeats an earlier label despite political changes in the late 19th century.",
+      "La carte de 1900 reprend un nom antérieur malgré les changements politiques de la fin du XIXᵉ siècle.",
+      "تكرّر خريطة عام 1900 تسمية أقدم رغم التغيرات السياسية في أواخر القرن التاسع عشر."
+    ]
+  },
+  "Sultanate of Utetera": {
+    "topic": null,
+    "source": "https://www.africamuseum.be/en/learn/provenance/this_is_not_the_Tippu_Tip_necklace",
+    "note": [
+      "The 1900 map repeats an earlier label despite political changes in the late 19th century.",
+      "La carte de 1900 reprend un nom antérieur malgré les changements politiques de la fin du XIXᵉ siècle.",
+      "تكرّر خريطة عام 1900 تسمية أقدم رغم التغيرات السياسية في أواخر القرن التاسع عشر."
+    ]
+  },
+  "Mirambo Unyanyembe Ukimbu": {
+    "topic": null,
+    "source": "https://content.ucpress.edu/chapters/11416.excerpt.pdf#page=36",
+    "note": [
+      "The 1900 map repeats an earlier label despite political changes in the late 19th century.",
+      "La carte de 1900 reprend un nom antérieur malgré les changements politiques de la fin du XIXᵉ siècle.",
+      "تكرّر خريطة عام 1900 تسمية أقدم رغم التغيرات السياسية في أواخر القرن التاسع عشر."
+    ]
+  },
+  "Macedonian Empire": {
+    "title": "Kingdom of Macedonia",
+    "note": [
+      "The 600 and 450 BCE maps show the kingdom of Macedonia, long before the conquests of Alexander the Great.",
+      "Les cartes de 600 et 450 av. J.-C. représentent le royaume de Macédoine, bien avant les conquêtes d’Alexandre le Grand.",
+      "تُظهر خريطتا عامي 600 و450 ق.م. مملكة مقدونيا قبل فتوحات الإسكندر الأكبر بزمن طويل."
+    ],
+    "source": "https://whc.unesco.org/en/list/780"
+  },
+  "Trưng sisters": {
+    "topic": null,
+    "note": [
+      "The map for 50 CE retains the sisters’ names. Their uprising against Han rule ended in 43 CE.",
+      "La carte de l’an 50 porte encore le nom des sœurs Trưng. Leur révolte contre les Han a pris fin en 43.",
+      "تحمل خريطة عام 50 م اسم الأختين ترونغ. انتهت ثورتهما على حكم سلالة هان عام 43 م."
+    ],
+    "source": "https://scov.gov.vn/dat-nuoc-con-nguoi/con-nguoi-viet-nam/hai-ba-trung-va-cuoc-khoi-nghia-chong-quan-han.html"
+  },
+  "Kingdom of Dunoting": {
+    "topic": null,
+    "note": [
+      "The outline lies in northern England. The catalog links to Dunoding in Gwynedd, in northern Wales.",
+      "Le tracé se situe dans le nord de l’Angleterre. Le catalogue renvoie à Dunoding, dans le Gwynedd, au nord du pays de Galles.",
+      "يقع النطاق المرسوم في شمال إنجلترا. ويحيل الفهرس إلى دونودينغ في منطقة غوينيد بشمال ويلز."
+    ],
+    "source": "https://hwb.gov.wales/api/storage/77092d0f-7761-45b8-8fe4-ea077dfe57ea/Teyrnas%20Gwynedd.pdf?preview=true#page=13"
+  },
+  "Southern Wu": {
+    "topic": null,
+    "note": [
+      "The map still names Wu in 950. The Southern Tang succeeded the Wu kingdom in 937.",
+      "La carte de 950 mentionne encore le royaume de Wu. Les Tang du Sud lui ont succédé en 937.",
+      "لا تزال خريطة عام 950 تحمل اسم وو. وقد حلّت سلالة تانغ الجنوبية محل مملكة وو عام 937."
+    ],
+    "source": "https://history.berkeley.edu/sites/default/files/tackett_dissertation.pdf#page=188"
+  },
+  "County of Ribagorza": {
+    "topic": null,
+    "note": [
+      "The source places much of this territory west of historical Ribagorza, which straddled parts of today’s Huesca and Lleida provinces.",
+      "Le tracé se situe en grande partie à l’ouest de la Ribagorce historique. Celle-ci s’étendait sur une partie des actuelles provinces de Huesca et de Lérida.",
+      "يقع جزء كبير من النطاق المرسوم إلى الغرب من ريباغورثا التاريخية التي امتدت عبر أجزاء من مقاطعتي وشقة ولاردة الحاليتين."
+    ],
+    "source": "https://bibliotecavirtual.aragon.es/i18n/catalogo_imagenes/grupo.cmd?path=3713250#page=24"
+  },
+  "Puebloans - Aztec Regional System": {
+    "note": [
+      "Aztec is the name of a site in New Mexico. Early European settlers mistakenly attributed its Pueblo buildings to the Aztecs of Mexico.",
+      "Aztec est le nom d’un site du Nouveau-Mexique. Les premiers colons européens ont attribué à tort les édifices des ancêtres des Pueblos aux Aztèques du Mexique.",
+      "أزتك اسم موقع في ولاية نيو مكسيكو. نسب المستوطنون الأوروبيون الأوائل مباني البويبلو فيه خطأً إلى شعب الأزتك في المكسيك."
+    ],
+    "source": "https://www.nps.gov/articles/aztec.htm"
+  },
+  "County of Touraine": {
+    "topic": null,
+    "note": [
+      "The source outline lies south of Tours and excludes the city, a major center of medieval Touraine.",
+      "Le tracé de la source se situe au sud de Tours et exclut la ville, l’un des grands centres de la Touraine médiévale.",
+      "يقع النطاق المرسوم جنوب مدينة تور ولا يشملها، مع أنها كانت من المراكز الرئيسية لإقليم تورين الفرنسي في العصور الوسطى."
+    ],
+    "source": "https://www.donnees.centre.developpement-durable.gouv.fr/atlas/atlas_indre_loire/1partie_ii_histoire.pdf#page=6"
+  },
+  "Germiyanids": {
+    "note": [
+      "The Germiyanid principality was centered on Kütahya in western Anatolia. The source groups this region with separate areas far to the east.",
+      "La principauté des Germiyanides avait pour centre Kütahya, en Anatolie occidentale. La source y associe des territoires distincts situés loin à l’est.",
+      "كان مركز إمارة آل كرميان في كوتاهية غربي الأناضول. ويجمع المصدر هذه المنطقة مع أراضٍ منفصلة تقع بعيدًا إلى الشرق."
+    ],
+    "source": "https://islamansiklopedisi.org.tr/germiyanogullari"
+  },
+  "County of Brabant": {
+    "title": "Duchy of Brabant",
+    "note": [
+      "The source calls Brabant a county. Mid-14th-century records identify John III as duke of Brabant.",
+      "La source présente le Brabant comme un comté. Des actes du milieu du XIVᵉ siècle donnent à Jean III le titre de duc de Brabant.",
+      "يصف المصدر برابانت بأنها كونتية. وتذكر وثائق من منتصف القرن الرابع عشر جان الثالث بصفته دوق برابانت."
+    ],
+    "source": "https://agatha.arch.be/data/ead/BE-A0510_000439_003451/annexes/BE-A0510_000439_003451_fre.ead.pdf#page=79"
+  },
+  "Kapisa": {
+    "topic": null,
+    "note": [
+      "The catalog points to the ancient kingdom of Kapisa. This reference does not establish which polity governed the area in 1498.",
+      "Le catalogue renvoie au royaume antique de Kapisa. Cette référence ne permet pas d’identifier le pouvoir qui gouvernait la région en 1498.",
+      "يحيل الفهرس إلى مملكة كابيسا القديمة. ولا يحدّد هذا المرجع من كان يحكم المنطقة عام 1498."
+    ],
+    "source": "https://www.iranicaonline.org/articles/begram-the-site-of-ancient-kapisa-is-located-80/"
+  },
+  "France Antarctique": {
+    "topic": null,
+    "note": [
+      "The Portuguese expelled the remaining French settlers from the Rio de Janeiro area in 1567. The 1571 record also groups the Brazilian site with an area in Florida.",
+      "Les Portugais ont expulsé les derniers colons français de la région de Rio de Janeiro en 1567. La fiche de 1571 associe aussi le site brésilien à une zone de Floride.",
+      "طرد البرتغاليون آخر المستوطنين الفرنسيين من منطقة ريو دي جانيرو عام 1567. ويجمع سجل عام 1571 الموقع البرازيلي مع منطقة في فلوريدا."
+    ],
+    "source": "https://funag.gov.br/biblioteca-nova/produto/loc_pdf/251/1/formacao_das_fronteiras_latino-americanas#page=112"
+  },
+  "English Colonial Empire": {
+    "note": [
+      "This source keeps the term “English” on maps from 1750 to 1776. England and Scotland had united as the Kingdom of Great Britain in 1707.",
+      "La source conserve le terme « anglais » sur les cartes de 1750 à 1776. L’Angleterre et l’Écosse se sont unies en 1707 pour former le royaume de Grande-Bretagne.",
+      "يحتفظ المصدر بوصف «الإنجليزية» في خرائط الفترة من 1750 إلى 1776. وكانت إنجلترا واسكتلندا قد اتحدتا عام 1707 لتشكّلا مملكة بريطانيا العظمى."
+    ],
+    "source": "https://commonslibrary.parliament.uk/research-briefings/CBP-10649/"
+  },
+  "Freetown Colony": {
+    "topic": null,
+    "note": [
+      "The 1789 map uses a later name. Freetown City Council dates the founding of the city to 1792.",
+      "La carte de 1789 emploie un nom ultérieur. Le conseil municipal de Freetown situe la fondation de la ville en 1792.",
+      "تستخدم خريطة عام 1789 اسمًا ظهر لاحقًا. ويؤرّخ مجلس بلدية فريتاون تأسيس المدينة بعام 1792."
+    ],
+    "source": "https://fcc.gov.sl/wp-content/uploads/2025/02/FINAL-Transform-Freetown_Transforming-Lives-Development-Agenda.pdf#page=3"
+  },
+  "Napoleonic Batavia Republic": {
+    "title": "Cape Colony under the Batavian Republic",
+    "note": [
+      "This outline shows the Cape Colony in southern Africa during the Batavian administration of 1803–1806.",
+      "Le tracé représente la colonie du Cap, en Afrique australe, sous l’administration batave de 1803 à 1806.",
+      "يُظهر الرسم مستعمرة الكاب في جنوب القارة الإفريقية خلال فترة الإدارة الباتافية من عام 1803 إلى عام 1806."
+    ],
+    "source": "https://sahistory.org.za/article/batavian-republic-1803-1806"
+  },
+  "French Louisiana": {
+    "topic": null,
+    "note": [
+      "The 1804 record groups parts of the Caribbean and South America under this name. France formally transferred Louisiana to the United States in December 1803.",
+      "La fiche de 1804 regroupe sous ce nom des territoires des Caraïbes et d’Amérique du Sud. La France a officiellement cédé la Louisiane aux États-Unis en décembre 1803.",
+      "يجمع سجل عام 1804 تحت هذا الاسم مناطق في الكاريبي وأمريكا الجنوبية. وقد سلّمت فرنسا لويزيانا رسميًا إلى الولايات المتحدة في ديسمبر 1803."
+    ],
+    "source": "https://guides.loc.gov/louisiana-purchase-legislative-timeline/1803-1804"
+  },
+  "Guayaquil Junta": {
+    "topic": null,
+    "note": [
+      "The 1812 label predates the governing junta of the Free Province of Guayaquil, formed in October 1820.",
+      "Le nom figurant sur la carte de 1812 est prématuré. La junte de gouvernement de la province libre de Guayaquil a été formée en octobre 1820.",
+      "تسبق تسمية خريطة عام 1812 تأسيس مجلس حكم مقاطعة غواياكيل الحرة في أكتوبر 1820."
+    ],
+    "source": "https://guayaquil.gob.ec/guayaquil-celebra-independencia/"
+  },
+  "Principality of Regensberg": {
+    "topic": null,
+    "note": [
+      "The source label links to the principality of Regensburg. Bavaria’s regional government records its dissolution in 1810, two years before this map.",
+      "Le catalogue renvoie à la principauté de Ratisbonne. Selon l’administration régionale bavaroise, elle a été dissoute en 1810, deux ans avant la date de cette carte.",
+      "يحيل الفهرس إلى إمارة ريغنسبورغ. ووفقًا للإدارة الإقليمية البافارية، حُلّت الإمارة عام 1810، قبل تاريخ هذه الخريطة بعامين."
+    ],
+    "source": "https://www.regierung.oberpfalz.bayern.de/ueber_uns/geschichte/index.html"
+  },
+  "Omani Slave Coast": {
+    "title": "East African coast under Omani influence",
+    "note": [
+      "The source uses “Omani Slave Coast” for areas of eastern Africa. Zanzibar was a major center of the slave trade.",
+      "La source appelle cette partie de l’Afrique orientale « côte des Esclaves d’Oman ». Zanzibar était un grand centre de la traite des esclaves.",
+      "يشير تعبير «ساحل الرقيق العُماني» في المصدر هنا إلى مناطق من شرق إفريقيا. وكانت زنجبار سوقًا رئيسية لتجارة الرقيق."
+    ],
+    "source": "https://journals.ekb.eg/article_290620_bff3bbe6024e35f71bcf6546b701728d.pdf#page=1"
+  },
+  "Saxe-Coburg and Gotha": {
+    "note": [
+      "The 1821 map uses the later name. The two duchies of Coburg and Gotha came under one ruler in 1826.",
+      "La carte de 1821 emploie un nom ultérieur. Les duchés de Cobourg et de Gotha ont été réunis sous un même souverain en 1826.",
+      "تستخدم خريطة عام 1821 اسمًا ظهر لاحقًا. وقد اجتمعت دوقيتا كوبورغ وغوتا تحت حكم دوق واحد عام 1826."
+    ],
+    "source": "https://www.coburg.de/coburg-erleben/stadt-und-stadtgeschichte/beruehmte-coburger/inhaltsseiten/maenner/herzog-ernst-i.php"
+  },
+  "?": {
+    "title": "Unidentified area",
+    "topic": null,
+    "note": [
+      "The source marks this area with a question mark. Its identity is unknown.",
+      "La source signale cette zone par un point d’interrogation. Son identité est inconnue.",
+      "يضع المصدر علامة استفهام على هذه المنطقة. هويتها غير معروفة."
+    ]
+  },
+  "M?ori": {
+    "title": "Māori",
+    "topic": "Māori people",
+    "note": [
+      "The source lost a letter in Māori. The broad outline cannot describe the territories of individual iwi or hapū.",
+      "Une lettre manque dans le nom Māori de la source. Ce tracé général ne délimite pas les territoires des différents iwi ou hapū.",
+      "فُقد حرف من اسم الماوري في المصدر. ولا تحدد هذه الحدود العامة أراضي كل من جماعات الإيوي والهابو."
+    ],
+    "source": "https://teara.govt.nz/en/history/page-1"
+  },
+  "Sardinia-Piedmont": {
+    "topic": null,
+    "note": [
+      "The source uses a later name for territories of Savoy. Victor Amadeus II acquired the kingdom of Sardinia in 1720.",
+      "La source emploie un nom plus tardif pour des territoires de la maison de Savoie. Victor-Amédée II acquiert le royaume de Sardaigne en 1720.",
+      "يستخدم المصدر تسمية لاحقة لأراضٍ تابعة لآل سافوي. حصل فيكتور أماديوس الثاني على مملكة سردينيا عام 1720."
+    ],
+    "source": "https://www.ordinidinasticicasasavoia.it/en/the-300th-anniversary-of-the-foundation-of-the-kingdom-of-sardinia/"
+  },
+  "Ceylon (Dutch)": {
+    "topic": "Dutch Ceylon",
+    "note": [
+      "This label persists on the 1800 map. Britain took control of the Dutch possessions in Ceylon in 1796.",
+      "Ce nom figure encore sur la carte de 1800. En 1796, les Britanniques ont pris le contrôle des possessions néerlandaises à Ceylan.",
+      "لا تزال التسمية ظاهرة على خريطة عام 1800. سيطرت بريطانيا على الممتلكات الهولندية في سيلان عام 1796."
+    ],
+    "source": "https://www.gov.lk/sri-lanka/country-overview"
+  },
+  "Arakan (Indian princely state)": {
+    "title": "Arakan",
+    "topic": "Kingdom of Mrauk U",
+    "note": [
+      "The source classification is misleading. Arakan was then a kingdom centred on Mrauk U.",
+      "Le classement de la source prête à confusion. L’Arakan était alors un royaume dont le centre était Mrauk U.",
+      "تصنيف المصدر مضلل. كانت أراكان آنذاك مملكة مركزها مراوك يو."
+    ],
+    "source": "https://www.britishmuseum.org/sites/default/files/2023-11/Burma_to_Myanmar_large_print_guide.pdf#page=58"
+  },
+  "Virgin Islands (Danemark)": {
+    "topic": null,
+    "note": [
+      "The source puts this name on Puerto Rico. The Virgin Islands lie farther east. The supplied boundary cannot establish Danish rule here.",
+      "La source place ce nom sur Porto Rico. Les îles Vierges se trouvent plus à l’est. Ce tracé ne permet pas de conclure à une domination danoise sur Porto Rico.",
+      "يضع المصدر هذا الاسم على بورتوريكو، بينما تقع جزر العذراء شرقها. لا تثبت هذه الحدود سيطرة دنماركية على بورتوريكو."
+    ],
+    "source": "https://guides.loc.gov/virgin-islands-state-guide/introduction"
+  },
+  "Virgin Islands (UK)": {
+    "topic": null,
+    "note": [
+      "Several islands have been grouped under this label, including Saint Croix. Check each island separately before interpreting the map.",
+      "Cette appellation regroupe plusieurs îles, dont Sainte-Croix. Il faut examiner chaque île séparément pour interpréter la carte.",
+      "يجمع هذا الاسم عدة جزر من بينها سانت كروا. ينبغي التحقق من كل جزيرة على حدة عند تفسير الخريطة."
+    ],
+    "source": "https://www.usgs.gov/media/images/puerto-rico-and-us-virgin-islands-landsat-state-mosaic"
+  },
+  "Africa": {
+    "topic": null,
+    "note": [
+      "The source applies the name of a continent to a small area near the Gulf of Guinea. The specific community is unclear.",
+      "La source attribue le nom du continent à une petite zone proche du golfe de Guinée. La communauté concernée reste incertaine.",
+      "يضع المصدر اسم القارة على مساحة صغيرة قرب خليج غينيا. لا تتضح هوية الجماعة المقصودة."
+    ]
+  },
+  "Sotho": {
+    "topic": null,
+    "note": [
+      "This outline is by the Gulf of Guinea. Its location conflicts with the name of the Sotho peoples of southern Africa. The identification is unreliable.",
+      "Le tracé se situe au bord du golfe de Guinée, loin des peuples sotho d’Afrique australe. Cette identification est peu fiable.",
+      "يقع هذا النطاق قرب خليج غينيا، بعيدًا عن شعوب السوتو في الجنوب الإفريقي. لا يُعتمد على هذه النسبة."
+    ],
+    "source": "https://sahistory.org.za/article/sotho-south-sotho-or-basotho"
+  },
+  "Kingdom of Hawaii": {
+    "topic": "Hawaiian Kingdom",
+    "note": [
+      "The 1900 map retains the name of the former kingdom. The United States annexed the islands in 1898.",
+      "La carte de 1900 conserve le nom de l’ancien royaume. Les États-Unis ont annexé les îles en 1898.",
+      "تحتفظ خريطة عام 1900 باسم المملكة السابقة. ضمت الولايات المتحدة الجزر عام 1898."
+    ],
+    "source": "https://www.archives.gov/milestone-documents/joint-resolution-for-annexing-the-hawaiian-islands"
+  },
+  "Harer (Egypt)": {
+    "topic": "Harar",
+    "note": [
+      "Egypt occupied Harar in 1875. This label persists on the 1900 map, although Menelik’s forces had already taken the city in 1887.",
+      "L’Égypte a occupé Harar en 1875. Le nom figure encore sur la carte de 1900, alors que les forces de Ménélik avaient pris la ville en 1887.",
+      "احتلت مصر هرر عام 1875. بقيت هذه التسمية على خريطة عام 1900 رغم أن قوات منليك استولت على المدينة عام 1887."
+    ],
+    "source": "https://whc.unesco.org/uploads/nominations/1189rev.pdf#page=9"
+  },
+  "First Samori Empire": {
+    "topic": "Samori Ture",
+    "note": [
+      "The 1900 map shows two phases together. French forces had captured Samory Touré in 1898.",
+      "La carte de 1900 juxtapose deux périodes. Les forces françaises avaient capturé Samory Touré en 1898.",
+      "تجمع خريطة عام 1900 بين مرحلتين. كان الجيش الفرنسي قد أسر ساموري توري عام 1898."
+    ],
+    "source": "https://marchand.dss.ucdavis.edu/images?bestof=true&topic_id=450"
+  },
+  "Second Samori Empire": {
+    "topic": "Samori Ture",
+    "note": [
+      "The 1900 map shows two phases together. French forces had captured Samory Touré in 1898.",
+      "La carte de 1900 juxtapose deux périodes. Les forces françaises avaient capturé Samory Touré en 1898.",
+      "تجمع خريطة عام 1900 بين مرحلتين. كان الجيش الفرنسي قد أسر ساموري توري عام 1898."
+    ],
+    "source": "https://marchand.dss.ucdavis.edu/images?bestof=true&topic_id=450"
+  },
+  "Sultinate of Zanzibar": {
+    "title": "Sultanate of Zanzibar",
+    "topic": "Sultanate of Zanzibar",
+    "note": [
+      "The displayed title corrects a spelling error in the source. The outline includes parts of the mainland coast.",
+      "Le nom affiché corrige une faute dans la source. Le tracé inclut des portions du littoral continental.",
+      "صُحّح خطأ إملائي في اسم السلطنة كما ورد في المصدر. يشمل النطاق أجزاء من ساحل البر الإفريقي."
+    ],
+    "source": "https://mzfn.org/zanzibar/"
+  },
+  "Walbis Bay": {
+    "title": "Walvis Bay",
+    "topic": "Walvis Bay",
+    "note": [
+      "The displayed name follows the spelling used by the Namibian Ports Authority. The original map reads Walbis Bay.",
+      "Le nom affiché reprend l’orthographe de l’autorité portuaire namibienne. La carte d’origine indique Walbis Bay.",
+      "يتبع الاسم المعروض تهجئة هيئة الموانئ الناميبية. يرد الاسم في الخريطة الأصلية بصيغة Walbis Bay."
+    ],
+    "source": "https://www.namport.com.na/ports/the-port-of-walvis-bay-history/590/"
+  },
+  "British Protectorate": {
+    "topic": null,
+    "note": [
+      "The source groups Oman under a British label. Britain exercised considerable influence there. Oman remained formally independent.",
+      "La source place Oman sous une désignation britannique. La Grande-Bretagne y exerçait une forte influence. Oman conservait son indépendance officielle.",
+      "يضع المصدر عُمان تحت تسمية بريطانية. كان لبريطانيا نفوذ كبير هناك، وظلت عُمان مستقلة رسميًا."
+    ],
+    "source": "https://qdl.qa/en/historical-profile-oman"
+  },
+  "Oman (British Raj)": {
+    "title": "Oman",
+    "topic": null,
+    "note": [
+      "The source groups Oman under a British label. Britain exercised considerable influence there. Oman remained formally independent.",
+      "La source place Oman sous une désignation britannique. La Grande-Bretagne y exerçait une forte influence. Oman conservait son indépendance officielle.",
+      "يضع المصدر عُمان تحت تسمية بريطانية. كان لبريطانيا نفوذ كبير هناك، وظلت عُمان مستقلة رسميًا."
+    ],
+    "source": "https://qdl.qa/en/historical-profile-oman"
+  },
+  "Saar Protectorate": {
+    "topic": "Saar Protectorate",
+    "note": [
+      "The 1945 map anticipates a later arrangement. The Saar adopted its own constitution in 1947.",
+      "La carte de 1945 anticipe une organisation ultérieure. La Sarre s’est dotée d’une constitution propre en 1947.",
+      "تستبق خريطة عام 1945 وضعًا لاحقًا. اعتمدت منطقة السار دستورًا خاصًا بها عام 1947."
+    ],
+    "source": "https://www.cvce.eu/content/publication/2004/5/28/8efd4a38-af8d-47de-9829-8a060f508f41/publishable_en.pdf#page=3"
+  },
+  "Fezzan (Frech Lybia)": {
+    "title": "Fezzan (French administration)",
+    "topic": "Fezzan",
+    "note": [
+      "The source spelling has been corrected. France administered Fezzan, while Britain administered Cyrenaica and Tripolitania.",
+      "L’orthographe de la source a été corrigée. La France administrait le Fezzan et la Grande-Bretagne la Cyrénaïque et la Tripolitaine.",
+      "صُحّحت تهجئة الاسم الوارد في المصدر. أدارت فرنسا فزان، بينما أدارت بريطانيا برقة وطرابلس الغرب."
+    ],
+    "source": "https://digitallibrary.un.org/record/704712/files/A_1340-EN.pdf#page=15"
+  },
+  "Cyraneica (UK Lybia)": {
+    "title": "Cyrenaica (British administration)",
+    "topic": "Cyrenaica",
+    "note": [
+      "The source spelling has been corrected. France administered Fezzan, while Britain administered Cyrenaica and Tripolitania.",
+      "L’orthographe de la source a été corrigée. La France administrait le Fezzan et la Grande-Bretagne la Cyrénaïque et la Tripolitaine.",
+      "صُحّحت تهجئة الاسم الوارد في المصدر. أدارت فرنسا فزان، بينما أدارت بريطانيا برقة وطرابلس الغرب."
+    ],
+    "source": "https://digitallibrary.un.org/record/704712/files/A_1340-EN.pdf#page=15"
+  },
+  "Tripolitana (UK Lybia)": {
+    "title": "Tripolitania (British administration)",
+    "topic": "Tripolitania",
+    "note": [
+      "The source spelling has been corrected. France administered Fezzan, while Britain administered Cyrenaica and Tripolitania.",
+      "L’orthographe de la source a été corrigée. La France administrait le Fezzan et la Grande-Bretagne la Cyrénaïque et la Tripolitaine.",
+      "صُحّحت تهجئة الاسم الوارد في المصدر. أدارت فرنسا فزان، بينما أدارت بريطانيا برقة وطرابلس الغرب."
+    ],
+    "source": "https://digitallibrary.un.org/record/704712/files/A_1340-EN.pdf#page=15"
+  },
+  "Dutch Guinea": {
+    "title": "Dutch New Guinea",
+    "topic": "Netherlands New Guinea",
+    "note": [
+      "The outline covers western New Guinea. The source shortens the historical name to Dutch Guinea.",
+      "Le tracé couvre l’ouest de la Nouvelle-Guinée. La source abrège le nom historique en « Dutch Guinea ».",
+      "يشمل النطاق الجزء الغربي من غينيا الجديدة. يختصر المصدر الاسم التاريخي إلى Dutch Guinea."
+    ],
+    "source": "https://cdn.un.org/unyearbook/yun/pdf/1947-48/1947-48_765.pdf#page=1"
+  },
+  "Wattasid Caliphate": {
+    "title": "Wattasid dynasty",
+    "topic": "Wattasid dynasty",
+    "note": [
+      "The source calls this a caliphate. The atlas uses the name of the dynasty that ruled from Fez.",
+      "La source parle d’un califat. L’atlas emploie le nom de la dynastie qui régnait à Fès.",
+      "يسمي المصدر هذه الدولة خلافة. يستخدم الأطلس اسم الأسرة التي حكمت من فاس."
+    ],
+    "source": "https://www.feslamedumaroc.com/docs/art/0473.pdf#page=7"
+  },
+  "Republic of the Seven Zenden": {
+    "topic": null,
+    "note": [
+      "The earlier maps use a later name. The Historical Dictionary of Switzerland dates the Republic of the Seven Tithings in Valais to 1613.",
+      "Les premières cartes emploient une appellation plus tardive. Le Dictionnaire historique de la Suisse situe en 1613 l’avènement de la République des Sept-Dizains en Valais.",
+      "تستخدم الخرائط الأقدم تسمية لاحقة. يؤرخ القاموس التاريخي لسويسرا قيام جمهورية المقاطعات السبع في فاليه بعام 1613."
+    ],
+    "source": "https://hls-dhs-dss.ch/fr/articles/007396/2022-04-04/"
+  },
+  "Maoris": {
+    "title": "Māori",
+    "topic": "Māori people",
+    "note": [
+      "The source uses one broad outline for Aotearoa New Zealand. The territories of iwi and hapū cannot be read from this map.",
+      "La source utilise un contour unique pour Aotearoa Nouvelle-Zélande. Cette carte ne permet pas de distinguer les territoires des iwi et des hapū.",
+      "يستخدم المصدر مخططًا واحدًا لأوتياروا، نيوزيلندا. لا تُظهر الخريطة حدود أراضي الإيوي والهابو."
+    ],
+    "source": "https://teara.govt.nz/en/history/page-1"
+  },
+  "Kelteminar": {
+    "note": [
+      "The 5000 BCE map misplaces this label in New Zealand. The first known settlement of the islands dates to about 1250–1300 CE.",
+      "La carte de 5000 av. J.-C. place ce nom à tort en Nouvelle-Zélande. Le premier peuplement connu de ces îles remonte aux environs de 1250 à 1300 de notre ère.",
+      "تضع خريطة عام 5000 ق.م. هذه التسمية في نيوزيلندا خطأً. ويعود أقدم استيطان بشري معروف لهذه الجزر إلى الفترة بين عامي 1250 و1300 م تقريبًا."
+    ],
+    "topic": null,
+    "source": "https://teara.govt.nz/en/history/page-1"
+  },
+  "Naquada I": {
+    "note": [
+      "The map uses this name in 5000 BCE. Egypt’s Ministry of Tourism and Antiquities dates Naqada I to about 4000–3500 BCE.",
+      "La carte de 5000 av. J.-C. emploie déjà ce nom. Le ministère égyptien du Tourisme et des Antiquités situe Nagada I vers 4000 à 3500 av. J.-C.",
+      "ترد هذه التسمية في خريطة عام 5000 ق.م. وتؤرّخ وزارة السياحة والآثار المصرية مرحلة نقادة الأولى بنحو 4000 إلى 3500 ق.م."
+    ],
+    "topic": null,
+    "source": "https://egymonuments.gov.eg/en/historical-periods/predynastic-period"
+  },
+  "Funnel-Beaker": {
+    "note": [
+      "The 5000 BCE label is early. In Poland, archaeologists date these groups to around 4100–3250 BCE.",
+      "La mention sur la carte de 5000 av. J.-C. est prématurée. En Pologne, les archéologues situent ces groupes vers 4100 à 3250 av. J.-C.",
+      "تظهر هذه التسمية مبكرًا في خريطة عام 5000 ق.م. ويؤرّخ علماء الآثار هذه المجموعات في بولندا بنحو 4100 إلى 3250 ق.م."
+    ],
+    "topic": null,
+    "source": "https://www.cambridge.org/core/journals/antiquity/article/abs/stonepacked-graves-of-the-funnel-beaker-culture-in-karmanowice-site-35/17A85EAF1CF2C6DFD6257552328CFB18"
+  },
+  "Minoan": {
+    "note": [
+      "The 4000 BCE map uses a later cultural label. The Metropolitan Museum of Art dates Minoan culture on Crete to about 3000–1100 BCE.",
+      "La carte de 4000 av. J.-C. emploie un nom qui correspond à une période plus tardive. Le Metropolitan Museum of Art situe la culture minoenne de Crète vers 3000 à 1100 av. J.-C.",
+      "تستخدم خريطة عام 4000 ق.م. تسمية تعود إلى فترة لاحقة. ويؤرّخ متحف المتروبوليتان للفنون الثقافة المينوية في كريت بنحو 3000 إلى 1100 ق.م."
+    ],
+    "topic": null,
+    "source": "https://www.metmuseum.org/toah/ht/02/eus.html"
+  },
+  "Cycladic": {
+    "note": [
+      "The 4000 BCE map predates the Early Cycladic culture, which the Museum of Cycladic Art dates to about 3200–2000 BCE.",
+      "La carte de 4000 av. J.-C. est antérieure au Cycladique ancien, que le musée d’Art cycladique situe vers 3200 à 2000 av. J.-C.",
+      "تسبق خريطة عام 4000 ق.م. ظهور الثقافة الكيكلادية المبكرة التي يؤرّخها متحف الفن الكيكلادي بنحو 3200 إلى 2000 ق.م."
+    ],
+    "topic": null,
+    "source": "https://cycladic.gr/en/essay/oikismoi-tn-kikladon-tis-3is-xilietias-px/"
+  },
+  "Kingdom of David and Solomon": {
+    "note": [
+      "The same outline appears in 1500, 1000 and 700 BCE. The first and last dates fall outside the traditional biblical chronology. The extent of the kingdom is debated.",
+      "Le même tracé figure en 1500, 1000 et 700 av. J.-C. Les deux dates extrêmes ne concordent pas avec la chronologie biblique traditionnelle. L’étendue du royaume reste débattue.",
+      "يتكرر الرسم نفسه في خرائط أعوام 1500 و1000 و700 ق.م. ويقع التاريخان الأول والأخير خارج الفترة التي ينسبها التسلسل الزمني التوراتي التقليدي إلى المملكة. ولا يزال نطاقها موضع نقاش."
+    ],
+    "topic": null,
+    "source": "https://assets.cambridge.org/97810095/26333/excerpt/9781009526333_excerpt.pdf#page=1"
+  },
+  "Poverty point culture": {
+    "note": [
+      "The source repeats this label in 500 CE. The Poverty Point culture of the lower Mississippi Valley dates to the second millennium BCE.",
+      "La source reprend ce nom en 500 de notre ère. La culture de Poverty Point, dans la basse vallée du Mississippi, remonte au IIᵉ millénaire av. J.-C.",
+      "يكرّر المصدر هذه التسمية في خريطة عام 500 م. وتعود ثقافة بوفرتي بوينت في وادي المسيسيبي الأدنى إلى الألفية الثانية قبل الميلاد."
+    ],
+    "topic": null,
+    "source": "https://www.crt.state.la.us/Assets/OCD/archaeology/discoverarchaeology/virtual-books/PDFs/Poverty_Point_2nd-Ed_Digital_Booklet.pdf#page=7"
+  },
+  "Proto-Thai cultures": {
+    "note": [
+      "The 400 BCE outline lies in northern China. Linguistic research places a proposed homeland of early Tai speakers much farther south, in Guizhou and Guangxi.",
+      "Le tracé de 400 av. J.-C. se situe dans le nord de la Chine. Des linguistes situent le foyer possible des premiers locuteurs de langues taï bien plus au sud, au Guizhou et au Guangxi.",
+      "يقع النطاق المرسوم لعام 400 ق.م. في شمال الصين. وتقترح دراسات لغوية أن موطن المتحدثين الأوائل بلغات التاي كان أبعد جنوبًا، في قويتشو وقوانغشي."
+    ],
+    "topic": null,
+    "source": "https://assets.cambridge.org/97805216/50854/excerpt/9780521650854_excerpt.pdf#page=2"
+  },
+  "Kingdom of Antigonus": {
+    "note": [
+      "The map is dated 300 BCE. Antigonus I had already been defeated and killed at Ipsus in 301 BCE.",
+      "La carte est datée de 300 av. J.-C. Antigone le Borgne avait déjà été vaincu et tué à Ipsos en 301 av. J.-C.",
+      "تعود الخريطة إلى عام 300 ق.م. وكان أنتيغونوس الأول قد هُزم وقُتل في معركة إبسوس عام 301 ق.م."
+    ],
+    "topic": null,
+    "source": "https://www.larousse.fr/encyclopedie/personnage/Antigonos_Monophthalmos/105681"
+  },
+  "Kingdom of Syphax": {
+    "note": [
+      "The map of 200 BCE retains the name of Syphax. Masinissa had taken him prisoner in 203 BCE.",
+      "La carte de 200 av. J.-C. conserve le nom de Syphax. Massinissa l’avait fait prisonnier en 203 av. J.-C.",
+      "تحتفظ خريطة عام 200 ق.م. باسم صيفاقس. وكان ماسينيسا قد أسره عام 203 ق.م."
+    ],
+    "topic": null,
+    "source": "https://www.larousse.fr/encyclopedie/personnage/Masinissa/132145"
+  },
+  "Min-Yue": {
+    "note": [
+      "The label recurs on the 100 BCE map. The Han had conquered the kingdom of Minyue in 110 BCE.",
+      "Ce nom figure encore sur la carte de 100 av. J.-C. Les Han avaient conquis le royaume de Minyue en 110 av. J.-C.",
+      "تتكرر التسمية في خريطة عام 100 ق.م. وكانت سلالة هان قد أخضعت مملكة مينيويه عام 110 ق.م."
+    ],
+    "topic": null,
+    "source": "https://www.gqb.gov.cn/news/2023/0410/56770.shtml"
+  },
+  "Nan-Yue": {
+    "note": [
+      "The 100 BCE map retains this name after the Han conquest of the kingdom of Nanyue in 111 BCE.",
+      "La carte de 100 av. J.-C. conserve ce nom après la conquête du royaume de Nanyue par les Han en 111 av. J.-C.",
+      "تحتفظ خريطة عام 100 ق.م. بهذه التسمية بعد أن أخضعت سلالة هان مملكة نانيويه عام 111 ق.م."
+    ],
+    "topic": null,
+    "source": "https://hk.history.museum/documents/Exhibitions/Current-Exhibitions/The-Great-Unity/The-Great_Unity-Education-Pamphlet.pdf#page=2"
+  },
+  "Kingdom of Gala": {
+    "note": [
+      "The name refers to Gaia, father of Masinissa. His son was already trying to recover the kingdom by about 206 BCE, before the map date of 200 BCE.",
+      "Ce nom désigne Gaïa, père de Massinissa. Vers 206 av. J.-C., son fils cherchait déjà à reconquérir le royaume, avant la date de la carte de 200 av. J.-C.",
+      "يشير الاسم إلى غايا والد ماسينيسا. وكان ابنه يسعى إلى استعادة المملكة نحو عام 206 ق.م.، قبل تاريخ الخريطة في عام 200 ق.م."
+    ],
+    "topic": null,
+    "source": "https://journals.openedition.org/encyclopedieberbere/pdf/1250#page=2"
+  },
+  "Rome (Constantinus)": {
+    "note": [
+      "The 300 CE map appears to confuse Constantine with his father, Constantius, who was then Caesar. Soldiers proclaimed Constantine emperor in 306.",
+      "La carte de l’an 300 semble confondre Constantin et son père, Constance Chlore, alors César. Les soldats proclament Constantin empereur en 306.",
+      "يبدو أن خريطة عام 300 م تخلط بين قسطنطين وأبيه قسطنطيوس الذي كان يحمل لقب قيصر آنذاك. نادى الجنود بقسطنطين إمبراطورًا عام 306 م."
+    ],
+    "topic": null,
+    "source": "https://projects.mcah.columbia.edu/medieval-architecture/htm/kd/ma_kd_gloss_constant1.htm"
+  },
+  "Han Zhao": {
+    "note": [
+      "The 300 CE map anticipates the state of Han Zhao, also called Former Zhao. Its conventional dates are 304–329 CE.",
+      "La carte de l’an 300 anticipe l’apparition de l’État de Han Zhao, aussi appelé Zhao antérieur, habituellement daté de 304 à 329.",
+      "تسبق خريطة عام 300 م قيام دولة هان تشاو، المعروفة أيضًا بتشاو السابقة. وتُؤرَّخ هذه الدولة عادةً بالفترة من عام 304 إلى عام 329 م."
+    ],
+    "topic": null,
+    "source": "https://ir.uwest.edu/files/original/ee2835eabc94e61ec647d0e9ff83eb014ec60908.pdf#page=291"
+  },
+  "Sasanian dependencies": {
+    "note": [
+      "The 600 and 700 maps use the same label in Yemen. Sasanian power in Arabia collapsed in the early seventh century.",
+      "Les cartes de 600 et de 700 reprennent le même nom au Yémen. Le pouvoir sassanide en Arabie s’effondre au début du VIIᵉ siècle.",
+      "تتكرر هذه التسمية في اليمن على خريطتي عامي 600 و700 م. وقد انهار النفوذ الساساني في شبه الجزيرة العربية في أوائل القرن السابع الميلادي."
+    ],
+    "topic": null,
+    "source": "https://www.iranicaonline.org/articles/arab-ii/"
+  },
+  "Kushites": {
+    "note": [
+      "The label in the Horn of Africa in 700 CE is ambiguous. The ancient kingdom of Kush was centred in the Nile Valley and had ended centuries earlier.",
+      "Ce nom dans la Corne de l’Afrique en 700 est ambigu. L’ancien royaume de Koush avait son centre dans la vallée du Nil et avait disparu plusieurs siècles auparavant.",
+      "تحتمل هذه التسمية في القرن الإفريقي على خريطة عام 700 م أكثر من معنى. وكان مركز مملكة كوش القديمة في وادي النيل، وقد زالت قبل ذلك بقرون."
+    ],
+    "topic": null,
+    "source": "https://whc.unesco.org/en/list/1336/"
+  },
+  "Rajput Clans and Small States": {
+    "note": [
+      "The 800 map places this label in mainland Southeast Asia. The early Rajput kingdoms described for this period were in Rajasthan and central India.",
+      "La carte de 800 place ce nom en Asie du Sud-Est continentale. Les premiers royaumes rajputs décrits pour cette période se situaient au Rajasthan et en Inde centrale.",
+      "تضع خريطة عام 800 م هذه التسمية في البرّ الرئيسي لجنوب شرق آسيا. وكانت ممالك الراجبوت المبكرة التي تذكرها المصادر لهذه الفترة تقع في راجستان ووسط الهند."
+    ],
+    "topic": null,
+    "source": "https://www.metmuseum.org/toah/ht/06/ssn.html"
+  },
+  "Northmen": {
+    "note": [
+      "The 800 map applies this label to both Norway and Iceland. The date is early for Iceland, where the first Norse settlement is generally placed around 870.",
+      "La carte de 800 emploie ce nom en Norvège et en Islande. La date est prématurée pour l’Islande, où l’on situe généralement l’arrivée des premiers colons scandinaves vers 870.",
+      "تظهر التسمية في النرويج وآيسلندا على خريطة عام 800 م. وهذا التاريخ مبكر بالنسبة إلى آيسلندا، إذ يُؤرَّخ بدء الاستيطان الإسكندنافي فيها عادةً بنحو عام 870 م."
+    ],
+    "topic": null,
+    "source": "https://visitreykjavik.is/history-reykjavik"
+  },
+  "Banas": {
+    "note": [
+      "The 900 map places this name in the Deccan. Inscriptions associate the Bana dynasty with Chittoor and nearby districts farther south. The identification is uncertain.",
+      "Sur la carte de 900, ce nom figure dans le Deccan. Des inscriptions rattachent la dynastie des Bana à Chittoor et aux districts voisins, plus au sud. L’identification reste incertaine.",
+      "تضع خريطة عام 900 هذه التسمية في الدكن. وتربط النقوش أسرة بانا بتشيتور والمناطق المجاورة لها إلى الجنوب من النطاق المرسوم. ولا يُعرف على وجه اليقين من يقصده المصدر."
+    ],
+    "topic": null,
+    "source": "https://ignca.gov.in/Asi_data/70965.pdf#page=42"
+  },
+  "Imperial Japan (Fujiwara)": {
+    "note": [
+      "The map keeps this label in 1200. By then the Kamakura military government had been established, while the imperial court remained in Kyoto.",
+      "La carte de 1200 conserve ce nom. Le gouvernement militaire de Kamakura est alors en place et la cour impériale siège toujours à Kyoto.",
+      "تحتفظ خريطة عام 1200 بهذه التسمية. وكانت حكومة كاماكورا العسكرية قد قامت آنذاك، فيما بقي البلاط الإمبراطوري في كيوتو."
+    ],
+    "topic": null,
+    "source": "https://www.metmuseum.org/toah/ht/07/eaj.html"
+  },
+  "Buyid Emirate": {
+    "note": [
+      "The 1000 map places this label in Sindh. The Buyids ruled in Iraq and in southern and western Iran. This outline is unreliable.",
+      "La carte de l’an 1000 place ce nom dans le Sind. Les Bouyides régnaient en Irak et dans le sud et l’ouest de l’Iran. Ce tracé est peu fiable.",
+      "تضع خريطة عام 1000 هذه التسمية في السند. وكان البويهيون يحكمون العراق وجنوب إيران وغربها. ولا يُعتمد على هذا الرسم لتحديد نطاق حكمهم."
+    ],
+    "topic": null,
+    "source": "https://www.iranicaonline.org/articles/buyids/"
+  },
+  "Kingdom of Sukhotai": {
+    "note": [
+      "The 1100 map uses a later kingdom’s name. UNESCO dates Sukhothai’s role as a royal capital to the 13th and 14th centuries.",
+      "Le nom du royaume apparaît trop tôt sur la carte de 1100. L’UNESCO situe aux XIIIᵉ et XIVᵉ siècles la période où Sukhothaï était une capitale royale.",
+      "تسبق تسمية المملكة على خريطة عام 1100 الفترة التي كانت فيها سوخوثاي عاصمة ملكية. وتؤرّخ اليونسكو هذه الفترة بالقرنين الثالث عشر والرابع عشر."
+    ],
+    "topic": null,
+    "source": "https://whc.unesco.org/en/list/574/"
+  },
+  "Maskat": {
+    "note": [
+      "This medieval place name refers to Masqat near the Caspian Sea in the Caucasus. Muscat in Oman is a different place.",
+      "Ce nom médiéval désigne Masqat, dans le Caucase, près de la mer Caspienne. Mascate, en Oman, est un autre lieu.",
+      "يشير هذا الاسم في العصور الوسطى إلى مسقط في القوقاز بالقرب من بحر قزوين. وهي غير مدينة مسقط في عُمان."
+    ],
+    "topic": null,
+    "source": "https://www.iranicaonline.org/articles/servan/"
+  },
+  "Khwarazmian dynasty": {
+    "note": [
+      "The 1200 map assigns this part of Sindh to the Khwarazmians. In 1182 the local rulers of Lower Sindh had acknowledged Ghurid authority. The attribution on this map is uncertain.",
+      "La carte de 1200 attribue cette partie du Sind aux Khwârezmchahs. En 1182, les dirigeants du Bas-Sind avaient reconnu l’autorité des Ghourides. L’attribution sur cette carte est incertaine.",
+      "تنسب خريطة عام 1200 هذا الجزء من السند إلى الخوارزميين. وكان حكام السند الأدنى قد أقرّوا بسلطة الغوريين عام 1182. وتبقى نسبة المنطقة إلى الخوارزميين في هذه الخريطة غير مؤكدة."
+    ],
+    "topic": null,
+    "source": "https://www.iranicaonline.org/articles/ghurids/"
+  },
+  "Ifat": {
+    "note": [
+      "The 1200 map uses the name Ifat over a broad area. One archaeological study dates the medieval polity to about 1286–1435. Its extent on this map is uncertain.",
+      "La carte de 1200 étend le nom d’Ifat à un vaste territoire. Une étude archéologique situe cet État médiéval entre 1286 et 1435 environ. Son étendue sur cette carte reste incertaine.",
+      "تطلق خريطة عام 1200 اسم إيفات على مساحة واسعة. وتؤرّخ دراسة أثرية هذه الدولة بالفترة من عام 1286 إلى عام 1435 تقريبًا. ويبقى نطاقها المرسوم غير مؤكد."
+    ],
+    "topic": null,
+    "source": "https://www.cambridge.org/core/journals/antiquity/article/material-cosmopolitanism-the-entrepot-of-harlaa-as-an-islamic-gateway-to-eastern-ethiopia/DC6F8FB11F78FDEE72BA13D35E85B01D"
+  },
+  "Kediri": {
+    "note": [
+      "The maps for 1279, 1300 and 1400 place the label on Borneo. The earlier kingdom of Kediri was centred in eastern Java. These outlines are unreliable.",
+      "Les cartes de 1279, 1300 et 1400 placent ce nom à Bornéo. Le royaume de Kediri, plus ancien, avait son centre à l’est de Java. Ces tracés sont peu fiables.",
+      "تضع خرائط أعوام 1279 و1300 و1400 هذه التسمية في بورنيو. وكان مركز مملكة كيديري في فترة أسبق في شرق جاوة. ولا يُعتمد على هذه الرسوم لتحديد حدود المملكة."
+    ],
+    "topic": null,
+    "source": "https://ejournal.perpusnas.go.id/jm/article/view/002001201101"
+  },
+  "Shogun Japan (Kamakura)": {
+    "note": [
+      "The 1400 map keeps the Kamakura label beyond the end of the shogunate in 1333.",
+      "La carte de 1400 conserve le nom de Kamakura après la fin de ce shogunat en 1333.",
+      "تحتفظ خريطة عام 1400 باسم كاماكورا رغم انتهاء حكم شوغونية كاماكورا عام 1333."
+    ],
+    "topic": null,
+    "source": "https://www.metmuseum.org/toah/ht/07/eaj.html"
+  },
+  "Abdelouadides": {
+    "note": [
+      "The Abdalwadids ruled the kingdom of Tlemcen. The 1279 outline lies to the west and leaves Tlemcen itself outside the mapped territory.",
+      "Les Abdalwadides régnaient sur le royaume de Tlemcen. Le tracé de 1279 se situe plus à l’ouest et laisse la ville de Tlemcen en dehors du territoire représenté.",
+      "حكم بنو عبد الواد مملكة تلمسان. ويقع النطاق المرسوم لعام 1279 إلى الغرب من مدينة تلمسان، وتبقى المدينة نفسها خارج حدوده."
+    ],
+    "topic": null,
+    "source": "https://www.larousse.fr/encyclopedie/groupe-personnage/Abdalwadides/103758"
+  }
+}

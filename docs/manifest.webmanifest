@@ -1,0 +1,16 @@
+{
+  "name": "ClioScroll · World History Atlas",
+  "short_name": "ClioScroll",
+  "description": "Trace historical borders, cities and events from 5000 BCE to 2022 CE.",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101e2a",
+  "theme_color": "#101e2a",
+  "icons": [
+    { "src": "icons/atlas-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/atlas-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

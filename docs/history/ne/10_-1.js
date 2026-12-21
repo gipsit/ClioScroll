@@ -1,0 +1,1 @@
+receiveHistory("ne/10_-1","df2c0e9df3f50e66",{"path":["Bs7yE5tTFGJ9LxEhSiEyEg3AwRLjchEaeQkPDwoJOgsIIx0HGhMuARwWDiADIgmSxRKPdCEKDwkIMQoRIgE6DgQMPywL1qkTu2pzLpMBEyujAUErDk9mQdoBNlB0M0wMUg=="],"rows":{"2022":[[0,9,"Federated States of Micronesia"]]}})

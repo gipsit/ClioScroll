@@ -1,0 +1,34 @@
+ClioScroll point history
+
+Each directory holds a separately sourced adaptation for point lookup. The date
+index in ../history-index.js identifies the available observations and tiles.
+No rights in one source are extended to a different source.
+
+hb/    Historical Basemaps by André Ourednik and contributors, GPL v3.
+       https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f
+       License text in ../LICENSE.txt.
+
+cs/    CShapes 2.0, ETH Zürich, Schvitz and colleagues (2022).
+       CC BY-NC-SA 4.0. Noncommercial use only.
+       https://creativecommons.org/licenses/by-nc-sa/4.0/
+       See ../annual/SOURCES.txt for the full citation, source links,
+       observation dates and adaptations to the annual records.
+       https://icr.ethz.ch/data/cshapes/
+
+ne/    Natural Earth v5.1.2, 1:50m, public domain.
+       https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2
+
+cl/    Cliopatria v0.2.2, Seshat Global History Databank.
+       James S. Bennett et al. (2025), adapted under CC BY 4.0.
+       https://doi.org/10.1038/s41597-025-04516-9
+       https://creativecommons.org/licenses/by/4.0/
+       See ../credits/sources.txt for source windows, selection,
+       attribution and the omitted Ryukyu components of Maynila.
+
+The script tools/history.cjs reads the adapted outlines from the atlas, keeps
+the names and source row order, partitions the coordinates into 15-degree
+tiles and encodes each ring using integer deltas. Chains strictly outside
+a tile are simplified without changing point containment in that tile.
+Coordinates use longitude and negative latitude in thousandths of a degree.
+These data remain approximate. A missing record may represent a coverage gap.
+No source endorses this adaptation.

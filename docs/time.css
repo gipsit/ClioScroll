@@ -1,0 +1,411 @@
+/* Time stays left to right independently of the interface language. */
+#compare {
+  position: absolute;
+  right: 74px;
+  top: 12px;
+  color: var(--gold);
+  border: 1px solid var(--line);
+}
+#compare[aria-pressed="true"] {
+  color: var(--action);
+  background: var(--gold);
+}
+#play.reverse svg { transform: rotate(180deg); }
+#mapFade {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dateFields {
+  display: grid;
+  grid-template-columns: minmax(52px, 1fr) minmax(74px, 1fr) minmax(100px, 1.25fr);
+  gap: 6px;
+  align-items: center;
+}
+.dateFields input { direction: ltr; }
+#explorer #timelineSettings label.row,
+#explorer #comparison label.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 6px;
+}
+.playChecks {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+#playbackForm .action { flex: 1; }
+#rangeError { color: var(--gold); }
+#explorer summary { scroll-margin-block: 10px; }
+
+@media (max-width: 760px) {
+  #compare { top: 10px; right: 54px; }
+}
+@media (max-width: 420px) {
+  #jump, #timeOptions { display: none; }
+  #compare { right: 10px; }
+}
+@media (max-height: 520px) {
+  #compare { top: 2px; }
+  .ruler { margin-top: 11px; }
+  #time { height: 24px; top: -10px; }
+  #marks button { top: 11px; min-height: 25px; }
+}
+
+#compareBar, #compareDivider, #pointPrompt {
+  position: absolute;
+  z-index: 2;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 18px #020d1840;
+}
+#compareBar {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, calc(100% - 180px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  grid-template-areas: "a actions b" "legend legend legend";
+  padding: 6px 12px;
+  text-align: center;
+}
+#dateA { grid-area: a; }
+#dateB { grid-area: b; }
+#dateA, #dateB {
+  line-height: 1.35;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+#compareBar :is(#dateA,#dateB) span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+#compareActions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  border-inline: 1px solid var(--line);
+  margin-inline: 5px;
+  padding-inline: 6px;
+  max-width: 226px;
+  font-size: 14px;
+}
+#editCompare { background: var(--control); padding-inline: 9px; }
+#compareOpacity {
+  accent-color: var(--gold);
+  margin: 3px 6px;
+  width: 120px;
+  min-height: 26px;
+  order: 1;
+}
+#retryCompare { color: var(--gold); font-weight: 600; }
+#compareDivider {
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  width: 38px;
+  height: 52px;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  z-index: 1;
+}
+#compareDivider svg { width: 24px; height: 24px; }
+#compareDivider:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+#differenceLegend {
+  grid-area: legend;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-block: 6px 3px;
+  font-size: 13px;
+}
+#differenceLegend span::before {
+  content: "";
+  width: 14px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 2px;
+  border: 1px solid #101e2a60;
+  vertical-align: -1px;
+  margin-inline-end: 5px;
+  background: #f9b834;
+}
+#differenceLegend .keyA::before {
+  background: repeating-linear-gradient(135deg, #b367b0 0 4px, #262f3e 4px 6px);
+}
+#differenceLegend .keyB::before {
+  background: repeating-linear-gradient(45deg, #2ea6d6 0 4px, #262f3e 4px 6px);
+}
+main:has(#compareBar:not([hidden])) #sourceTag { display: none; }
+main:has(#compareBar:not([hidden])) #status {
+  top: auto;
+  bottom: 160px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+main:has(#compareBar:not([hidden])) #status[data-kind="date"] { display: none; }
+#tip { max-width: calc(100% - 16px); overflow-wrap: anywhere; }
+#compareRecords button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: start;
+  background: var(--control);
+  margin-bottom: 10px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+#compareRecords strong {
+  flex: 0 0 30%;
+  color: var(--gold);
+  font-weight: 550;
+  font-size: 14px;
+  text-align: end;
+}
+#compareRecords small {
+  display: block;
+  margin-top: 6px;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+#compareHistory { width: 100%; }
+#historyHere {
+  width: 100%;
+  margin: 13px 0 0;
+  color: var(--gold);
+  border: 1px solid var(--line);
+}
+#pointPrompt {
+  bottom: 166px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  max-width: calc(100% - 24px);
+  width: max-content;
+  padding-inline-start: 7px;
+  font-size: 14px;
+}
+#historyDialog { width: min(480px, calc(100vw - 24px)); padding: 22px; }
+#historyCoordinates, #compareCoordinates { font-variant-numeric: tabular-nums; }
+#historyDialog h2, #comparePoint h2 { margin-block: 0 6px; }
+#historyDialog .meta, #comparePoint .meta { margin-block: 4px; }
+#historyProgress { width: 100%; accent-color: var(--gold); margin-top: 12px; }
+#historyStatus {
+  margin-block: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+#historyRows {
+  max-height: 48dvh;
+  overflow: auto;
+  margin-bottom: 12px;
+  padding-inline: 6px;
+  border-radius: 10px;
+  background: var(--hover);
+}
+#historyRows > * + * { border-top: 1px solid var(--line); }
+#historyRows summary, #historyRows > div > button {
+  display: block;
+  position: relative;
+  list-style: none;
+  width: 100%;
+  text-align: start;
+  padding: 10px;
+  padding-inline-end: 28px;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  cursor: pointer;
+  outline-offset: -2px;
+}
+#historyRows summary::-webkit-details-marker { display: none; }
+#historyRows summary::after, #historyRows > div > button::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  inset-inline-end: 10px;
+  top: calc(50% - 5px);
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+}
+#historyRows details[open] summary::after { transform: rotate(-135deg); }
+#historyRows > div > button::after { transform: rotate(-45deg); }
+:lang(ar) #historyRows > div > button::after { transform: rotate(135deg); }
+#historyRows summary:hover, #historyRows .historyDates button { background: var(--control); }
+#historyRows .historyDates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 5px 10px;
+}
+#historyRows .historyDates button {
+  font-size: 13px;
+  flex-grow: 1;
+  padding-inline: 10px;
+}
+#historyRows .named bdi { color: var(--gold); font-weight: 550; }
+#historyRows .gap bdi { font-style: italic; font-size: 14px; }
+#historyRows small {
+  display: block;
+  letter-spacing: normal;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+#anotherPoint { color: var(--gold); }
+#historyDialog a { display: inline-block; font-size: 14px; padding: 6px; }
+#comparePoint h2, #historyDialog h2 { padding-inline-end: 24px; }
+:lang(ar) :is(#dateA, #dateB, #editCompare, #differenceLegend span) { direction: rtl; }
+@media (min-width: 761px) {
+  #compareBar.besideProfile {
+    left: auto;
+    transform: none;
+    inset-inline-start: 442px;
+    width: min(680px, calc(100% - 532px));
+  }
+  [dir="rtl"] #compareBar.besideProfile { left: auto; right: 442px; }
+}
+@media (max-width: 1120px), (max-height: 520px) {
+  #compareBar {
+    grid-template-areas: "a b" "actions actions" "legend legend";
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 4px;
+    top: 8px;
+    padding: 6px;
+  }
+  #dateA, #dateB { font-size: 14px; }
+  #dateB { border-left: 1px solid var(--line); }
+  #compareBar :is(#dateA,#dateB) span { font-size: 12px; }
+  #compareActions { border: 0; margin: 0; padding: 0; max-width: none; }
+  #compareActions button { min-height: 34px; font-size: 13px; }
+  #compareOpacity { width: 92px; order: 0; }
+  #differenceLegend { font-size: 12px; margin: 1px 0 2px; gap: 4px 10px; }
+}
+@media (max-width: 760px) {
+  #compareBar {
+    top: 65px;
+    transform: none;
+    width: calc(100% - 82px);
+    left: auto;
+    inset-inline-start: 12px;
+  }
+  [dir="rtl"] #compareBar { left: auto; right: 12px; }
+  main:has(#compareBar:not([hidden])) #status { bottom: 130px; }
+  #historyDialog, #comparePoint { padding: 18px 12px; max-height: 90dvh; }
+  #historyDialog h2, #comparePoint h2 { font-size: 24px; }
+  #pointPrompt { bottom: 175px; }
+}
+@media (max-width: 760px) and (min-height: 521px) {
+  main:has(#compareBar:not([hidden])) #detail {
+    --sheet-max: calc(100% - max(134px, 122px + env(safe-area-inset-bottom)) - var(--compare-top, 236px));
+    --sheet-rest: min(29dvh, 260px, 0.65 * var(--sheet-max));
+    min-height: min(155px, 0.65 * var(--sheet-max));
+  }
+  main:has(#compareBar:not([hidden])) #detail[data-size="1"] {
+    --sheet-rest: min(47dvh, 0.82 * var(--sheet-max));
+  }
+  main:has(#compareBar:not([hidden])) #detail[data-size="2"] { --sheet-rest: var(--sheet-max); }
+}
+@media (max-height: 520px) {
+  #compareBar:not([hidden]):not(.besideProfile) ~ #detail { display: none; }
+  #compareBar.besideProfile {
+    inset-inline-start: calc(40% + 32px);
+    width: calc(60% - 110px);
+  }
+  #compareBar { width: min(550px, calc(100% - 180px)); }
+  main:has(#compareBar:not([hidden])) #status { bottom: 104px; }
+  #pointPrompt { bottom: 138px; }
+  #historyDialog, #comparePoint { padding: 14px; max-height: calc(100dvh - 20px); }
+  #historyDialog h2, #comparePoint h2 { font-size: 22px; }
+  #historyRows { max-height: 34dvh; }
+  [dir="rtl"] #compareBar.besideProfile { right: calc(40% + 32px); }
+  #compareBar:not(.besideProfile) {
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-areas: "a actions b" "legend legend legend";
+    width: min(670px, calc(100% - 162px));
+  }
+  #compareBar:not(.besideProfile) #dateB { border-left: 0; }
+}
+@media (max-width: 760px) and (max-height: 520px) {
+  header {
+    display: grid;
+    height: 52px;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .brand { font-size: 20px; }
+  .brand img { width: 28px; }
+  #finder, [dir="rtl"] #finder {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 37px;
+    gap: 4px;
+    padding-inline: 7px;
+  }
+  nav button { min-width: 36px; }
+  main { top: 52px; }
+  .tools { top: 6px; gap: 3px; }
+  .tools button { min-height: 34px; height: clamp(34px, 11dvh, 40px); }
+  #options, [dir="rtl"] #options { top: 6px; max-height: calc(100% - 12px); }
+  #compareBar:not(.besideProfile), [dir="rtl"] #compareBar:not(.besideProfile) {
+    top: 5px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    padding: 3px 5px;
+    width: calc(100% - 136px);
+  }
+  #compareDivider { height: 44px; }
+  #compareActions { max-width: 170px; }
+  #compareOpacity { order: 1; }
+  #dateA, #dateB { font-size: 13px; }
+  #compareBar :is(#dateA,#dateB) span { font-size: 12px; }
+  #differenceLegend { margin-block: 0; }
+  #detail { inset-inline-start: 10px; }
+  #compareBar.besideProfile {
+    top: 5px;
+    left: calc(40% + 22px);
+    right: auto;
+    width: calc(60% - 92px);
+    transform: none;
+  }
+  [dir="rtl"] #compareBar.besideProfile { left: auto; right: calc(40% + 22px); }
+}
+@media (max-width: 460px) and (max-height: 520px) {
+  .brand { font-size: 0; gap: 0; }
+  #compareBar:not(.besideProfile), [dir="rtl"] #compareBar:not(.besideProfile) {
+    grid-template-areas: "a b" "actions actions" "legend legend";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 82px);
+    left: 12px;
+    transform: none;
+  }
+  [dir="rtl"] #compareBar:not(.besideProfile) { right: 12px; left: auto; }
+  #compareActions { max-width: none; }
+}
+@media (max-height: 305px) {
+  .tools { top: 4px; gap: 2px; }
+  .tools button { min-height: 28px; height: 28px; }
+}

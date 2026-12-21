@@ -1,0 +1,1 @@
+receiveHistory("cl/2_2","8cc29fb35487e48b",{"path":["BZblA9DOA/MBhAfhB4QIyQGBBt8DgQM=","BZbWA9TUA+ADggPKAYIG4geDCPQBgwc="],"rows":{"1848":[[0,91,"Colony of Natal"]],"1857":[[1,95,"Colony of Natal"]],"1861":[[1,91,"Colony of Natal"]],"1868":[[1,88,"Colony of Natal"]],"1871":[[1,84,"Colony of Natal"]]}})

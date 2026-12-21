@@ -1,0 +1,32 @@
+Roman Empire|Roman Empire|Rome;Constantinople|Augustus;Trajan;Constantine the Great|Trajan's Dacian Wars;Trajan's Parthian campaign|Roman Republic|Western Roman Empire;Byzantine Empire
+Western Roman Empire|Western Roman Empire|Mediolanum;Ravenna|Honorius (emperor);Valentinian III|Sack of Rome (410);Battle of the Catalaunian Plains|Roman Empire|Kingdom of Odoacer;Ostrogothic Kingdom
+Byzantine Empire|Byzantine Empire|Constantinople|Justinian I;Basil II;Constantine XI Palaiologos|Fourth Crusade;Fall of Constantinople|Roman Empire|Ottoman Empire
+Roman Republic|Roman Republic|Rome|Scipio Africanus;Julius Caesar|Second Punic War;Caesar's civil war|Roman Kingdom|Roman Empire
+Achaemenid Empire|Achaemenid Empire|Pasargadae;Susa;Persepolis|Cyrus the Great;Darius the Great|Greco-Persian Wars;Battle of Gaugamela|Medes;Neo-Babylonian Empire|Macedonia (ancient kingdom)
+Maurya Empire|Maurya Empire|Pataliputra|Chandragupta Maurya;Ashoka|Kalinga War|Nanda Empire|Shunga Empire
+Qin Dynasty|Qin dynasty|Xianyang|Qin Shi Huang;Qin Er Shi|Qin's wars of unification;Chen Sheng and Wu Guang uprising|Qin (state)|Han dynasty
+Han Dynasty|Han dynasty|Chang'an;Luoyang|Emperor Gaozu of Han;Emperor Wu of Han|Han–Xiongnu War;Yellow Turban Rebellion|Qin dynasty|Three Kingdoms
+Tang Dynasty|Tang dynasty|Chang'an;Luoyang|Emperor Taizong of Tang;Emperor Xuanzong of Tang|An Lushan rebellion;Battle of Talas|Sui dynasty|Five Dynasties and Ten Kingdoms period
+Umayyad Caliphate|Umayyad Caliphate|Damascus|Mu'awiya I;Abd al-Malik ibn Marwan|Muslim conquest of the Iberian Peninsula;Battle of the Zab|Rashidun Caliphate|Abbasid Caliphate;Emirate of Córdoba
+Abbasid Caliphate|Abbasid Caliphate|Kufa;Baghdad;Samarra|Al-Mansur;Harun al-Rashid|Abbasid Revolution;Siege of Baghdad (1258)|Umayyad Caliphate|Ilkhanate;Mamluk Sultanate
+Mongol Empire|Mongol Empire|Karakorum|Genghis Khan;Ögedei Khan;Kublai Khan|Mongol invasion of the Khwarazmian Empire;Siege of Baghdad (1258)|Khamag Mongol|Yuan dynasty;Ilkhanate;Golden Horde;Chagatai Khanate
+Mali Empire|Mali Empire|Niani, Guinea|Sundiata Keita;Mansa Musa|Battle of Kirina|Sosso Empire|Songhai Empire
+Songhai Empire|Songhai Empire|Gao|Sonni Ali;Askia Muhammad I|Battle of Tondibi|Gao Empire;Mali Empire|Pashalik of Timbuktu;Dendi (province)
+Ottoman Empire|Ottoman Empire|Bursa;Edirne;Constantinople|Osman I;Mehmed II;Suleiman the Magnificent|Fall of Constantinople;Battle of Vienna;World War I|Anatolian beyliks;Byzantine Empire|Turkey
+Ming Dynasty|Ming dynasty|Nanjing;Beijing|Hongwu Emperor;Yongle Emperor|Red Turban Rebellions;Tumu Crisis|Yuan dynasty|Qing dynasty
+Qing Dynasty|Qing dynasty|Shenyang;Beijing|Kangxi Emperor;Qianlong Emperor|First Opium War;Taiping Rebellion|Later Jin (1616–1636);Ming dynasty|Republic of China (1912–1949)
+Mughal Empire|Mughal Empire|Agra;Fatehpur Sikri;Delhi|Babur;Akbar;Aurangzeb|First Battle of Panipat;Mughal–Maratha wars|Delhi Sultanate|Maratha Confederacy;British Raj
+Aztec Triple Alliance|Aztec Empire|Tenochtitlan;Texcoco (altepetl);Tlacopan|Itzcoatl;Moctezuma II|Fall of Tenochtitlan|Azcapotzalco|New Spain
+Inca Empire|Inca Empire|Cusco|Pachacuti;Huayna Capac;Atahualpa|Inca Civil War;Spanish conquest of the Inca Empire|Kingdom of Cusco|Neo-Inca State;Viceroyalty of Peru
+Kingdom of Portugal|Kingdom of Portugal|Coimbra;Lisbon|Afonso I of Portugal;Manuel I of Portugal|Portuguese Restoration War|County of Portugal|First Portuguese Republic
+Norman England|Norman conquest|Winchester;London|William the Conqueror;William II of England;Henry I of England|Battle of Hastings;The Anarchy|Anglo-Saxon England|Angevin Empire
+Holy Roman Empire|Holy Roman Empire||Otto the Great;Frederick Barbarossa;Charles V, Holy Roman Emperor|Investiture Controversy;Thirty Years' War|East Francia|Confederation of the Rhine;Austrian Empire
+First French Empire|First French Empire|Paris|Napoleon|Battle of Austerlitz;French invasion of Russia;Battle of Waterloo|French Consulate|Bourbon Restoration in France
+Russian Empire|Russian Empire|Saint Petersburg;Moscow|Peter the Great;Catherine the Great;Nicholas II|Crimean War;Russo-Japanese War;World War I|Tsardom of Russia|Russian Republic
+Austria-Hungary|Austria-Hungary|Vienna;Budapest|Franz Joseph I of Austria;Charles I of Austria|World War I|Austrian Empire|Republic of German-Austria;First Czechoslovak Republic;Hungarian People's Republic (1918–1919)
+German Empire|German Empire|Berlin|Wilhelm I;Wilhelm II|Franco-Prussian War;World War I|North German Confederation|Weimar Republic
+Union of Soviet Socialist Republics|Soviet Union|Moscow|Vladimir Lenin;Joseph Stalin;Mikhail Gorbachev|Eastern Front (World War II);Cold War;Soviet–Afghan War|Russian Soviet Federative Socialist Republic|Russia;Ukraine;Kazakhstan
+British Empire|British Empire|London|Queen Victoria;George V|Seven Years' War;Second Boer War;World War II|English overseas possessions|Commonwealth of Nations
+Spanish Empire|Spanish Empire|Madrid|Charles V, Holy Roman Emperor;Philip II of Spain|Spanish conquest of the Aztec Empire;Spanish American wars of independence|Crown of Castile;Crown of Aragon|Mexico;Peru
+Khmer Empire|Khmer Empire|Angkor|Jayavarman II;Suryavarman II;Jayavarman VII|Khmer–Cham wars|Chenla|Post-Angkor period
+Empire of Japan|Empire of Japan|Tokyo|Emperor Meiji;Hirohito|First Sino-Japanese War;Russo-Japanese War;Pacific War|Tokugawa shogunate|Occupied Japan

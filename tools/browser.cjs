@@ -1,8 +1,8 @@
-const { chromium } = require("playwright-core"),
+const launch = require("./launch.cjs"),
   assert = require("node:assert/strict"),
   path = require("path");
 (async () => {
-  let b = await chromium.launch({ channel: "msedge" }),
+  let b = await launch(),
     url =
       process.argv[2] ||
       require("url").pathToFileURL(
@@ -62,6 +62,7 @@ const { chromium } = require("playwright-core"),
       async function tab(k) {
         await p.click("[data-kind=" + k + "]");
         await p.waitForFunction(() => {
+          if ($("exhibitBody").getAttribute("aria-busy") === "true") return false;
           let e = document.querySelector("#exhibitBody img");
           return !e || e.naturalWidth > 0;
         });

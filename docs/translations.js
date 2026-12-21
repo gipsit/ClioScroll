@@ -11,9 +11,321 @@ function pairs(lines) {
 }
 var messages = pairs(`
 Language|Langue|اللغة
+Install and offline maps|Installation et cartes hors ligne|التثبيت والخرائط دون اتصال
+Install ClioScroll|Installer ClioScroll|تثبيت ClioScroll
+This copy already includes every pack. Keep the extracted folders beside index.html.|Cette copie contient déjà tous les packs. Gardez les dossiers extraits à côté du fichier index.html.|تضم هذه النسخة جميع الحزم. أبقِ المجلدات المستخرجة بجوار ملف index.html.
+Installation needs a secure connection and a compatible browser. You can also use the extracted ZIP.|L’installation nécessite une connexion sécurisée et un navigateur compatible. Vous pouvez aussi extraire le fichier ZIP.|يتطلب التثبيت اتصالًا آمنًا ومتصفحًا متوافقًا. يمكنك أيضًا استخدام ملفات ZIP بعد استخراجها.
+ClioScroll is installed. Choose what to keep on this device.|ClioScroll est installé. Choisissez les cartes à garder sur cet appareil.|تم تثبيت ClioScroll. اختر ما تريد الاحتفاظ به على هذا الجهاز.
+To install, open Share and choose Add to Home Screen if available.|Pour installer l’atlas, ouvrez Partager et choisissez Sur l’écran d’accueil si cette option est disponible.|للتثبيت، افتح قائمة المشاركة واختر «إضافة إلى الشاشة الرئيسية» إذا توفر الخيار.
+Look for Install or Add to Home Screen in your browser menu.|Dans le menu du navigateur, cherchez Installer ou Ajouter à l’écran d’accueil.|ابحث في قائمة المتصفح عن خيار «تثبيت» أو «إضافة إلى الشاشة الرئيسية».
+Check for updates|Rechercher des mises à jour|البحث عن تحديثات
+Repair offline map|Réparer la carte hors ligne|إصلاح الخريطة المحفوظة
+1914 map saved · {0} · v{1}|Carte de 1914 enregistrée · {0} · v{1}|حُفظت خريطة 1914 · {0} · الإصدار {1}
+The browser removed part of the offline map. Reconnect to repair it.|Le navigateur a effacé une partie de la carte. Reconnectez-vous pour la réparer.|حذف المتصفح جزءًا من الخريطة المحفوظة. اتصل بالإنترنت لإصلاحها.
+Preparing the 1914 map for offline use…|Préparation de la carte de 1914 pour une utilisation hors ligne…|يجري إعداد خريطة 1914 للاستخدام دون اتصال…
+Allow site storage in this browser to save maps.|Pour enregistrer des cartes, autorisez ce site à stocker des données dans le navigateur.|لحفظ الخرائط، اسمح لهذا الموقع بتخزين البيانات في المتصفح.
+Offline maps are unavailable. Check your connection and site storage, then retry.|Cartes hors ligne indisponibles. Vérifiez la connexion et le stockage du site, puis réessayez.|الخرائط المحفوظة غير متاحة. تحقّق من الاتصال ومساحة التخزين المسموح بها للموقع، ثم أعد المحاولة.
+Save the packs you need. Each map pack includes point history for its dates. Removing a pack keeps your bookmarks.|Enregistrez les packs de votre choix. Chaque pack de cartes inclut l’historique des points aux dates couvertes. Supprimer un pack conserve vos favoris.|احفظ الحزم التي تحتاج إليها. تضم كل حزمة خرائط تاريخ النقاط في التواريخ التي تغطيها. ستبقى مفضلاتك عند حذف أي حزمة.
+Historical Basemaps and Natural Earth|Historical Basemaps et Natural Earth|Historical Basemaps وNatural Earth
+Earlier maps and 2022|Cartes historiques et carte de 2022|خرائط تاريخية وخريطة 2022
+62 additional historical dates|62 dates historiques supplémentaires|62 تاريخًا إضافيًا
+Annual layers · Noncommercial use|Cartes annuelles · Usage non commercial|خرائط سنوية · للاستخدام غير التجاري
+Journeys and events|Parcours et événements|الرحلات والأحداث
+Stories, quizzes, empires and settlement notes|Récits, quiz, empires et notices des sites|قصص واختبارات وإمبراطوريات ونبذات عن المواقع
+Image archive|Archives d’images|أرشيف الصور
+Catalog, period images and portraits|Catalogue, images d’époque et portraits|الفهرس وصور الفترات التاريخية والصور الشخصية
+Historical map overlays|Cartes anciennes à superposer|خرائط تاريخية للتراكب
+Eight aligned scans|Huit cartes numérisées et calées|ثماني خرائط ممسوحة ضوئيًا ومضبوطة الموضع
+{0} MB|{0} Mo|{0} م.ب.
+Stored version {0}|Version enregistrée {0}|الإصدار المحفوظ {0}
+Download|Télécharger|تنزيل
+Update|Mettre à jour|تحديث
+Repair|Réparer|إصلاح
+Remove|Supprimer|حذف
+Available offline|Disponible hors ligne|متاح دون اتصال
+Some files are missing. Reconnect to repair this pack.|Il manque des fichiers. Reconnectez-vous pour réparer ce pack.|بعض الملفات مفقودة. اتصل بالإنترنت لإصلاح هذه الحزمة.
+Update this pack to use it with this atlas.|Mettez ce pack à jour pour l’utiliser avec cet atlas.|حدّث الحزمة لاستخدامها مع هذا الإصدار من الأطلس.
+Removing…|Suppression…|جارٍ الحذف…
+Saving…|Enregistrement…|جارٍ الحفظ…
+Free up storage on this device and retry.|Libérez de l’espace sur cet appareil, puis réessayez.|حرّر مساحة على هذا الجهاز، ثم أعد المحاولة.
+Could not save changes. Check your connection and storage or check for updates.|Échec de l’enregistrement. Vérifiez la connexion et l’espace disponible ou recherchez une mise à jour.|تعذّر حفظ التغييرات. تحقّق من الاتصال ومساحة التخزين أو ابحث عن تحديثات.
+Update ready. Close all ClioScroll tabs and windows, then reopen the atlas.|Mise à jour prête. Fermez tous les onglets et fenêtres de ClioScroll, puis rouvrez l’atlas.|التحديث جاهز. أغلق جميع نوافذ ClioScroll وعلامات التبويب الخاصة به، ثم أعد فتح الأطلس.
+The update failed. Your current version is still available.|La mise à jour a échoué. Votre version actuelle reste disponible.|فشل التحديث. لا يزال الإصدار الحالي متاحًا.
+Checking for updates…|Recherche de mises à jour…|جارٍ البحث عن تحديثات…
+Preparing an update…|Préparation d’une mise à jour…|جارٍ إعداد تحديث…
+The atlas is up to date.|L’atlas est à jour.|الأطلس محدّث.
+Could not check for updates. Reconnect and retry.|Vérification impossible. Reconnectez-vous et réessayez.|تعذّر البحث عن تحديثات. اتصل بالإنترنت وأعد المحاولة.
+project ZIP|fichier ZIP du projet|ملف المشروع المضغوط بصيغة ZIP
+guide17|Wikidata (CC0) et Pleiades (CC BY 3.0) fournissent des noms supplémentaires pour 200 sites. Un nom de lieu moderne peut servir à identifier un site ancien. {0}|توفّر ويكي بيانات (CC0) وPleiades (CC BY 3.0) أسماء إضافية لمئتي موقع. قد يساعد اسم بلدة حديثة في تحديد موقع أثري. {0}
+guide18|Consulter l’atlas hors ligne|استخدام الأطلس دون اتصال
+guide19|Dans Explorer, ouvrez Installation et cartes hors ligne. L’application web enregistre d’abord la carte de 1914. Ajoutez des packs pour les autres dates, les récits et les images. Le navigateur peut effacer ces fichiers pour libérer de l’espace. Les favoris sont enregistrés séparément. Les articles en ligne nécessitent une connexion.|افتح «التثبيت والخرائط دون اتصال» من قائمة الاستكشاف. يحفظ تطبيق الويب خريطة 1914 أولًا. اختر الحزم الإضافية للتواريخ الأخرى والقصص والصور. قد يحذف المتصفح الملفات لتحرير مساحة. تُحفظ المفضلات بشكل مستقل. تتطلب المقالات على الويب اتصالًا بالإنترنت.
+guide20|Pour disposer d’une copie complète, décompressez le {0} et ouvrez <bdi>ClioScroll-main/docs/index.html</bdi>. Dans le ZIP autonome de l’atlas, ouvrez <bdi>index.html</bdi> à la racine.|للحصول على نسخة محلية كاملة، استخرج محتويات {0} وافتح <bdi>ClioScroll-main/docs/index.html</bdi>. في ملف الأطلس المستقل، افتح <bdi>index.html</bdi> في المجلد الرئيسي.
+Historical map overlay|Superposer une carte ancienne|تراكب خريطة تاريخية
+Fit historical map|Cadrer la carte ancienne|إظهار الخريطة التاريخية كاملة
+Remove historical map|Retirer la carte ancienne|إزالة الخريطة التاريخية
+Scan opacity|Opacité de la carte ancienne|عتامة الخريطة التاريخية
+Show historical map|Afficher la carte ancienne|عرض الخريطة التاريخية
+Choose a dated scan|Choisir une carte datée|اختر خريطة مؤرخة
+The scan dates from {0}. Changing the timeline moves only the atlas.|La carte ancienne date de {0}. La frise ne change que la date de l’atlas.|تعود الخريطة المطبوعة إلى {0}. يغيّر الشريط الزمني تاريخ الأطلس وحده.
+Go to {0}|Aller en {0}|الانتقال إلى {0}
+Scan · {0}|Carte · {0}|المطبوعة · {0}
+Borders · {0}|Frontières · {0}|الحدود · {0}
+Scan unavailable|Carte ancienne indisponible|الخريطة التاريخية غير متاحة
+Loading scan…|Chargement de la carte…|جارٍ تحميل الخريطة…
+The scan follows the printed grid. Coastlines and settlements may differ from their modern positions. The atlas traces no borders from the scan.|Le calage suit le quadrillage imprimé. Les côtes et les villes peuvent s’écarter de leur position actuelle. Les frontières de l’atlas ne sont pas tirées de cette carte.|جرى ضبط موضع الخريطة وفق شبكتها المطبوعة. قد تختلف مواضع السواحل والمدن عن مواقعها الحالية. لم تُستمدّ حدود الأطلس من هذه الخريطة.
+Printed grid · {0} checks|Grille imprimée · {0} points|الشبكة المطبوعة · {0} نقاط تحقق
+Landmarks · {0} checks|Repères · {0} points|المعالم · {0} نقاط تحقق
+{0} km RMS|{0} km d’écart quadratique moyen|{0} كم جذر متوسط مربعات الخطأ
+Root mean square errors apply only to the samples. Grid checks use separate intersections. Landmark checks use modern coordinates.|L’écart quadratique moyen vaut uniquement pour l’échantillon. Les contrôles utilisent des intersections exclues du calage et les coordonnées actuelles des repères.|ينطبق جذر متوسط مربعات الخطأ على العيّنات فقط. استُخدمت تقاطعات مستقلة لفحص الشبكة وإحداثيات حديثة لفحص المعالم.
+Transparent areas include cropped margins and masked insets.|Les zones transparentes comprennent des marges rognées et des encarts masqués.|تشمل المساحات الشفافة هوامش مقتصّة وخرائط فرعية محجوبة.
+Aligned and cropped|Carte calée et recadrée|ضبط الموضع وقصّ الهوامش
+Arabian Peninsula|Péninsule Arabique|شبه الجزيرة العربية
+Eastern United States|Est des États-Unis|شرق الولايات المتحدة
+Korea and Japan|Corée et Japon|كوريا واليابان
+Australia, New Zealand and New Guinea|Australie, Nouvelle-Zélande et Nouvelle-Guinée|أستراليا ونيوزيلندا وغينيا الجديدة
+France|France|فرنسا
+World · 58° S to 77° N|Monde · de 58° S à 77° N|العالم · من 58° جنوبًا إلى 77° شمالًا
+Two longitude scales are 20° apart. The upper scale is read from Paris, converted eastward by 2.33722917°. The lower numbers correspond to Ferro, despite the printed header above the other scale.|Les deux graduations de longitude diffèrent de 20°. L’échelle du haut part de Paris, avec un décalage de 2,33722917° vers l’est. Les chiffres du bas correspondent au méridien de l’île de Fer, malgré la mention imprimée au-dessus de l’autre échelle.|يفصل بين تدريجَي خطوط الطول 20°. يبدأ التدريج الأعلى من باريس مع إزاحة قدرها 2٫33722917° شرقًا. تتوافق الأرقام السفلى مع خط زوال جزيرة فيرو رغم العنوان المطبوع فوق التدريج الآخر.
+The separately scaled Sierra Leone inset and a cropped title are masked. Cape Town is checked at the Dutch fort on Table Bay.|Le carton de la Sierra Leone, à une autre échelle, et le titre tronqué sont masqués. Le fort néerlandais de la baie de la Table sert de repère pour Le Cap.|حُجبت خريطة سيراليون الفرعية ذات المقياس المختلف وعنوان مبتور. استُخدم الحصن الهولندي في خليج تيبل للتحقق من موضع كيب تاون.
+Buenos Ayres uses the coastal label leader, with no clear circular dot. Rio de Janeiro is marked S. Sebastian on the bay.|Pour Buenos Ayres, le trait reliant le nom à la côte remplace un point peu lisible. Rio de Janeiro porte le nom de S. Sebastian dans la baie.|استُخدم الخط الواصل بين اسم بوينس آيرس والساحل لعدم وضوح النقطة الدائرية. يظهر اسم ريو دي جانيرو على الخليج بصيغة S. Sebastian.
+Tokyo appears as Jedo, Kyoto as Meaco. Seoul uses the provincial capital symbol below King Ki Tao.|Tokyo figure sous le nom de Jedo et Kyoto sous celui de Meaco. Le symbole de capitale provinciale sous King Ki Tao indique Séoul.|تظهر طوكيو باسم Jedo وكيوتو باسم Meaco. يشير رمز عاصمة المقاطعة تحت King Ki Tao إلى سيول.
+Cape Leeuwin and East Cape are compared against modern lighthouse coordinates. South East Cape is in Tasmania.|Les caps Leeuwin et Est sont comparés aux coordonnées actuelles de leurs phares. Le cap du Sud-Est se trouve en Tasmanie.|قورنت مواقع رأسي ليوين وإيست بالإحداثيات الحديثة لمنارتيهما. يقع رأس ساوث إيست في تسمانيا.
+The partial title along the northeast edge is masked.|Le titre incomplet sur le bord nord-est est masqué.|حُجب العنوان المبتور على الحافة الشمالية الشرقية.
+The original Mercator chart wraps at 60° east. The printed map edges can leave a fine join there. Polar areas outside 58° S to 77° N have no coverage.|Les bords de la carte originale en projection de Mercator se rejoignent à 60° est. Une mince ligne peut y rester visible. La carte s’arrête à 58° sud et à 77° nord.|تلتقي حافتا خريطة مركاتور الأصلية عند خط طول 60° شرقًا. قد يظهر خط رفيع عند الوصلة. تنتهي التغطية عند 58° جنوبًا و77° شمالًا.
+Journeys and empires|Parcours et empires|رحلات وإمبراطوريات
+Stop {0} of {1}|Étape {0} sur {1}|المحطة {0} من {1}
+Follow 22 journeys at your own pace, try a quiz or explore 32 historical profiles.|Suivez 22 parcours à votre rythme, répondez à un quiz ou découvrez 32 États et empires.|تنقّل بين 22 رحلة بالوتيرة التي تناسبك، أو اختبر معلوماتك، أو تعرّف إلى 32 دولة وإمبراطورية.
+Browse journeys|Découvrir les parcours|تصفّح الرحلات
+Surprise me|Au hasard|رحلة عشوائية
+Empires through time|Les empires au fil du temps|الإمبراطوريات عبر الزمن
+Resume {0}|Reprendre « {0} »|متابعة «{0}»
+Journey stops|Étapes du parcours|محطات الرحلة
+Guided journeys|Parcours guidés|رحلات إرشادية
+{0} stops|{0} étapes|{0} محطات
+Historical profile|Fiche historique|ملف تاريخي
+Empire, capital or ruler|Empire, capitale ou souverain|إمبراطورية أو عاصمة أو حاكم
+Journey, place or year|Parcours, lieu ou année|رحلة أو مكان أو سنة
+Each marker locates the place or region described.|Chaque repère situe le lieu ou la région évoquée.|تحدّد كل علامة المكان أو المنطقة التي تتناولها الرواية.
+Exit journey|Quitter le parcours|مغادرة الرحلة
+Event details|Détails de l’événement|تفاصيل الحدث
+Locate stop|Recentrer la carte|تحديد موقع المحطة
+Read more|Lire la suite|تابع القراءة
+Journey account|Récit de l’étape|رواية المحطة
+Back to top|Revenir en haut|العودة إلى الأعلى
+Previous stop|Étape précédente|المحطة السابقة
+Next stop|Étape suivante|المحطة التالية
+Quiz|Quiz|اختبار
+Profile · {0}|Fiche · {0}|ملف · {0}
+Nearby in time · {0}|À la même époque · {0}|فترة قريبة · {0}
+Follow this journey|Suivre ce parcours|متابعة هذه الرحلة
+Mapped area · 0 to {0} km²|Superficie cartographiée · de 0 à {0} km²|المساحة المرسومة · من 0 إلى {0} كم²
+Profile year|Année de la fiche|سنة العرض
+Hatching marks years without observations.|Les hachures indiquent les années sans données.|تشير الخطوط المائلة إلى سنوات لا تتوفر لها بيانات.
+Capitals and seats|Capitales et sièges du pouvoir|العواصم ومقار الحكم
+Rulers and leaders|Souverains et dirigeants|الحكام والقادة
+Wars and conflicts|Guerres et conflits|الحروب والنزاعات
+Related states before|États antérieurs liés|دول سابقة ذات صلة
+Later states and associations|États et associations ultérieurs|دول وتجمّعات لاحقة
+Itinerant court. No single capital.|Cour itinérante, sans capitale unique.|بلاط متنقّل بلا عاصمة واحدة.
+People and places|Personnages et lieux|شخصيات وأماكن
+Selected examples span different periods. The links do not establish legal succession.|Ces exemples relèvent de différentes époques. Ces liens ne prouvent aucune succession juridique.|تنتمي هذه الأمثلة إلى فترات مختلفة. ولا تثبت الروابط خلافة قانونية.
+Evidence for the proposed site|Sources sur le site proposé|الأدلة على الموقع المقترح
+Related profiles|Fiches associées|ملفات ذات صلة
+Selected intervals. Outlines simplified and rounded to 0.01°. Areas come from the source.|Intervalles choisis. Contours simplifiés et arrondis à 0,01°. Les superficies proviennent de la source.|فترات مختارة. بُسّطت الحدود وقُرّبت الإحداثيات إلى 0.01 درجة. والمساحات من المصدر.
+No observation|Aucune donnée|لا توجد بيانات
+Open atlas · {0}|Ouvrir l’atlas · {0}|فتح الأطلس · {0}
+Atlas borders · {0}|Frontières de l’atlas · {0}|حدود الأطلس · {0}
+Mapped components|Territoires représentés|الأقاليم المرسومة
+This series covers selected dependencies of the British Empire.|Cette série ne couvre que certaines dépendances de l’Empire britannique.|تقتصر هذه السلسلة على أقاليم مختارة كانت تابعة للإمبراطورية البريطانية.
+Mapped areas may cover only part of the territory. The first and last records do not establish when a state began or ended.|Les superficies peuvent ne couvrir qu’une partie du territoire. Les dates extrêmes de la série ne suffisent pas à dater la naissance ou la disparition d’un État.|قد تقتصر المساحات المرسومة على جزء من الإقليم. ولا يحدّد أول سجل وآخره تاريخ قيام الدولة أو زوالها.
+The atlas year {0} falls outside this series.|L’année de l’atlas ({0}) est hors de cette série.|تقع سنة الأطلس ({0}) خارج نطاق هذه السلسلة.
+No outline or area is available for this interval.|Aucun contour ni aucune superficie pour cet intervalle.|لا تتوفر حدود أو مساحة لهذه الفترة.
+Coastline unavailable. Retry|Littoral indisponible. Réessayer|خط الساحل غير متاح. إعادة المحاولة
+Fit each outline|Ajuster à chaque contour|ملاءمة العرض لكل حدود
+Modern coastline for orientation. Turn off fitting to keep the same scale.|Le littoral actuel sert de repère. Désactivez l’ajustement pour garder la même échelle.|يظهر الساحل الحديث للاستدلال. أوقف الملاءمة لتثبيت المقياس.
+Previous interval|Intervalle précédent|الفترة السابقة
+Source interval|Intervalle de la source|الفترة في المصدر
+Next interval|Intervalle suivant|الفترة التالية
+Back to journey|Retour au parcours|العودة إلى الرحلة
+Back to map|Retour à la carte|العودة إلى الخريطة
+Profile link|Lien vers la fiche|رابط الملف
+Journey quiz|Quiz du parcours|اختبار الرحلة
+Score · {0} of {1}|Score · {0} sur {1}|النتيجة · {0} من {1}
+Revisit a stop to read its account and sources.|Revenez à une étape pour lire le récit et ses sources.|عُد إلى إحدى المحطات لقراءة الرواية ومصادرها.
+Try again|Recommencer|المحاولة من جديد
+Correct|Bonne réponse|إجابة صحيحة
+Incorrect|Réponse incorrecte|إجابة غير صحيحة
+Incorrect. The correct answer is “{0}”.|Réponse incorrecte. Il fallait choisir « {0} ».|إجابة غير صحيحة. الإجابة الصحيحة هي «{0}».
+Read the stop · {0}|Relire l’étape · {0}|قراءة المحطة · {0}
+See score|Voir le score|عرض النتيجة
+Next question|Question suivante|السؤال التالي
+Question {0} of {1}|Question {0} sur {1}|السؤال {0} من {1}
+This is a reconstruction. Some names come from later periods. The lines do not establish jurisdiction.|Cette carte est une reconstitution. Certains noms sont postérieurs à la période représentée. Le tracé ne détermine aucune juridiction.|هذه الخريطة إعادة رسم تاريخية. تعود بعض الأسماء إلى فترات لاحقة. ولا تثبت الخطوط حقّ الولاية على الأراضي.
+Archive for {0}|Archives de {0}|أرشيف عام {0}
+Events and battles|Événements et batailles|الأحداث والمعارك
+Read featured accounts or find battles and earthquakes across the timeline.|Lisez les récits à la une ou recherchez des batailles et des séismes au fil du temps.|اقرأ الروايات المختارة أو ابحث عن المعارك والزلازل عبر الزمن.
+Browse all events|Parcourir les événements|تصفّح كل الأحداث
+Event, place or participant|Événement, lieu ou participant|الحدث أو المكان أو المشارك
+Geographic filters use broad, overlapping areas. Coverage varies by date and region.|Les filtres géographiques couvrent de vastes zones qui se chevauchent. La couverture varie selon l’époque et la région.|تشمل التصفية الجغرافية مناطق واسعة ومتداخلة. تختلف التغطية حسب التاريخ والمنطقة.
+Event markers|Repères des événements|علامات الأحداث
+Mark events on the map|Situer les événements sur la carte|إظهار الأحداث على الخريطة
+Markers follow the timeline year, category and region. Text and date filters narrow the list only.|Les repères suivent l’année de la frise, la catégorie et la région. La recherche et les dates filtrent uniquement la liste.|تتبع العلامات سنة الخط الزمني والفئة والمنطقة. ينطبق البحث ونطاق التاريخ على القائمة فقط.
+Events unavailable. Retry|Événements indisponibles. Réessayer|الأحداث غير متاحة. أعد المحاولة
+Events unavailable. Retry on the map before exporting.|Événements indisponibles. Réessayez sur la carte avant l’exportation.|الأحداث غير متاحة. أعد المحاولة على الخريطة قبل التصدير.
+Events in {0}|Événements en {0}|أحداث عام {0}
+{0} events|{0} événements|عدد الأحداث {0}
+All events|Tous les événements|كل الأحداث
+Featured accounts|Récits à la une|روايات مختارة
+Featured|À la une|مختار
+Battles|Batailles|المعارك
+War and conflict|Guerres et conflits|الحروب والنزاعات
+Empires|Empires|الإمبراطوريات
+Politics|Politique|السياسة
+Society and culture|Société et culture|المجتمع والثقافة
+Exploration|Exploration|الاستكشاف
+Science|Sciences|العلوم
+Natural hazards|Risques naturels|الأخطار الطبيعية
+Earthquakes|Séismes|الزلازل
+Americas|Amériques|الأمريكتان
+Pacific and Oceania|Pacifique et Océanie|المحيط الهادئ وأوقيانوسيا
+Earthquake · {0}|Séisme · {0}|زلزال · {0}
+Catalog magnitude {0}|Magnitude répertoriée de {0}|مقدار الزلزال حسب الفهرس {0}
+Editorial references|Sources du récit|مراجع الرواية
+Conflict|Conflit|النزاع
+Outcome|Issue de la bataille|نتيجة المعركة
+Supporting evidence|Source du récit|المصدر
+No separate outcome is documented here.|Aucune conclusion distincte n’est documentée ici.|لا تتوفر هنا نتيجة موثّقة مستقلة.
+Recorded participants|Participants recensés|المشاركون المسجّلون
+Wikidata lists some participants. The order does not identify opposing sides.|Wikidata recense une partie des participants. L’ordre des noms ne distingue pas les camps.|تسرد ويكي بيانات بعض المشاركين. لا يدلّ ترتيب الأسماء على أطراف النزاع.
+No participant list is available here.|Aucune liste de participants n’est disponible ici.|لا تتوفر هنا قائمة بالمشاركين.
+The catalog year can mark the start of a longer conflict.|L’année indiquée peut marquer le début d’un conflit plus long.|قد تشير سنة الفهرس إلى بداية نزاع أطول.
+Magnitudes include historical estimates and instrumental measurements on several scales.|Les magnitudes comprennent des estimations historiques et des mesures instrumentales sur différentes échelles.|تشمل مقادير الزلازل تقديرات تاريخية وقياسات بأجهزة وفق مقاييس مختلفة.
+NOAA links a tsunami record. Its impact is not assessed here.|La NOAA associe une fiche de tsunami à ce séisme. Ses effets ne sont pas évalués ici.|تربط NOAA هذا الزلزال بسجلّ تسونامي. لا تتضمن هذه الصفحة تقييمًا لأثره.
+The locality name comes from the NOAA catalog and may be modern.|Le nom du lieu provient du catalogue de la NOAA et peut être moderne.|يأتي اسم المكان من فهرس NOAA وقد يكون حديثًا.
+Back to events|Retour aux événements|العودة إلى الأحداث
+Related date|Date associée|تاريخ ذو صلة
+Approximate location|Emplacement approximatif|الموقع التقريبي
+Period context. The image may depict a different subject.|Contexte d’époque. L’image peut représenter un autre sujet.|صورة لسياق الحقبة. قد تتناول موضوعًا مختلفًا.
+Choose a tab to look for dated illustrations.|Choisissez un onglet pour trouver des illustrations datées.|اختر علامة تبويب للبحث عن صور مؤرخة.
+Only the original collection is available.|Seule la collection initiale est disponible.|المجموعة الأصلية وحدها متاحة.
+Browse the full archive|Parcourir toutes les archives|تصفّح الأرشيف الكامل
+Historical archive|Archives historiques|الأرشيف التاريخي
+Explore original maps, works of art and objects by date and region.|Découvrez des cartes, des œuvres et des objets par date et par région.|استكشف الخرائط والأعمال الفنية والقطع التاريخية حسب التاريخ والمنطقة.
+Title, place, artist or accession|Titre, lieu, artiste ou n° d’inventaire|العنوان أو المكان أو الفنان أو رقم القطعة
+All works|Toutes les œuvres|كل الأعمال
+All regions|Toutes les régions|كل المناطق
+Europe|Europe|أوروبا
+Africa|Afrique|إفريقيا
+Asia|Asie|آسيا
+North America|Amérique du Nord|أمريكا الشمالية
+South America|Amérique du Sud|أمريكا الجنوبية
+Oceania|Océanie|أوقيانوسيا
+World|Monde|العالم
+Dates refer to the work or object. Reproductions may be later.|La date est celle de l’œuvre ou de l’objet. La reproduction peut être plus récente.|تعود التواريخ إلى العمل أو القطعة. وقد تكون النسخ أحدث.
+Cultural context · findspot unknown here|Contexte culturel · lieu de découverte non indiqué|سياق ثقافي · مكان الاكتشاف غير مبيّن هنا
+City view|Vue de ville|منظر للمدينة
+Regional context|Contexte régional|سياق إقليمي
+The original atlas matched this subject in a nearby period only.|L’atlas d’origine associait ce sujet à une époque proche seulement.|ربط الأطلس الأصلي هذا الموضوع بفترة قريبة فقط.
+Local preview · {0} × {1} pixels|Aperçu local · {0} × {1} pixels|معاينة محلية · {0} × {1} بكسل
+Category|Catégorie|الفئة
+Dates|Dates|التواريخ
+All dates|Toutes les dates|كل التواريخ
+Date range|Intervalle|نطاق زمني
+Reset filters|Effacer les filtres|مسح عوامل التصفية
+Previous page|Page précédente|الصفحة السابقة
+Next page|Page suivante|الصفحة التالية
+Back to Explore|Retour à Explorer|العودة إلى الاستكشاف
+{0} of {1}|{0} sur {1}|{0} من {1}
+{0} results|{0} résultats|النتائج {0}
+{0} events at this marker|{0} événements à ce repère|عدد الأحداث عند هذه العلامة {0}
+Choose valid dates in chronological order.|Choisissez des dates valides dans l’ordre chronologique.|اختر تاريخين صالحين بالترتيب الزمني.
+No matches. Try a different spelling or reset the filters.|Aucun résultat. Essayez une autre orthographe ou effacez les filtres.|لا توجد نتائج. جرّب تهجئة أخرى أو امسح عوامل التصفية.
+Ancient site|Site historique|موقع تاريخي
+Editorial reference|Référence de la rédaction|مرجع الملاحظة التحريرية
+Boundary evidence|Sources du tracé|مصادر الحدود
+Source interval from {0} through {1}. The outline is approximate.|La source couvre la période de {0} à {1} inclus. Le tracé est approximatif.|تمتد فترة المصدر من {0} إلى {1} شاملًا. الحدود تقريبية.
+Approximate mapped area of {0} km²|Superficie cartographiée estimée à {0} km²|المساحة التقريبية على الخريطة {0} كم²
+Settlement evidence|Traces d’occupation|شواهد الاستيطان
+Other names|Autres noms|أسماء أخرى
+These names may refer to the modern locality used to identify the site.|Ces noms peuvent désigner la localité actuelle qui sert à situer le site.|قد تشير هذه الأسماء إلى البلدة المعاصرة التي يُعرَف الموقع باسمها.
+Evidence for this point spans {0} to {1}. Occupation may have been intermittent.|Les données pour ce point vont de {0} à {1}. L’occupation a pu être intermittente.|تمتد الشواهد في هذه النقطة من {0} إلى {1}. وقد يكون الاستيطان متقطعًا.
+Reported position accuracy within {0} m|Précision indiquée dans un rayon de {0} m|دقة الموقع حسب المصدر ضمن نطاق {0} م
+Pleiades contributors|Contributeurs de Pleiades|المساهمون في Pleiades
+Loading the catalog…|Chargement du catalogue…|جارٍ تحميل الفهرس…
+Catalog unavailable.|Catalogue indisponible.|الفهرس غير متاح.
+Archive rights|Droits des archives|حقوق الأرشيف
+translation counts|statistiques de traduction|إحصاءات الترجمة
+Approximate extent · incomplete coverage|Étendue approximative · couverture partielle|نطاق تقريبي · تغطية جزئية
+guide14|Les 62 cartes supplémentaires adaptent Cliopatria v0.2.2 de Bennett et ses collègues sous licence CC BY 4.0. Les notices des sites sont dues aux contributeurs de Pleiades sous licence CC BY 3.0. Les événements s’appuient sur Every Battle, Wikidata et la NOAA. {0}|تستند الخرائط التاريخية الإضافية البالغ عددها 62 إلى بيانات Cliopatria v0.2.2 لبينيت وزملائه بترخيص CC BY 4.0. وصف المواقع من مساهمي Pleiades بترخيص CC BY 3.0. وتستند سجلات الأحداث إلى Every Battle وWikidata وNOAA. {0}
+guide15|Les archives comprennent des cartes du domaine public offertes à Wikimedia Commons par Geographicus et des images CC0 du Cleveland Museum of Art. {0}|يضم الأرشيف خرائط في الملك العام أتاحتها Geographicus عبر ويكيميديا كومنز وصورًا من متحف كليفلاند للفنون بترخيص CC0. {0}
+guide16|Consultez les {0}. Les titres des catalogues, les descriptions de Pleiades et certains noms conservent leur langue d’origine.|انظر {0}. تظل عناوين الفهارس وأوصاف Pleiades وبعض الأسماء بلغتها الأصلية.
 Search places…|Chercher un lieu…|ابحث عن مكان…
 World History Atlas|Atlas historique du monde|أطلس تاريخ العالم
-ClioScroll home|Accueil de ClioScroll|الصفحة الرئيسية
+ClioScroll home|Accueil de ClioScroll|ClioScroll · الصفحة الرئيسية
+Explore|Explorer|استكشف
+Place profile|Fiche du lieu|بطاقة المكان
+Expand profile|Agrandir la fiche|توسيع البطاقة
+Shrink profile|Réduire la fiche|تصغير البطاقة
+Where to start|Par où commencer|من أين تبدأ
+Suggested visits|Suggestions de visite|زيارات مقترحة
+At {0}|En {0}|في عام {0}
+Earlier dates|Dates antérieures|تواريخ أقدم
+Later dates|Dates ultérieures|تواريخ أحدث
+How to use the atlas|Découvrir le fonctionnement de l’atlas|كيفية استخدام الأطلس
+Tip {0} of {1}|Conseil {0} sur {1}|نصيحة {0} من {1}
+End tour|Quitter la visite|إنهاء الجولة
+Next tip|Conseil suivant|النصيحة التالية
+Finish|Terminer|إنهاء
+Press / to search or pick a suggested visit. Use the arrow keys and Enter to choose a result.|Appuyez sur / pour rechercher un lieu ou choisissez une visite. Utilisez les flèches et Entrée pour choisir un résultat.|اضغط على / للبحث أو اختر زيارة مقترحة. استخدم الأسهم ومفتاح الإدخال لاختيار نتيجة.
+Drag the map or use the arrow keys. Zoom in for cities, or open the magnifier to pick a small territory.|Faites glisser la carte ou utilisez les flèches. Zoomez pour voir les villes ou utilisez la loupe pour sélectionner un petit territoire.|اسحب الخريطة أو استخدم الأسهم. كبّر الخريطة لرؤية المدن أو افتح العدسة لاختيار إقليم صغير.
+Select a year on the timeline. Check the map date before drawing conclusions about borders.|Sélectionnez une année sur la frise. Vérifiez la date de la carte avant d’interpréter les frontières.|اختر سنة على الخط الزمني. تحقّق من تاريخ الخريطة قبل استخلاص أي نتائج بشأن الحدود.
+Open a place to see its sources. Save the view to a collection or share a link without your bookmarks.|Ouvrez la fiche d’un lieu pour consulter ses sources. Enregistrez la vue dans une collection ou partagez un lien sans vos favoris.|افتح بطاقة مكان لعرض مصادره. احفظ العرض في مجموعة أو شارك رابطًا لا يتضمن إشاراتك المرجعية.
+My collections|Mes collections|مجموعاتي
+Bookmarks|Favoris|الإشارات المرجعية
+Collection|Collection|مجموعة
+New collection|Nouvelle collection|مجموعة جديدة
+Rename collection|Renommer la collection|تغيير اسم المجموعة
+Delete collection|Supprimer la collection|حذف المجموعة
+Bookmark name|Nom du favori|اسم الإشارة المرجعية
+Save view|Enregistrer|حفظ العرض
+Reopen my last view|Rouvrir ma dernière vue|إعادة فتح آخر عرض
+Choose a collection|Choisissez une collection|اختر مجموعة
+Collections changed. Check your selection and try again.|Les collections ont changé. Vérifiez votre sélection et réessayez.|تغيّرت المجموعات. تحقّق من اختيارك وحاول مجددًا.
+Collections could not sync. Try again or copy the link to this view.|Synchronisation des collections impossible. Réessayez ou copiez le lien vers cette vue.|تعذّرت مزامنة المجموعات. انتظر قليلًا وحاول مجددًا أو انسخ رابط هذا العرض.
+Rename bookmark|Renommer le favori|تغيير اسم الإشارة المرجعية
+Delete bookmark|Supprimer le favori|حذف الإشارة المرجعية
+Save|Enregistrer|حفظ
+Delete|Supprimer|حذف
+Name|Nom|الاسم
+Enter a name.|Saisissez un nom.|أدخل اسمًا.
+Enter a name after the map loads.|Saisissez un nom une fois la carte chargée.|أدخل اسمًا بعد تحميل الخريطة.
+Remove “{0}” from this browser?|Supprimer « {0} » de ce navigateur ?|هل تريد حذف «{0}» من هذا المتصفح؟
+This collection is full. Start a new one.|Cette collection est pleine. Créez-en une autre.|هذه المجموعة ممتلئة. أنشئ مجموعة جديدة.
+Saved to {0}.|Vue enregistrée dans « {0} ».|تم الحفظ في «{0}».
+Bookmarks are kept in this tab only.|Les favoris restent dans cet onglet uniquement.|تُحفظ الإشارات المرجعية في علامة التبويب هذه فقط.
+Saved in this browser. Links never include your collections.|Enregistrement dans ce navigateur. Les liens ne contiennent jamais vos collections.|يتم الحفظ في هذا المتصفح. لا تتضمن الروابط مجموعاتك أبدًا.
+Storage unavailable. Changes last only in this tab. Clear site data to remove earlier saves.|Stockage indisponible. Les modifications restent dans cet onglet. Effacez les données du site pour supprimer les anciens enregistrements.|التخزين غير متاح. تبقى التغييرات في علامة التبويب هذه فقط. امسح بيانات الموقع لحذف ما حفظته سابقًا.
+Share and export|Partager et exporter|مشاركة وتصدير
+View link|Lien vers la vue|رابط العرض
+Copy link|Copier le lien|نسخ الرابط
+Link copied.|Lien copié.|تم نسخ الرابط.
+Copy the selected link manually.|Copiez le lien sélectionné manuellement.|انسخ الرابط المحدد يدويًا.
+Wait for a map or select the year again.|Attendez la carte ou sélectionnez à nouveau l’année.|انتظر تحميل الخريطة أو اختر السنة من جديد.
+Download map as PNG|Télécharger la carte en PNG|تنزيل الخريطة بصيغة PNG
+Map prepared with source credits.|Carte prête avec mention des sources.|الخريطة جاهزة مع ذكر المصادر.
+Export unavailable. Reload the map and try again.|Export indisponible. Rechargez la carte et réessayez.|التصدير غير متاح. أعد تحميل الخريطة وحاول مجددًا.
+Adapted borders|Frontières adaptées|حدود معدّلة
+Map and magnifier|Carte et loupe|الخريطة والعدسة
+Theme|Thème|المظهر
+Classic|Classique|كلاسيكي
+Parchment|Parchemin|رقّي
+Modern|Moderne|عصري
+Colorblind palette|Palette pour daltoniens|ألوان ملائمة لعمى الألوان
+Magnifier|Loupe|العدسة المكبّرة
+Close magnifier|Fermer la loupe|إغلاق العدسة المكبّرة
+Tap the map or press Enter to choose a nearby place. Use the arrow keys to move the map under the lens.|Touchez la carte ou appuyez sur Entrée pour choisir un lieu proche. Déplacez la carte sous la loupe avec les flèches.|المس الخريطة أو اضغط على مفتاح الإدخال لاختيار مكان قريب. استخدم الأسهم لتحريك الخريطة تحت العدسة.
+Nearby places|Lieux proches|أماكن قريبة
+No nearby place. Move the lens or zoom out and try again.|Aucun lieu proche. Déplacez la loupe ou dézoomez puis réessayez.|لا توجد أماكن قريبة. حرّك العدسة أو صغّر الخريطة وحاول مجددًا.
 Search places and empires|Rechercher des lieux et des empires|البحث عن الأماكن والإمبراطوريات
 Search countries, empires, cities…|Rechercher un pays, un empire, une ville…|ابحث عن بلد أو إمبراطورية أو مدينة…
 Layers|Calques|الطبقات
@@ -37,6 +349,66 @@ Close image|Fermer l’image|إغلاق الصورة
 Close|Fermer|إغلاق
 N|N|ش
 Historical timeline|Frise chronologique|الخط الزمني
+Timeline settings|Réglages de la frise|إعدادات الخط الزمني
+Scale|Échelle|المقياس
+Full timeline|Toute la frise|الخط الزمني كاملًا
+Century|Siècle|قرن
+Decade|Décennie|عقد
+Start|Début|البداية
+End|Fin|النهاية
+Start era|Ère du début|حقبة البداية
+End era|Ère de fin|حقبة النهاية
+The end must be later than the start.|La fin doit être postérieure au début.|يجب أن تكون النهاية بعد البداية.
+Direction|Sens de lecture|الاتجاه
+Forward|Avance|إلى الأمام
+Reverse|Retour|إلى الخلف
+Loop|En boucle|تكرار
+Crossfade|Fondu enchaîné|تلاشٍ متبادل
+Crossfade is off with reduced motion.|Le fondu est désactivé si vous réduisez les animations.|يتوقف التلاشي المتبادل عند تفعيل تقليل الحركة.
+Reset|Réinitialiser|إعادة الضبط
+Apply settings|Appliquer|تطبيق الإعدادات
+Compare maps|Comparer les cartes|مقارنة الخرائط
+End comparison|Quitter la comparaison|إنهاء المقارنة
+Map A|Carte A|الخريطة A
+Map B|Carte B|الخريطة B
+Era of map B|Ère de la carte B|حقبة الخريطة B
+View|Vue|العرض
+Split|Volets|تقسيم
+Overlay|Superposition|تراكب
+Differences|Différences|الفروق
+Opacity of map B|Opacité de la carte B|عتامة الخريطة B
+Split position|Position du séparateur|موضع الفاصل
+A only|A seule|A فقط
+B only|B seule|B فقط
+Different names|Noms distincts|اسمان مختلفان
+Drag the divider or move it with the arrow keys. A stays on the left.|Faites glisser le séparateur ou déplacez-le avec les flèches. La carte A reste à gauche.|اسحب الفاصل أو حرّكه بمفاتيح الأسهم. تبقى الخريطة A على اليسار.
+Adjust the opacity of B on the map. Labels follow the more visible map.|Réglez l’opacité de B sur la carte. Les noms suivent la carte la plus visible.|اضبط عتامة B على الخريطة. تتبع التسميات الخريطة الأوضح.
+Purple hatching marks a name on A only. Blue hatching marks a name on B only. Gold marks different names. Labels are from A.|Les hachures violettes indiquent un nom sur A seulement, les bleues sur B seulement. Le doré indique deux noms différents. Les étiquettes viennent de A.|يشير التهشير البنفسجي إلى اسم على الخريطة A فقط، والأزرق إلى اسم على الخريطة B فقط. ويدلّ اللون الذهبي على اسمين مختلفين. التسميات من الخريطة A.
+Outlines and names can vary by source. A difference alone does not establish a change of control.|Les tracés et les noms dépendent des sources. Une différence ne prouve pas un changement de pouvoir.|قد تختلف الحدود والأسماء باختلاف المصادر. ولا يكفي الاختلاف وحده لإثبات تغيّر السيطرة.
+Different sources|Sources différentes|مصادر مختلفة
+Same observation|Même carte datée|نفس الخريطة المؤرخة
+Map unavailable|Carte indisponible|الخريطة غير متاحة
+Retry|Réessayer|إعادة المحاولة
+Open map A|Ouvrir la carte A|فتح الخريطة A
+Open map B|Ouvrir la carte B|فتح الخريطة B
+History at a point|Histoire d’un point|تاريخ نقطة على الخريطة
+Lat. {0}° · Lon. {1}°|Lat. {0}° · Long. {1}°|خط العرض {0}° · خط الطول {1}°
+Select a point on the map, or use the arrow keys to pan and press Enter to trace the center.|Choisissez un point sur la carte, ou déplacez-la avec les flèches et appuyez sur Entrée pour consulter le point central.|اختر نقطة على الخريطة، أو حرّكها بالأسهم واضغط على مفتاح الإدخال لتتبّع نقطة المركز.
+Trace center point|Suivre le point central|تتبّع نقطة المركز
+Choose a point|Choisir un point|اختر نقطة
+Last point|Dernier point|آخر نقطة
+Choose another point|Choisir un autre point|اختر نقطة أخرى
+Cancel|Annuler|إلغاء
+Each date is a separate observation. Missing names do not imply an empty landscape.|Chaque date correspond à une carte. L’absence de nom ne signifie pas que le lieu était inhabité.|يمثّل كل تاريخ رصدًا منفصلًا. غياب الأسماء لا يعني خلوّ المكان من السكان.
+Maps checked|Cartes consultées|الخرائط المفحوصة
+{0} of {1} maps checked|{0} cartes consultées sur {1}|تم فحص {0} من أصل {1} خريطة
+{0} maps · {1} named records|{0} cartes · {1} mentions d’un nom|{0} خريطة · {1} سجلًّا باسم
+No named territory at this point.|Aucun territoire nommé à ce point.|لا يوجد إقليم مسمّى عند هذه النقطة.
+{0} maps unavailable. Retry to complete the list.|{0} cartes indisponibles. Réessayez pour compléter la liste.|تعذّر تحميل {0} خريطة. أعِد المحاولة لإكمال القائمة.
+Outside the mapped area. Choose a different point.|Hors de la zone cartographiée. Choisissez un autre point.|النقطة خارج نطاق الخريطة. اختر نقطة أخرى.
+History unavailable|Historique indisponible|السجل غير متاح
+Observations|Cartes datées|المشاهدات
+Tap a point to read both names.|Touchez un point pour lire les deux noms.|اضغط على نقطة لقراءة الاسمين.
 Play timeline|Lire la chronologie|تشغيل الخط الزمني
 Pause timeline|Suspendre la lecture|إيقاف مؤقت
 Playback speed|Vitesse de lecture|سرعة التشغيل
@@ -51,6 +423,7 @@ Show map|Afficher la carte|عرض الخريطة
 Choose from 5000 BCE to 2022 CE. Between maps, the last available borders stay visible.|Choisissez une année entre 5000 av. J.-C. et 2022 apr. J.-C. Entre deux cartes, les dernières frontières connues restent visibles.|اختر سنة بين 5000 ق.م و2022 م. بين تاريخي خريطتين، تظهر حدود آخر خريطة متاحة.
 The latest map is 2022 CE.|La carte la plus récente date de 2022.|أحدث خريطة تعود إلى عام 2022 م.
 Loading {0} map…|Chargement de la carte de {0}…|جارٍ تحميل خريطة {0}…
+Image unavailable|Image indisponible|الصورة غير متاحة
 Selecting {0}…|Sélection de {0}…|جارٍ اختيار {0}…
 Borders from {0}|Frontières de {0}|حدود عام {0}
 Map unavailable. Select the year again to retry.|Carte indisponible. Sélectionnez à nouveau l’année pour réessayer.|الخريطة غير متاحة. اختر السنة مجددًا لإعادة المحاولة.
@@ -134,7 +507,7 @@ guide0|Le monde au fil du temps|العالم عبر الزمن
 guide1|Déplacez la carte et zoomez pour voir les villes. Sélectionnez une région ou une ville pour découvrir son histoire. Appuyez sur / pour chercher à travers les époques.|حرّك الخريطة وكبّرها لرؤية المدن. اختر منطقة أو مدينة لاستكشاف تاريخها. اضغط على / للبحث عبر العصور.
 guide2|Faites glisser le curseur ou cliquez sur l’année pour saisir une date. La lecture parcourt les cartes disponibles. Les siècles récents occupent plus d’espace. Il n’y a pas d’année zéro.|اسحب المؤشر أو اختر السنة لإدخال تاريخ. ينتقل التشغيل بين الخرائط المتاحة. تشغل القرون الأخيرة مساحة أكبر على الخط الزمني. لا توجد سنة صفر.
 guide3|Quelle est la précision des cartes ?|ما مدى دقة الخرائط؟
-guide4|L’atlas contient 176 cartes datées et couvre chaque année de 1886 à 2019. Une année identique indique la date de la source. Les frontières peuvent être simplifiées, contestées ou changer dans l’année. Entre deux dates, la carte antérieure reste affichée.|يضم الأطلس 176 خريطة مؤرخة، منها خريطة لكل سنة من 1886 إلى 2019. تطابق السنة يخص تاريخ المصدر فقط. قد تكون الحدود مبسطة أو متنازعًا عليها أو تتغير خلال السنة. عند غياب البيانات تظهر آخر خريطة سابقة.
+guide4|L’atlas contient 238 cartes datées et couvre chaque année de 1886 à 2019. Une année identique indique la date de la source. Les frontières peuvent être simplifiées, contestées ou changer dans l’année. Entre deux dates, la carte antérieure reste affichée.|يضم الأطلس 238 خريطة مؤرخة، منها خريطة لكل سنة من 1886 إلى 2019. تطابق السنة يخص تاريخ المصدر فقط. قد تكون الحدود مبسطة أو متنازعًا عليها أو تتغير خلال السنة. عند غياب البيانات تظهر آخر خريطة سابقة.
 guide5|Historical Basemaps indique parfois un niveau de précision. CShapes utilise les frontières du 1er janvier et des noms normalisés, parfois modernes. Un changement de source peut modifier le tracé sans changement politique.|يحدد Historical Basemaps درجة الدقة عند توفرها. يعتمد CShapes حدود الأول من يناير وأسماء موحّدة قد تكون حديثة. قد يختلف الرسم عند تبدّل المصدر دون تغيّر السيطرة السياسية.
 guide6|Les fiches présentent les frontières, les cartes anciennes et les images d’époque. Vérifiez les dates et les sources. Une photo peut être bien plus récente que l’objet. Les cartes anciennes reflètent les connaissances et les revendications de leurs auteurs.|تعرض بطاقة المكان الحدود والخرائط القديمة وصور الحقبة. راجع التاريخ والمصدر، فقد تكون الصورة أحدث بكثير من القطعة المصوّرة. تعكس الخرائط القديمة معارف رساميها وادعاءاتهم.
 guide7|Lire la carte|قراءة الخريطة
