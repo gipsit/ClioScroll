@@ -131,6 +131,9 @@ const exploration = (() => {
     if (view) restore(view, true);
   });
   document.addEventListener("atlas-tab", changed);
+  document.addEventListener("atlas-map-loading", () => {
+    if (panel.open) refreshSharing();
+  });
   document.addEventListener("atlas-draw", () => {
     lens.drawLens();
     changed();

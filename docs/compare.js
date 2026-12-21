@@ -72,8 +72,9 @@ comparison = (() => {
     // Keep the legend of the frame being held. If B failed, that frame
     // contains only A and never had a classification.
     if (!ready() && !$("mapFade").hidden) return;
-    $("differenceLegend").hidden = !difference();
+    $("differenceLegend").hidden = !(difference() || (paintedView?.difference && !primaryFailed));
   }
+  document.addEventListener("atlas-draw", syncLegend);
   function controls() {
     bar.hidden = !config;
     $("compare").setAttribute("aria-pressed", !!config);
@@ -146,6 +147,7 @@ comparison = (() => {
   layoutChanges.observe($("mapFade"), { attributeFilter: ["hidden"] });
 
   async function start(settings) {
+    paintedView = null;
     historicMaps?.close();
     const id = ++ticket;
     config = { ...settings };
@@ -168,6 +170,7 @@ comparison = (() => {
   }
   function end() {
     if (!config) return;
+    paintedView = null;
     cancelFade();
     ticket++;
     config = layer = image = null;

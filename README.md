@@ -22,7 +22,9 @@ Focusing search pauses playback. Search checks map aliases and translations, the
 
 Changing languages keeps the selected polygon, including territories with repeated names. A territory ID identifies its source year and row. Keep source ordering stable when regenerating an existing map. City IDs use coordinates and the start of the coverage window. When you change years, a profile can follow the previous location across name changes.
 
-During a map request, the previous source label clears. Click the blank map to dismiss a profile while waiting. A late response can populate the cache without replacing the current map or reopening a dismissed profile. If a map fails, select the same year to retry. A retry keeps a place requested by a link, bookmark or search. Dismissing the place or choosing a different year cancels that request. A profile carried over from another date stays closed after a failed load. Unavailable images leave the dated text and source credits accessible.
+When you change years, the previous map stays visible while the new borders load. The loading message shows the requested map date. The old source label and clickable places clear until the new map is ready. Click the map while waiting to dismiss a pending profile. Years that share a border observation reuse the same terrain and borders.
+
+A late response can populate the cache without replacing the current map or reopening a dismissed profile. If a map fails, the old borders clear. Select the same year to retry. A retry keeps a place requested by a link, bookmark or search. Dismissing the place or choosing a different year cancels that request. A profile carried over from another date stays closed after a failed load. Unavailable images leave the dated text and source credits accessible.
 
 ### Exploring the atlas in v1.2
 

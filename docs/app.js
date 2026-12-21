@@ -85,6 +85,7 @@ function schedule() {
 }
 function resize() {
   cancelFade();
+  paintedView = null;
   W = map.clientWidth;
   H = map.clientHeight;
   const short = innerHeight <= 520;
@@ -264,9 +265,16 @@ function geography() {
   ctx.drawImage(backdrop, ...rect);
   return rect;
 }
+// The visible canvas already holds the last complete map. Leave its pixels
+// alone while the next borders load, even if a late resource schedules a draw.
+let paintedView = null;
 function draw() {
   frame = 0;
   hits = [];
+  if (paintedView && map.getAttribute("aria-busy") === "true" &&
+      paintedView.cx === cx && paintedView.cz === cz && paintedView.scale === scale &&
+      $("mapFade").hidden) return;
+  paintedView = shown === null ? null : { cx, cz, scale, difference: comparison?.difference() };
   // Track the actual labels drawn across both halves of a comparison.
   drawsPleiades = false;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -614,7 +622,6 @@ function resolvePlace(old) {
 }
 
 function show(y, data) {
-  stamp = "";
   shown = y;
   rows = data;
   hits = [];

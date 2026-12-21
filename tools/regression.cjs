@@ -154,8 +154,11 @@ test("a missing map clears its source and selection, then retries successfully",
     },
   });
   await selectParis(p);
+  await p.waitForFunction(() => !frame);
+  await p.evaluate(() => { window.previousMap = map.toDataURL(); });
   await p.evaluate(() => setYear(1800));
-  await p.waitForFunction(() => $("status").textContent.includes("unavailable"));
+  await p.waitForFunction(() => $("status").textContent.includes("unavailable") && !frame);
+  assert.ok(await p.evaluate(() => map.toDataURL() !== window.previousMap), "Drop the previous borders on failure");
   assert.deepEqual(await p.evaluate(() => [
     year, shown, rows.length, cities.length, selected, target, $("sourceTag").textContent,
   ]), [1800, null, 0, 0, null, null, ""]);
@@ -210,7 +213,57 @@ for (const source of ["focused link", "suggested visit"]) {
   });
 }
 
-test("a blank map click cancels the profile pending a delayed map", async (t) => {
+test("year changes hold the last painted map until the requested borders are ready", async (t) => {
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  const p = await atlas(t, {
+    async intercept(name) {
+      if (name === "/data/1800.js" || name === "/annual/1990.js") await gate;
+    },
+  });
+  // Compare the entire canvas, including terrain, borders and labels.
+  const unchanged = () => p.evaluate(() => map.toDataURL() === window.previousMap);
+  await p.waitForFunction(() => terrain.complete && !frame);
+  await p.evaluate(() => {
+    magnify(2);
+    window.camera = [cx, cz, scale];
+  });
+  await p.waitForFunction(() => !frame);
+  await p.evaluate(() => { window.previousMap = map.toDataURL(); });
+  try {
+    for (const [date, drag] of [[1991, false], [1800, true]]) {
+      await p.evaluate(([y, drag]) => setYear(y, drag), [date, drag]);
+      await p.waitForFunction((y) => shown === null && !frame && $("status").textContent.includes("Loading " + y), date);
+      await p.evaluate(() => schedule());
+      await p.waitForFunction(() => !frame);
+      assert.ok(await unchanged(), "No empty frame while loading " + date);
+      assert.deepEqual(await p.evaluate(() => [
+        hits.length, rows.length, cities.length, $("sourceTag").hidden, exploration.ready(),
+      ]), [0, 0, 0, true, false]);
+    }
+  } finally { release(); }
+  await p.waitForFunction(() => shown === 1800 && !frame && decades.has(1990));
+  assert.ok(!await unchanged(), "The new border layer was painted");
+  assert.ok(await p.evaluate(() => [cx, cz, scale].every((n, i) => n === window.camera[i])));
+  assert.match(await p.innerText("#sourceTag"), /1800.*Historical Basemaps/);
+});
+
+test("years sharing one observation reuse the terrain and border raster", async (t) => {
+  const p = await atlas(t);
+  await showYear(p, 100);
+  await p.waitForFunction(() => terrain.complete && !frame);
+  await p.evaluate(() => {
+    const c = backdrop.getContext("2d"), fill = c.fillRect.bind(c);
+    window.repaints = 0;
+    c.fillRect = (...args) => { window.repaints++; fill(...args); };
+  });
+  await showYear(p, 101);
+  await p.waitForFunction(() => !frame);
+  assert.deepEqual(await p.evaluate(() => [year, shown, window.repaints]), [101, 100, 0]);
+  assert.match(await p.innerText("#status"), /100 CE/);
+});
+
+test("a map click cancels the profile pending a delayed map", async (t) => {
   let release;
   const gate = new Promise((resolve) => { release = resolve; });
   const p = await atlas(t, {
