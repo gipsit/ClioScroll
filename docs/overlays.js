@@ -84,6 +84,7 @@ historicMaps = (() => {
   }
   function close() {
     if (!layer) return;
+    paintedView = null;
     cancelFade();
     retire();
     layer = image = null;
@@ -91,6 +92,7 @@ historicMaps = (() => {
     schedule();
   }
   function load(g, amount) {
+    paintedView = null;
     cancelFade();
     retire();
     if (g !== layer) image = null;
@@ -170,6 +172,7 @@ historicMaps = (() => {
     fit();
   }
   function blend(value) {
+    paintedView = null;
     cancelFade();
     opacity = value;
     if (opacity) previous = opacity;

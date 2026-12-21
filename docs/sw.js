@@ -1,7 +1,7 @@
 "use strict";
 
 // tools/packs.cjs stamps both files. Never install half of a deployment.
-const RELEASE = "9dc081a8a027a9e1136b2778";
+const RELEASE = "cdae41c821c22814c3086c26";
 importScripts("packs.js");
 if (atlasPacks.revision !== RELEASE) throw Error("Incomplete atlas release");
 

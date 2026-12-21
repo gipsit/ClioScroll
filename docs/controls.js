@@ -296,7 +296,6 @@ function closePlace() {
   if ($("viewer").open) $("viewer").close();
   clearTimeout(backgroundDelay);
   cancelArticle();
-  stamp = "";
   request++;
   selected = null;
   $("detail").hidden = true;
@@ -306,7 +305,6 @@ const wiki = (t) =>
   "https://en.wikipedia.org/wiki/" + encodeURIComponent(t.replaceAll(" ", "_"));
 function openPlace(p) {
   let id = ++request;
-  stamp = "";
   if (p.id !== focusedPlaceId) focusedPlaceId = "";
   selected = p;
   document.dispatchEvent(new Event("atlas-place"));

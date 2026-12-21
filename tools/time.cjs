@@ -328,6 +328,24 @@ async function pendingFade(t, { fail = false, mode, missingB = false } = {}) {
   return { p, before, sample, unlock };
 }
 
+test("a manual date change keeps the difference legend with the outgoing map", async (t) => {
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  const p = await atlas(t, { async intercept(url) {
+    if (url.pathname.endsWith("/data/1800.js")) await gate;
+  } });
+  await compare(p, 100, "difference");
+  try {
+    await p.evaluate(() => setYear(1800));
+    await p.waitForFunction(() => shown === null && !frame);
+    assert.ok(await p.isVisible("#differenceLegend"));
+    await p.click("#endCompare");
+    assert.ok(!await p.isVisible("#differenceLegend"));
+  } finally { release(); }
+  await p.waitForFunction(() => shown === 1800 && !frame);
+  assert.ok(!await p.isVisible("#compareBar"));
+});
+
 test("An uncached crossfade holds the outgoing map with loading status until the next frame", async (t) => {
   const { p, before, sample, unlock } = await pendingFade(t);
   try {
