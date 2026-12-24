@@ -2,7 +2,7 @@
 
 An interactive, free world history atlas. Open **docs/index.html** directly or serve the contents of **docs** on a static host. No backend, analytics, keys, paid tiles, or build step are required.
 
-[Open the atlas](https://gipsit.github.io/ClioScroll/) or [download the source ZIP](https://github.com/gipsit/ClioScroll/archive/refs/heads/main.zip). Extract the entire source ZIP and open `ClioScroll-main/docs/index.html`. In the standalone `ClioScroll-2.0.zip`, extract the entire archive and open `index.html` at the top level. Keep its adjacent files and folders together. Both extracted editions contain every local date, story and image. The web app lets you choose what to download.
+[Open the atlas](https://gipsit.github.io/ClioScroll/)
 
 ## Languages
 
